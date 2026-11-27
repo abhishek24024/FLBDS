@@ -500,6 +500,54 @@ All stages ran: 0 of 2,230 rewrites unreadable, 2 gpt-oss and 1 Qwen judgements 
 2. Allow up to 2 effects per concept, and tag the effect that delivers the function, not the actuator.
 3. Widen prior art by known-solution queries, for example a function query plus each listed effect. This finds papers for effects already in use, which is exactly G's coverage gap.
 
+### E5-R3: held-out test (rules written 28 Nov 2026, before any round-3 score)
+
+Rounds 1 and 2 used the same test sets for both diagnosis and scoring. Round 3 is scored on a held-out set that has played no part in any fix. Only pipeline G is developed further; J is rerun and reported, but not changed.
+
+**Held-out set.**
+- **New-effect inventions (5).** Each used a physical effect not used before for its function:
+  - riblets, P-FLD-01, 1978 (Walsh & Weinstein, AIAA paper 78-1161);
+  - electrostatic wafer chuck, P-ADH-02, 1973 (Wardly, Rev. Sci. Instrum. 44:1506);
+  - ultrasonic squeeze-film wafer levitation, P-ADH-02, 1996 (Hashimoto, Koike & Ueha, J. Acoust. Soc. Am. 100:2057);
+  - superhydrophobic self-cleaning surfaces, P-WET-01, 1997 (Barthlott & Neinhuis, Planta 202:1);
+  - superhydrophobic wall drag reduction, P-FLD-02, 1999 (Watanabe, Udagawa & Udagawa, J. Fluid Mech. 381:225).
+
+  I could not date more than 5 with confidence, so this is fewer than the 10 planned.
+- **Incremental inventions (10).** Famous designs that use the same effect as earlier work for the same function:
+  - Stickybot, P-ADH-01, 2008;
+  - electroadhesive soft gripper, P-ADH-02, 2016;
+  - candle-soot superamphiphobic coating, P-WET-01, 2012;
+  - glass–polymer radiative-cooling metamaterial, P-THM-01, 2017;
+  - BaSO4 radiative-cooling paint, P-THM-01, 2021;
+  - AeroSHARK riblet film, P-FLD-01, 2022;
+  - Mitsubishi air lubrication system, P-FLD-02, 2010;
+  - multilayer polymer mirror film, P-OPT-03, 2000;
+  - fog-mesh wettability and spacing design, P-MT-03, 2013;
+  - octet-truss micro-lattice, P-STR-02, 2014.
+
+  Built as before (`scripts/v12/r_dated.py --heldout`): pool papers before the year, plus Crossref papers before the year found by a function query that names no effect.
+- **Claude's blinded ratings (60).** 12 generated concepts per source, drawn at random (seed 28) from concepts not rated before. I rate them from the concept text alone, before reading any pipeline output for them, and save the ratings with their SHA-256 before running the comparison.
+
+**Changes to G (decided from round-2 errors on the development set only).**
+1. **Concept tag.** 1–2 effects that deliver the function (what holds, reflects or lowers drag), not the effect that drives or switches it. A concept is novel only if no paper serving the function uses any of its effects.
+2. **Known-solution search.** For each requirement and each of the 77 effects, 10 Crossref papers are found for "function query + effect name". They get the same strict tag, so effects already in use for the function are found directly.
+
+**Pass marks (held-out set unless noted).**
+
+| Check | Accept if |
+|---|---|
+| New-effect inventions called novel | ≥ 3 of 5 |
+| Incremental inventions called novel | ≤ 1 of 10 |
+| Shared physics check vs Claude, held-out ratings | κ ≥ 0.6 |
+| Concepts Claude judged known and physically valid, called novel | ≤ 10% |
+| Restated known solutions called feasible and novel (not held out) | ≤ 10% |
+| Style after rewriting | AUC ≤ 0.65 (unchanged) |
+
+- "Undecided" counts as not called novel. For the oldest cases (1973, 1978), Crossref has few earlier abstracts, so they may be undecided. Undecided cases are reported.
+- The development set (the 9 earlier dated controls and 117 earlier ratings) is reported alongside, but has no pass mark.
+- If every row passes, G is used for claims. If the style row is the only failure, G's results are reported as provisional, with the content difference between controls and generated concepts named as the confound. Otherwise nothing is claimed.
+- If G is used, the 2,070 concepts are rescored, and I blind-rate every concept G calls feasible and novel (up to 60, mixed with an equal number of others) before any claim.
+
 ---
 
 ## Supporting checks
