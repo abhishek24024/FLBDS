@@ -471,6 +471,35 @@ Pass marks and test sets are unchanged. Changes:
 4. **Stricter rewrite template.** Fixed lengths per field, generic engineering terms. Concepts were 39 words (controls) against 34 (generated).
 5. **Reporting only.** The style check is also reported with generated concepts resampled to the controls' requirement mix; the pass mark stays on the original test. The gecko space-gripper case is also reported separately, because earlier gecko-adhesive grippers (2008–2012) make its "new effect" label doubtful. If any fails, the measure is not used for claims. Claude's ratings act as the reference because there are no human raters; this is a limit. Patents remain unsearched (no free patent search interface was available).
 
+### E5-R2 results (27 Nov 2026, GPU job 9080)
+
+All stages ran: 0 of 2,230 rewrites unreadable, 2 gpt-oss and 1 Qwen judgements unreadable, 12,457 papers tagged (8,348 in round 1). Data: `docs/v12/results/r2/` (`r_compare.json`, `r_*.jsonl`, and the function-search papers `r_function_papers.json`). Bold = fails its pass mark.
+
+| Check (pass mark) | J gpt-oss | J Qwen | J both | G graph | G, round 1 |
+|---|---|---|---|---|---|
+| Known solutions called feasible and novel (≤ 10%) | 3.3% | 1.3% | 0% | 0% | 0% |
+| Incremental inventions called novel (0 of 4) | **1 of 4** | **1 of 4** | **1 of 4** | 0 of 4 | 0 of 4 |
+| New-effect inventions called novel (≥ 3 of 5) | **1 of 5** (3 undecided) | **0 of 5** (4 undecided) | **0 of 5** | 3 of 5 (1 undecided) | **2 of 5** |
+| Concepts Claude judged known, called novel (≤ 10%) | **37%** | **18.5%** | **15.2%** | **17.4%** (16 of 92) | 8.7% |
+| Shared physics check vs Claude (κ ≥ 0.6) | 0.68 for all (92% agree; round 1: 0.28) | | | | |
+| Style after rewriting (AUC ≤ 0.65) | **0.669** for all (round 1: 0.701; requirement-matched: 0.768) | | | | |
+| Concepts called feasible and novel | 8.3% | 2.4% | 1.2% | 1.7% (35) | 1.0% |
+
+**No pipeline passes every check, so neither is used for claims.** G now fails two rows (one in round 1 by the new-effect mark, but that row was failed by all); J fails three or more.
+
+- **The physics fix worked, with a caveat.** Splitting law and direction from magnitude raised agreement with Claude from κ 0.28 to 0.68. The fix was designed after reading the round-1 disagreements on these same 115 ratings, so 0.68 is an optimistic estimate.
+- **The strict function tag fixed G's positives and cost it precision.** Electroadhesive climbing (2008) and liquid-infused surfaces (2011) are now called novel; gecko tape (2003) is undecided, because no tagged paper before 2003 serves the function. The doubtful gecko space-gripper case (2013) is called not novel, which fits the earlier gecko-adhesive grippers; without it G scores 3 of 4. But fewer papers now count as serving the function (2,867 of 12,457, against 3,498 of 8,348), so more known designs fall through.
+- **What G's 16 misses are** (read by Claude, not blinded). About 11 are coverage gaps: capillary grippers, shape-memory alloy and polymer grippers, MR-fluid grippers and electroactive adaptive surfaces are known, but no paper among the 41 to 151 serving each requirement uses them. About 5 are concept mis-tags: a rotating fog mesh tagged as centrifugal separation (it still collects by impaction), and SMA grippers tagged by their actuator rather than by what holds the object.
+- **The rewriter ignored the length rule.** `how_it_works` has a median of 11 words, not 25–30. Lengths are now matched (controls 26.4 words, generated 25.4; round 1: 33.8 against 28.9) and the style AUC fell to 0.669, but the requirement-matched AUC stays at 0.768. Controls and generated concepts differ in content (mainstream against unusual mechanisms), which no rewrite can remove. This row probably cannot pass as designed.
+- **J is not improved by more fixes on its side.** It still cannot decide most dated positives, because its 14 papers per concept rarely serve the same function before the date, and gpt-oss still names known solutions loosely (37% of Claude-known concepts called novel).
+
+**What this means for the 2,070 concepts.** Nothing is claimed. G's 35 feasible-and-novel concepts are not rated. Its errors in this round are mostly known designs missing from the papers, so most of the 35 are likely to be known as well. The estimate under E5 (most likely no real innovation, fewer than 1% with more than 95% confidence) stands.
+
+**Next steps, if pursued.** Every further fix is checked on the same 9 dated controls and 92 Claude ratings, so further rounds risk fitting the measure to its tests. Before any round 3:
+1. Collect a fresh held-out set: at least 10 new dated new-effect inventions, at least 10 incremental ones, and about 60 more concepts rated blind by Claude. Score round 3 only on these.
+2. Allow up to 2 effects per concept, and tag the effect that delivers the function, not the actuator.
+3. Widen prior art by known-solution queries, for example a function query plus each listed effect. This finds papers for effects already in use, which is exactly G's coverage gap.
+
 ---
 
 ## Supporting checks
