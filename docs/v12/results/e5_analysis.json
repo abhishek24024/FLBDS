@@ -1,0 +1,659 @@
+{
+ "all": {
+  "n": 2070,
+  "feasible_and_novel": 0.015,
+  "phi-4": {
+   "parsed": 1.0,
+   "novelty_unknown": 0.177,
+   "novelty_mean": 3.54,
+   "novelty_hist_0_6": [
+    141,
+    31,
+    639,
+    10,
+    224,
+    164,
+    495
+   ],
+   "novel_ge3": 0.431,
+   "known_to_judge": 0.278,
+   "feasible_2": 0.986,
+   "fit_ge1": 1.0
+  },
+  "Qwen3-VL-32B-Instruct-FP8": {
+   "parsed": 1.0,
+   "novelty_unknown": 0.163,
+   "novelty_mean": 1.24,
+   "novelty_hist_0_6": [
+    1192,
+    34,
+    189,
+    6,
+    43,
+    69,
+    200
+   ],
+   "novel_ge3": 0.154,
+   "known_to_judge": 0.169,
+   "feasible_2": 0.554,
+   "fit_ge1": 0.969
+  },
+  "judges_agree_novel": 0.621,
+  "kappa_novel": 0.162
+ },
+ "controls_known_solutions": {
+  "n": 151,
+  "feasible_and_novel": 0.0132,
+  "phi-4": {
+   "parsed": 1.0,
+   "novelty_unknown": 0.066,
+   "novelty_mean": 2.17,
+   "novelty_hist_0_6": [
+    34,
+    7,
+    66,
+    1,
+    10,
+    14,
+    9
+   ],
+   "novel_ge3": 0.225,
+   "known_to_judge": 0.53,
+   "feasible_2": 0.993,
+   "fit_ge1": 0.98
+  },
+  "Qwen3-VL-32B-Instruct-FP8": {
+   "parsed": 1.0,
+   "novelty_unknown": 0.073,
+   "novelty_mean": 0.23,
+   "novelty_hist_0_6": [
+    128,
+    3,
+    5,
+    1,
+    0,
+    2,
+    1
+   ],
+   "novel_ge3": 0.026,
+   "known_to_judge": 0.325,
+   "feasible_2": 0.887,
+   "fit_ge1": 0.954
+  },
+  "judges_agree_novel": 0.788,
+  "kappa_novel": 0.116
+ },
+ "by_source": {
+  "NONE": {
+   "n": 414,
+   "feasible_and_novel": 0.0097,
+   "phi-4": {
+    "parsed": 1.0,
+    "novelty_unknown": 0.184,
+    "novelty_mean": 3.57,
+    "novelty_hist_0_6": [
+     39,
+     7,
+     111,
+     1,
+     35,
+     36,
+     109
+    ],
+    "novel_ge3": 0.437,
+    "known_to_judge": 0.268,
+    "feasible_2": 0.969,
+    "fit_ge1": 0.998
+   },
+   "Qwen3-VL-32B-Instruct-FP8": {
+    "parsed": 1.0,
+    "novelty_unknown": 0.179,
+    "novelty_mean": 1.12,
+    "novelty_hist_0_6": [
+     249,
+     7,
+     26,
+     1,
+     4,
+     16,
+     37
+    ],
+    "novel_ge3": 0.14,
+    "known_to_judge": 0.15,
+    "feasible_2": 0.517,
+    "fit_ge1": 0.952
+   },
+   "judges_agree_novel": 0.597,
+   "kappa_novel": 0.113
+  },
+  "NATURE": {
+   "n": 414,
+   "feasible_and_novel": 0.0169,
+   "phi-4": {
+    "parsed": 1.0,
+    "novelty_unknown": 0.135,
+    "novelty_mean": 3.35,
+    "novelty_hist_0_6": [
+     32,
+     8,
+     145,
+     1,
+     53,
+     28,
+     91
+    ],
+    "novel_ge3": 0.418,
+    "known_to_judge": 0.353,
+    "feasible_2": 0.998,
+    "fit_ge1": 1.0
+   },
+   "Qwen3-VL-32B-Instruct-FP8": {
+    "parsed": 1.0,
+    "novelty_unknown": 0.116,
+    "novelty_mean": 1.07,
+    "novelty_hist_0_6": [
+     263,
+     7,
+     41,
+     1,
+     11,
+     3,
+     40
+    ],
+    "novel_ge3": 0.133,
+    "known_to_judge": 0.215,
+    "feasible_2": 0.628,
+    "fit_ge1": 0.993
+   },
+   "judges_agree_novel": 0.643,
+   "kappa_novel": 0.187
+  },
+  "ORG_KNOWN": {
+   "n": 414,
+   "feasible_and_novel": 0.0121,
+   "phi-4": {
+    "parsed": 1.0,
+    "novelty_unknown": 0.174,
+    "novelty_mean": 3.32,
+    "novelty_hist_0_6": [
+     29,
+     4,
+     141,
+     2,
+     59,
+     33,
+     74
+    ],
+    "novel_ge3": 0.406,
+    "known_to_judge": 0.275,
+    "feasible_2": 0.993,
+    "fit_ge1": 1.0
+   },
+   "Qwen3-VL-32B-Instruct-FP8": {
+    "parsed": 1.0,
+    "novelty_unknown": 0.14,
+    "novelty_mean": 1.02,
+    "novelty_hist_0_6": [
+     264,
+     5,
+     34,
+     2,
+     4,
+     14,
+     33
+    ],
+    "novel_ge3": 0.128,
+    "known_to_judge": 0.169,
+    "feasible_2": 0.601,
+    "fit_ge1": 0.976
+   },
+   "judges_agree_novel": 0.64,
+   "kappa_novel": 0.163
+  },
+  "ORG_FAR": {
+   "n": 414,
+   "feasible_and_novel": 0.0217,
+   "phi-4": {
+    "parsed": 1.0,
+    "novelty_unknown": 0.196,
+    "novelty_mean": 3.79,
+    "novelty_hist_0_6": [
+     16,
+     4,
+     121,
+     2,
+     51,
+     27,
+     112
+    ],
+    "novel_ge3": 0.464,
+    "known_to_judge": 0.232,
+    "feasible_2": 0.99,
+    "fit_ge1": 1.0
+   },
+   "Qwen3-VL-32B-Instruct-FP8": {
+    "parsed": 1.0,
+    "novelty_unknown": 0.188,
+    "novelty_mean": 1.48,
+    "novelty_hist_0_6": [
+     210,
+     7,
+     45,
+     1,
+     15,
+     12,
+     46
+    ],
+    "novel_ge3": 0.179,
+    "known_to_judge": 0.164,
+    "feasible_2": 0.529,
+    "fit_ge1": 0.966
+   },
+   "judges_agree_novel": 0.599,
+   "kappa_novel": 0.159
+  },
+  "PRINCIPLE_FAR": {
+   "n": 414,
+   "feasible_and_novel": 0.0145,
+   "phi-4": {
+    "parsed": 1.0,
+    "novelty_unknown": 0.196,
+    "novelty_mean": 3.66,
+    "novelty_hist_0_6": [
+     25,
+     8,
+     121,
+     4,
+     26,
+     40,
+     109
+    ],
+    "novel_ge3": 0.432,
+    "known_to_judge": 0.261,
+    "feasible_2": 0.978,
+    "fit_ge1": 1.0
+   },
+   "Qwen3-VL-32B-Instruct-FP8": {
+    "parsed": 1.0,
+    "novelty_unknown": 0.191,
+    "novelty_mean": 1.54,
+    "novelty_hist_0_6": [
+     206,
+     8,
+     43,
+     1,
+     9,
+     24,
+     44
+    ],
+    "novel_ge3": 0.188,
+    "known_to_judge": 0.145,
+    "feasible_2": 0.493,
+    "fit_ge1": 0.957
+   },
+   "judges_agree_novel": 0.626,
+   "kappa_novel": 0.182
+  }
+ },
+ "no_biology_words": {
+  "NONE": {
+   "n": 386,
+   "feasible_and_novel": 0.0104
+  },
+  "NATURE": {
+   "n": 190,
+   "feasible_and_novel": 0.0211
+  },
+  "ORG_KNOWN": {
+   "n": 341,
+   "feasible_and_novel": 0.0147
+  },
+  "ORG_FAR": {
+   "n": 289,
+   "feasible_and_novel": 0.0208
+  },
+  "PRINCIPLE_FAR": {
+   "n": 383,
+   "feasible_and_novel": 0.0157
+  }
+ },
+ "sensitivity": {
+  "NONE": {
+   "phi4_only_novel_feasible": 0.425,
+   "both_novel_feasible_ignoring_known": 0.012
+  },
+  "NATURE": {
+   "phi4_only_novel_feasible": 0.418,
+   "both_novel_feasible_ignoring_known": 0.019
+  },
+  "ORG_KNOWN": {
+   "phi4_only_novel_feasible": 0.401,
+   "both_novel_feasible_ignoring_known": 0.017
+  },
+  "ORG_FAR": {
+   "phi4_only_novel_feasible": 0.461,
+   "both_novel_feasible_ignoring_known": 0.027
+  },
+  "PRINCIPLE_FAR": {
+   "phi4_only_novel_feasible": 0.423,
+   "both_novel_feasible_ignoring_known": 0.017
+  }
+ },
+ "confirmatory": {
+  "ORG_FAR vs NONE": {
+   "units": 23,
+   "a": 0.0217,
+   "b": 0.0097,
+   "diff": 0.0121,
+   "ci": [
+    -0.007,
+    0.034
+   ],
+   "p": 0.3764,
+   "p_holm": 1.0
+  },
+  "ORG_FAR vs NATURE": {
+   "units": 23,
+   "a": 0.0217,
+   "b": 0.0169,
+   "diff": 0.0048,
+   "ci": [
+    -0.014,
+    0.027
+   ],
+   "p": 0.844,
+   "p_holm": 1.0
+  },
+  "ORG_FAR vs PRINCIPLE_FAR": {
+   "units": 23,
+   "a": 0.0217,
+   "b": 0.0145,
+   "diff": 0.0072,
+   "ci": [
+    -0.012,
+    0.029
+   ],
+   "p": 0.6857,
+   "p_holm": 1.0
+  }
+ },
+ "distinct": {
+  "per_requirement": {
+   "P-ADH-01": {
+    "concepts": 90,
+    "distinct": 72,
+    "distinct_feasible_and_novel": 0
+   },
+   "P-ADH-02": {
+    "concepts": 90,
+    "distinct": 58,
+    "distinct_feasible_and_novel": 4
+   },
+   "P-ADH-03": {
+    "concepts": 90,
+    "distinct": 65,
+    "distinct_feasible_and_novel": 0
+   },
+   "P-FLD-01": {
+    "concepts": 90,
+    "distinct": 85,
+    "distinct_feasible_and_novel": 0
+   },
+   "P-FLD-02": {
+    "concepts": 90,
+    "distinct": 79,
+    "distinct_feasible_and_novel": 0
+   },
+   "P-FLD-03": {
+    "concepts": 90,
+    "distinct": 82,
+    "distinct_feasible_and_novel": 0
+   },
+   "P-MT-01": {
+    "concepts": 90,
+    "distinct": 86,
+    "distinct_feasible_and_novel": 1
+   },
+   "P-MT-02": {
+    "concepts": 90,
+    "distinct": 76,
+    "distinct_feasible_and_novel": 0
+   },
+   "P-MT-03": {
+    "concepts": 90,
+    "distinct": 78,
+    "distinct_feasible_and_novel": 2
+   },
+   "P-MT-04": {
+    "concepts": 90,
+    "distinct": 76,
+    "distinct_feasible_and_novel": 4
+   },
+   "P-OPT-01": {
+    "concepts": 90,
+    "distinct": 65,
+    "distinct_feasible_and_novel": 0
+   },
+   "P-OPT-02": {
+    "concepts": 90,
+    "distinct": 69,
+    "distinct_feasible_and_novel": 0
+   },
+   "P-OPT-03": {
+    "concepts": 90,
+    "distinct": 73,
+    "distinct_feasible_and_novel": 2
+   },
+   "P-STR-01": {
+    "concepts": 90,
+    "distinct": 74,
+    "distinct_feasible_and_novel": 0
+   },
+   "P-STR-02": {
+    "concepts": 90,
+    "distinct": 75,
+    "distinct_feasible_and_novel": 1
+   },
+   "P-STR-03": {
+    "concepts": 90,
+    "distinct": 78,
+    "distinct_feasible_and_novel": 6
+   },
+   "P-THM-01": {
+    "concepts": 90,
+    "distinct": 74,
+    "distinct_feasible_and_novel": 0
+   },
+   "P-THM-02": {
+    "concepts": 90,
+    "distinct": 70,
+    "distinct_feasible_and_novel": 0
+   },
+   "P-THM-03": {
+    "concepts": 90,
+    "distinct": 79,
+    "distinct_feasible_and_novel": 0
+   },
+   "P-THM-04": {
+    "concepts": 90,
+    "distinct": 79,
+    "distinct_feasible_and_novel": 0
+   },
+   "P-THM-05": {
+    "concepts": 90,
+    "distinct": 73,
+    "distinct_feasible_and_novel": 3
+   },
+   "P-WET-01": {
+    "concepts": 90,
+    "distinct": 73,
+    "distinct_feasible_and_novel": 0
+   },
+   "P-WET-02": {
+    "concepts": 90,
+    "distinct": 77,
+    "distinct_feasible_and_novel": 0
+   }
+  },
+  "concepts": 2070,
+  "distinct": 1716,
+  "distinct_feasible_and_novel": 23
+ },
+ "feasible_and_novel_list": [
+  {
+   "id": "P-THM-05/NATURE/0/0",
+   "title": "Bio-Inspired Helical Microchannel Exchanger",
+   "effect": "Convection and conduction"
+  },
+  {
+   "id": "P-THM-05/NATURE/0/2",
+   "title": "Fractal Heat Exchanger",
+   "effect": "Convection and conduction"
+  },
+  {
+   "id": "P-THM-05/NATURE/1/2",
+   "title": "Fractal Heat Exchanger",
+   "effect": "Maximizes surface area to volume ratio"
+  },
+  {
+   "id": "P-THM-05/ORG_FAR/2/4",
+   "title": "Capillary-Driven Heat Pipe Heat Exchanger",
+   "effect": "High thermal conductivity and low thermal resistance."
+  },
+  {
+   "id": "P-STR-02/PRINCIPLE_FAR/0/5",
+   "title": "Helical Core Panel",
+   "effect": "Torsional rigidity"
+  },
+  {
+   "id": "P-STR-03/NONE/2/4",
+   "title": "Woven Fiber-Reinforced Panel",
+   "effect": "Woven fiber's high strength and stiffness"
+  },
+  {
+   "id": "P-STR-03/NATURE/1/0",
+   "title": "Honeycomb Lattice with Variable Density",
+   "effect": "Poisson's ratio and Hooke's law."
+  },
+  {
+   "id": "P-STR-03/NATURE/2/0",
+   "title": "Honeycomb Core with Variable Density",
+   "effect": "Poisson's ratio and Hooke's law"
+  },
+  {
+   "id": "P-STR-03/ORG_KNOWN/0/2",
+   "title": "Variable Density Core Floor Panel",
+   "effect": "Principle of variable density optimization"
+  },
+  {
+   "id": "P-STR-03/ORG_FAR/2/1",
+   "title": "Honeycomb Core with Tubercle-Like Nodes",
+   "effect": "Structural optimization through bio-inspired geometry"
+  },
+  {
+   "id": "P-STR-03/PRINCIPLE_FAR/2/1",
+   "title": "Flexible Ribbed Composite Panel",
+   "effect": "Elastic deformation and load distribution"
+  },
+  {
+   "id": "P-ADH-02/NONE/1/3",
+   "title": "Shape Memory Alloy Gripper",
+   "effect": "Thermoelastic martensitic transformation"
+  },
+  {
+   "id": "P-ADH-02/NATURE/2/2",
+   "title": "Capillary-Adhesive Gripper",
+   "effect": "Surface tension"
+  },
+  {
+   "id": "P-ADH-02/ORG_KNOWN/1/2",
+   "title": "Thermally Responsive Polymer Gripper",
+   "effect": "Temperature-induced adhesion change"
+  },
+  {
+   "id": "P-ADH-02/ORG_KNOWN/1/4",
+   "title": "Capillary-Force-Driven Microfluidic Gripper",
+   "effect": "Capillary action for adhesion"
+  },
+  {
+   "id": "P-ADH-02/ORG_KNOWN/2/3",
+   "title": "Capillary Adhesion with Microchannels",
+   "effect": "Microchannels enhance capillary adhesion"
+  },
+  {
+   "id": "P-ADH-02/ORG_KNOWN/2/5",
+   "title": "Piezoelectric Vibration Adhesion",
+   "effect": "High-frequency vibrations create adhesion"
+  },
+  {
+   "id": "P-ADH-02/ORG_FAR/0/0",
+   "title": "Micro-ribbed Adhesive Gripper",
+   "effect": "Laminar flow and reduced turbulence"
+  },
+  {
+   "id": "P-ADH-02/ORG_FAR/2/2",
+   "title": "Magneto-Rheological Fluid Gripper",
+   "effect": "Magnetorheological fluid properties"
+  },
+  {
+   "id": "P-ADH-02/ORG_FAR/2/3",
+   "title": "Thermal Expansion Gripper",
+   "effect": "Coefficient of thermal expansion"
+  },
+  {
+   "id": "P-ADH-02/ORG_FAR/2/4",
+   "title": "Piezoelectric Micro-Needle Gripper",
+   "effect": "Piezoelectric material properties"
+  },
+  {
+   "id": "P-ADH-02/PRINCIPLE_FAR/2/3",
+   "title": "Thermo-responsive Polymer Gripper",
+   "effect": "Thermal responsiveness."
+  },
+  {
+   "id": "P-OPT-03/ORG_FAR/1/4",
+   "title": "Hexagonal Nanoparticle Array",
+   "effect": "Scattering effect."
+  },
+  {
+   "id": "P-OPT-03/ORG_FAR/1/5",
+   "title": "Hexagonal Dielectric Grating",
+   "effect": "Diffraction grating effect."
+  },
+  {
+   "id": "P-MT-01/ORG_FAR/2/3",
+   "title": "Microfluidic Membrane System",
+   "effect": "Surface tension and hydrophobicity"
+  },
+  {
+   "id": "P-MT-03/PRINCIPLE_FAR/0/0",
+   "title": "Vortex-Enhanced Fog Collector",
+   "effect": "Bernoulli's principle and conservation of angular momentum"
+  },
+  {
+   "id": "P-MT-03/PRINCIPLE_FAR/0/3",
+   "title": "Thermally-Enhanced Fog Collector",
+   "effect": "Heat transfer and condensation"
+  },
+  {
+   "id": "P-MT-04/NONE/1/3",
+   "title": "Rotating Mesh Fog Collector",
+   "effect": "Centrifugal force and condensation"
+  },
+  {
+   "id": "P-MT-04/NONE/2/0",
+   "title": "Rotating Fog Collector",
+   "effect": "Bernoulli's principle and conservation of angular momentum"
+  },
+  {
+   "id": "P-MT-04/NATURE/2/2",
+   "title": "Helical Spiral Collector",
+   "effect": "Bernoulli's principle and gravitational flow."
+  },
+  {
+   "id": "P-MT-04/PRINCIPLE_FAR/2/0",
+   "title": "Fog Condensing Tower",
+   "effect": "Cooling effect of the porous lining"
+  }
+ ]
+}

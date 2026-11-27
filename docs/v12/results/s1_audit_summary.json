@@ -1,0 +1,130 @@
+{
+ "OPT_BRAGG_STRUCTURAL_COLOR": {
+  "random": {
+   "designs": 600,
+   "model_pass": 0,
+   "detailed_pass": 0,
+   "both_pass": 0,
+   "false_pass": 0,
+   "false_fail": 0,
+   "false_pass_rate_among_model_passes": null,
+   "false_fail_rate_among_detailed_passes": null
+  },
+  "near_optimal": {
+   "designs": 600,
+   "model_pass": 468,
+   "detailed_pass": 487,
+   "both_pass": 467,
+   "false_pass": 1,
+   "false_fail": 20,
+   "false_pass_rate_among_model_passes": 0.002,
+   "false_fail_rate_among_detailed_passes": 0.041
+  },
+  "all": {
+   "designs": 1200,
+   "model_pass": 468,
+   "detailed_pass": 487,
+   "both_pass": 467,
+   "false_pass": 1,
+   "false_fail": 20,
+   "false_pass_rate_among_model_passes": 0.002,
+   "false_fail_rate_among_detailed_passes": 0.041
+  }
+ },
+ "THM_COUNTERCURRENT_HX": {
+  "random": {
+   "designs": 400,
+   "model_pass": 17,
+   "detailed_pass": 17,
+   "both_pass": 17,
+   "false_pass": 0,
+   "false_fail": 0,
+   "false_pass_rate_among_model_passes": 0.0,
+   "false_fail_rate_among_detailed_passes": 0.0
+  },
+  "near_optimal": {
+   "designs": 400,
+   "model_pass": 400,
+   "detailed_pass": 400,
+   "both_pass": 400,
+   "false_pass": 0,
+   "false_fail": 0,
+   "false_pass_rate_among_model_passes": 0.0,
+   "false_fail_rate_among_detailed_passes": 0.0
+  },
+  "all": {
+   "designs": 800,
+   "model_pass": 417,
+   "detailed_pass": 417,
+   "both_pass": 417,
+   "false_pass": 0,
+   "false_fail": 0,
+   "false_pass_rate_among_model_passes": 0.0,
+   "false_fail_rate_among_detailed_passes": 0.0
+  }
+ },
+ "THM_PCM_STORAGE": {
+  "random": {
+   "designs": 600,
+   "model_pass": 2,
+   "detailed_pass": 2,
+   "both_pass": 2,
+   "false_pass": 0,
+   "false_fail": 0,
+   "false_pass_rate_among_model_passes": 0.0,
+   "false_fail_rate_among_detailed_passes": 0.0
+  },
+  "near_optimal": {
+   "designs": 600,
+   "model_pass": 389,
+   "detailed_pass": 389,
+   "both_pass": 389,
+   "false_pass": 0,
+   "false_fail": 0,
+   "false_pass_rate_among_model_passes": 0.0,
+   "false_fail_rate_among_detailed_passes": 0.0
+  },
+  "all": {
+   "designs": 1200,
+   "model_pass": 391,
+   "detailed_pass": 391,
+   "both_pass": 391,
+   "false_pass": 0,
+   "false_fail": 0,
+   "false_pass_rate_among_model_passes": 0.0,
+   "false_fail_rate_among_detailed_passes": 0.0
+  }
+ },
+ "THM_RADIATIVE_COOLING": {
+  "random": {
+   "designs": 600,
+   "model_pass": 11,
+   "detailed_pass": 11,
+   "both_pass": 11,
+   "false_pass": 0,
+   "false_fail": 0,
+   "false_pass_rate_among_model_passes": 0.0,
+   "false_fail_rate_among_detailed_passes": 0.0
+  },
+  "near_optimal": {
+   "designs": 600,
+   "model_pass": 396,
+   "detailed_pass": 396,
+   "both_pass": 396,
+   "false_pass": 0,
+   "false_fail": 0,
+   "false_pass_rate_among_model_passes": 0.0,
+   "false_fail_rate_among_detailed_passes": 0.0
+  },
+  "all": {
+   "designs": 1200,
+   "model_pass": 407,
+   "detailed_pass": 407,
+   "both_pass": 407,
+   "false_pass": 0,
+   "false_fail": 0,
+   "false_pass_rate_among_model_passes": 0.0,
+   "false_fail_rate_among_detailed_passes": 0.0
+  }
+ }
+}
