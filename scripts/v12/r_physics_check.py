@@ -89,6 +89,26 @@ def main():
     dev = {**ratings("e5"), **ratings("e5r3")}
     held = ratings("e5p")
     res: dict = {"claude_ratings": {"dev": len(dev), "heldout": len(held)}}
+    second = (
+        RES / "e5p_ratings_claude_b.csv"
+    )  # the independent second Claude rater, same sheet and tree
+    held_b = {}
+    if second.exists() and held:
+        key = json.loads((RES / "e5p_rating_key_DO_NOT_OPEN.json").read_text())
+        held_b = {
+            key[r["n"]]: r["feasibility_0_2"] != "0"
+            for r in csv.DictReader(second.open())
+        }
+        ids = [i for i in held if i in held_b]
+        a, b = [held[i] for i in ids], [held_b[i] for i in ids]
+        res["claude_vs_second_rater"] = {
+            "n": len(ids),
+            "kappa": kappa(a, b),
+            "kappa_95ci": boot_ci(a, b),
+            "agree": round(float(np.mean(np.array(a) == np.array(b))), 3),
+            "invalid_claude": int(sum(not x for x in a)),
+            "invalid_second": int(sum(not x for x in b)),
+        }
     verdicts = {}
     for j in JUDGES:
         f = d / f"r_physics_{j}.jsonl"
@@ -130,6 +150,7 @@ def main():
             "no_answers_by_question": no,
             "vs_claude_dev": against(dev, v),
             "vs_claude_heldout": against(held, v),
+            "vs_second_rater_heldout": against(held_b, v),
             "by_set": {
                 s: round(
                     float(np.mean([r["valid"] is True for r in rows if r["set"] == s])),
