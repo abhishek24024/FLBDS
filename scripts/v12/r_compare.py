@@ -37,11 +37,20 @@ def kappa(a, b) -> float:
     return round(float((po - pe) / (1 - pe)), 3) if pe < 1 else float("nan")
 
 
-def claude_labels() -> tuple[dict[str, bool], dict[str, bool]]:
-    """Claude's ratings: physically valid?, and (for valid ones) judged known = same effect as known work."""
+def claude_labels(heldout: bool = False) -> tuple[dict[str, bool], dict[str, bool]]:
+    """Claude's ratings: physically valid?, and (for valid ones) judged known = same effect as known work.
+    heldout=True: the E5-R3 held-out ratings only."""
     res = ROOT / "docs/v12/results"
-    key = json.loads((res / "e5_rating_key_DO_NOT_OPEN.json").read_text())
     valid, known = {}, {}
+    if heldout:
+        key = json.loads((res / "e5r3_rating_key_DO_NOT_OPEN.json").read_text())
+        for r in csv.DictReader((res / "e5r3_ratings_claude.csv").open()):
+            i = key[r["n"]]
+            valid[i] = r["feasibility_0_2"] != "0"
+            if valid[i]:
+                known[i] = int(r["novelty_0_6"]) < 3
+        return valid, known
+    key = json.loads((res / "e5_rating_key_DO_NOT_OPEN.json").read_text())
     for r in csv.DictReader((res / "e5_ratings_claude.csv").open()):
         i = key[r["n"]]
         valid[i] = r["feasibility_0_2"] != "0"
@@ -83,6 +92,7 @@ def main():
             ("concepts", "e5_concepts_with_prior_art.jsonl"),
             ("controls", "e5_controls_with_prior_art.jsonl"),
             ("dated", "r_dated.jsonl"),
+            ("dated", "r_dated_heldout.jsonl"),
         )
         for r in jl(d / f)
     }
@@ -91,7 +101,10 @@ def main():
     papers = defaultdict(list)
     for p in jl(d / f"r_graph_papers_{OSS}.jsonl"):
         papers[p["requirement"]].append(p)
-    ceff = {x["id"]: x["effect"] for x in jl(d / f"r_graph_concepts_{OSS}.jsonl")}
+    ceff = {  # round 3 tags a list of effects, rounds 1-2 one effect
+        x["id"]: x.get("effects", x.get("effect"))
+        for x in jl(d / f"r_graph_concepts_{OSS}.jsonl")
+    }
     ids = [i for i in rows if i in norm and norm[i] and i in J[OSS] and i in ceff]
 
     def shared_ok(
@@ -125,6 +138,7 @@ def main():
         "G_graph": g_novel,
     }
     valid_c, known_c = claude_labels()
+    valid_h, known_h = claude_labels(heldout=True)
     res: dict = {
         "n_rows": len(ids),
         "unreadable_rewrite": sum(1 for i in rows if not norm.get(i)),
@@ -148,18 +162,46 @@ def main():
             3,
         ),
     }
+    res["shared_physics_vs_claude_heldout"] = {
+        "n": len([i for i in valid_h if i in J[OSS]]),
+        "kappa": kappa(
+            [J[OSS][i]["physics_valid"] for i in valid_h if i in J[OSS]],
+            [valid_h[i] for i in valid_h if i in J[OSS]],
+        ),
+        "agree": round(
+            float(np.mean([J[OSS][i]["physics_valid"] == valid_h[i] for i in valid_h if i in J[OSS]])), 3
+        ),
+    }
     sets = {
         s: [i for i in ids if rows[i]["set"] == s]
         for s in ("concepts", "controls", "dated")
     }
-    pos = [i for i in sets["dated"] if rows[i]["source"] == "NEW_EFFECT"]
-    neg = [i for i in sets["dated"] if rows[i]["source"] == "INCREMENTAL"]
+    def split(i):
+        return rows[i].get("split", "dev")
+
+    pos = [i for i in sets["dated"] if rows[i]["source"] == "NEW_EFFECT" and split(i) == "dev"]
+    neg = [i for i in sets["dated"] if rows[i]["source"] == "INCREMENTAL" and split(i) == "dev"]
+    pos_h = [i for i in sets["dated"] if rows[i]["source"] == "NEW_EFFECT" and split(i) == "heldout"]
+    neg_h = [i for i in sets["dated"] if rows[i]["source"] == "INCREMENTAL" and split(i) == "heldout"]
     comp = {}
     for name, f in variants.items():
         v = {i: f(i) for i in ids}
         fn = {i: bool(v[i]) and shared_ok(i) for i in ids}
         ck = [i for i in known_c if i in v]
+        ckh = [i for i in known_h if known_h[i] and i in v]
         comp[name] = {
+            "heldout": {
+                "new_effect_called_novel": f"{sum(bool(v[i]) for i in pos_h)} of {len(pos_h)}",
+                "new_effect_undecided": sum(v[i] is None for i in pos_h),
+                "incremental_called_novel": f"{sum(bool(v[i]) for i in neg_h)} of {len(neg_h)}",
+                "incremental_undecided": sum(v[i] is None for i in neg_h),
+                "claude_known_called_novel": f"{sum(bool(v[i]) for i in ckh)} of {len(ckh)}",
+                "claude_known_called_novel_rate": round(float(np.mean([bool(v[i]) for i in ckh])), 3)
+                if ckh
+                else None,
+                "claude_known_undecided": sum(v[i] is None for i in ckh),
+                "dated_detail": {i.split("/")[-1]: v[i] for i in pos_h + neg_h},
+            },
             "controls_feasible_and_novel": round(
                 float(np.mean([fn[i] for i in sets["controls"]])), 4
             ),
@@ -194,7 +236,7 @@ def main():
                 for s in SOURCES
             },
             "feasible_and_novel_ids": [i for i in sets["concepts"] if fn[i]],
-            "dated_detail": {i.split("/")[-1]: v[i] for i in sets["dated"]},
+            "dated_detail": {i.split("/")[-1]: v[i] for i in pos + neg},
         }
         if name.startswith(
             "J"
@@ -241,7 +283,18 @@ def main():
             for p in v
         ),
         "concepts_off_list": round(
-            float(np.mean([ceff[i].startswith(rc.OTHER) for i in ids])), 3
+            float(
+                np.mean(
+                    [
+                        all(e.startswith(rc.OTHER) for e in ([ceff[i]] if isinstance(ceff[i], str) else ceff[i]))
+                        for i in ids
+                    ]
+                )
+            ),
+            3,
+        ),
+        "concepts_with_two_effects": round(
+            float(np.mean([not isinstance(ceff[i], str) and len(ceff[i]) == 2 for i in ids])), 3
         ),
     }
     ctl = sets["controls"] + sets["concepts"]

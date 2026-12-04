@@ -197,11 +197,14 @@ def tag_paper_prompt(d: dict, requirement: str) -> str:
 
 
 def tag_concept_prompt(n: dict, requirement: str) -> str:
+    """E5-R3: 1-2 effects that deliver the function, not the ones that drive or switch it."""
     return (
         f"Requirement: {requirement}\n\nConcept: {show(n)}\n\n"
-        "Which ONE physical effect does the concept rely on to deliver the function? Choose ONLY from this list "
-        f'(use "{OTHER}: <name>" if none fits):\n{EFFECT_MENU}\n'
-        'Return ONLY JSON: {"effect": "..."}'
+        "Which physical effects deliver the function itself (what holds, reflects, insulates, lowers drag, captures "
+        "water, and so on)? Give 1 effect, or 2 if both are needed. Do NOT list an effect that only drives, switches "
+        "or powers the device (for example a shape-memory wire that closes a gripper is not what makes it hold). "
+        f'Choose ONLY from this list (use "{OTHER}: <name>" if none fits):\n{EFFECT_MENU}\n'
+        'Return ONLY JSON: {"effects": ["..."]}'
     )
 
 
@@ -243,12 +246,14 @@ def novelty_j(docs: list[dict]) -> int | None:
     return min(per) if per else None
 
 
-def novel_g(effect: str, papers: list[dict]) -> bool | None:
-    """G: True if no paper serving the function uses the concept's effect; None if the effect is off the list or no
-    paper serves the function (cannot be decided)."""
-    if effect.startswith(OTHER):
+def novel_g(effects, papers: list[dict]) -> bool | None:
+    """G: True if no paper serving the function uses any of the concept's listed effects; None if none of its effects
+    is on the list or no paper serves the function (cannot be decided). Off-list effects are ignored when a listed one
+    exists. `effects` may be one effect (rounds 1-2) or a list (round 3)."""
+    listed = [e for e in ([effects] if isinstance(effects, str) else effects) if not e.startswith(OTHER)]
+    if not listed:
         return None
     serving = [p for p in papers if p.get("serves")]
     if not serving:
         return None
-    return all(effect not in p.get("effects", ()) for p in serving)
+    return all(e not in p.get("effects", ()) for p in serving for e in listed)

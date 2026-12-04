@@ -32,7 +32,8 @@ def load_rows(d: Path) -> list[dict]:
     }
     rows = []
     for s in SETS:
-        for line in open(d / files[s]):
+        paths = [d / files[s]] + ([d / "r_dated_heldout.jsonl"] if s == "dated" else [])
+        for line in (x for q in paths if q.exists() for x in open(q)):
             r = json.loads(line)
             r["set"] = s
             rows.append(r)
@@ -50,11 +51,12 @@ def graph_papers(d: Path, rows: list[dict]) -> dict[str, dict[str, dict]]:
         for p in r["prior_art"] + r.get("crossref_before", []):
             if p.get("id"):
                 g[r["requirement"]].setdefault(p["id"], p)
-    extra = d / "r_function_papers.json"  # E5-R2: wider prior art, searched by function
-    if extra.exists():
-        for k, ps in json.loads(extra.read_text()).items():
-            for p in ps:
-                g[k].setdefault(p["id"], p)
+    # E5-R2: function search; E5-R3: known-solution search (function + each effect)
+    for extra in (d / "r_function_papers.json", d / "r_known_papers.json"):
+        if extra.exists():
+            for k, ps in json.loads(extra.read_text()).items():
+                for p in ps:
+                    g[k].setdefault(p["id"], p)
     return g
 
 
@@ -182,14 +184,15 @@ def main():
     bad = 0
     with open(d / f"r_graph_concepts_{tag}.jsonl", "w") as f:
         for r, t in zip(rows, texts):
-            j = rc.parse_json(t, "effect") or {}
+            j = rc.parse_json(t, "effects") or {}
             bad += not j
+            eff = j.get("effects") if isinstance(j.get("effects"), list) else []
             f.write(
                 json.dumps(
                     {
                         "id": r["id"],
                         "set": r["set"],
-                        "effect": rc.canon(j.get("effect")),
+                        "effects": sorted({rc.canon(e) for e in eff[:2]}),
                     }
                 )
                 + "\n"

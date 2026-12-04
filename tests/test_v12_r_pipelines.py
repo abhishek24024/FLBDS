@@ -67,3 +67,31 @@ def test_dated_controls_search_by_function_not_by_effect():
     for cid, _req, _y, _kind, _ref, c in r_dated.DATED:
         q = r_dated.FUNCTION_QUERY[cid].lower()
         assert c["effect"].split()[0].lower() not in q
+
+
+def test_graph_two_effects_novel_only_if_neither_is_used():
+    a, b = "inertial impaction of droplets", "centrifugal or cyclonic separation"
+    ps = [{"serves": True, "effects": [a]}]
+    assert rc.novel_g([b], ps) is True
+    assert rc.novel_g([a, b], ps) is False
+    assert rc.novel_g([b, "other: x"], ps) is True  # the off-list effect is ignored
+    assert rc.novel_g(["other: x"], ps) is None
+
+
+def test_heldout_set_is_separate_and_its_queries_name_no_effect():
+    import r_dated
+    from r_function_search import QUERY
+
+    dev = {c[0] for c in r_dated.DATED}
+    held = r_dated.HELDOUT
+    assert not dev & {c[0] for c in held}
+    assert sum(c[3] == "NEW_EFFECT" for c in held) == 5
+    assert sum(c[3] == "INCREMENTAL" for c in held) == 10
+    for cid, req, *_ in held:
+        q = QUERY[req].lower()
+        assert not any(w in q for w in ("riblet", "electrostatic", "superhydrophobic", "ultrasonic", "van der waals"))
+
+
+def test_concept_tag_prompt_asks_for_the_delivering_effect():
+    p = rc.tag_concept_prompt({"title": "t", "how_it_works": "h"}, "req")
+    assert '"effects"' in p and "drives, switches" in p
