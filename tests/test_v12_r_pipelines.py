@@ -95,3 +95,40 @@ def test_heldout_set_is_separate_and_its_queries_name_no_effect():
 def test_concept_tag_prompt_asks_for_the_delivering_effect():
     p = rc.tag_concept_prompt({"title": "t", "how_it_works": "h"}, "req")
     assert '"effects"' in p and "drives, switches" in p
+
+
+def _ans(**no):
+    a = {k: "yes" for k, _ in rc.PHYSICS_QUESTIONS}
+    a.update({k: "no" for k in no})
+    return {"effect": "x", **a, "difficult": "no", "reason": "r"}
+
+
+def test_physics_tree_follows_linsey_scale():
+    assert rc.physics_tree(_ans()) == (True, 2)
+    assert rc.physics_tree({**_ans(), "difficult": "yes"}) == (True, 1)
+    for k, _ in rc.PHYSICS_QUESTIONS:  # any physics "no" -> not feasible
+        assert rc.physics_tree(_ans(**{k: 1})) == (False, 0)
+    # unreadable is never counted as invalid
+    assert rc.physics_tree(None) == (None, None)
+    assert rc.physics_tree({**_ans(), "size": "maybe"}) == (None, None)
+
+
+def test_physics_vote_needs_a_majority_of_all_answers():
+    ok, bad, unread = (True, 2), (False, 0), (None, None)
+    assert rc.physics_vote([ok] * 6 + [bad] * 4)["valid"] is True
+    assert rc.physics_vote([ok] * 5 + [bad] * 5)["valid"] is None  # tie -> undecided
+    v = rc.physics_vote([bad] * 5 + [unread] * 5)  # unreadable counts against both sides
+    assert v["valid"] is None and v["unreadable"] == 5
+    assert rc.physics_vote([bad] * 6 + [ok] * 4)["feasibility"] == 0
+    assert rc.physics_vote([ok] * 3 + [(True, 1)] * 4)["feasibility"] == 1
+
+
+def test_physics_prompt_asks_every_question_and_nothing_about_novelty():
+    n = {k: "v" for k in rc.TEMPLATE_KEYS}
+    p = rc.physics_prompt(n, "Keep a roof cool")
+    for k, _ in rc.PHYSICS_QUESTIONS + (rc.DIFFICULT,):
+        assert f'"{k}": "yes|no"' in p
+    assert "Keep a roof cool" in p
+    low = p.lower()
+    for w in ("novel", "paper", "prior art", "nature", "biolog"):
+        assert w not in low.replace("not whether it is new", "")

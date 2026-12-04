@@ -181,6 +181,111 @@ def judge_prompt(n: dict, requirement: str, docs: list[dict]) -> str:
     )
 
 
+# ---- E5-P: decision-tree physics check -----------------------------------------------------------------------
+# After Linsey (2007) as used by Vandevenne et al. (2016, kappa 0.86): fixed yes/no questions instead of one holistic
+# judgement. The first five questions are "is it technically feasible?"; the last is "is it technically difficult for
+# the context?". Examples are generic textbook cases, none taken from a rated concept.
+PHYSICS_QUESTIONS = (
+    (
+        "mechanism",
+        (
+            "Is there a real physical effect that by itself produces the claimed function? Answer no for a name or "
+            "buzzword with no way it could act (e.g. 'a nano-texture absorbs the impact' with no stated mechanism)."
+        ),
+    ),
+    (
+        "applies",
+        (
+            "Does that effect act on the materials and media actually involved? (e.g. a magnet does not hold aluminium or "
+            "copper; a capillary bridge needs a liquid; a mechanism that needs a gas does not work in a liquid.)"
+        ),
+    ),
+    (
+        "direction",
+        (
+            "Does the effect change the relevant quantity in the direction the concept claims? (e.g. dissolving salt "
+            "raises, not lowers, the boiling point; a rougher pipe wall raises, not lowers, turbulent friction.)"
+        ),
+    ),
+    (
+        "conservation",
+        (
+            "In steady operation, is the concept consistent with conservation of energy and mass and the second law? "
+            "(e.g. nothing passive stays colder than every heat sink around it; a battery or flywheel cannot raise "
+            "lasting power above its input; a closed loop gives no net force or flow from nothing.)"
+        ),
+    ),
+    (
+        "size",
+        (
+            "Is the effect within about a hundredfold of what the requirement needs, i.e. not negligible at this scale? "
+            "(e.g. gravity between two small parts, or the radiation pressure of room light, is far too weak to hold "
+            "an object.)"
+        ),
+    ),
+)
+DIFFICULT = (
+    "difficult",
+    (
+        "If every answer above is yes: would building it be technically difficult for this context, needing a major "
+        "unsolved development rather than existing technology?"
+    ),
+)
+
+
+def physics_prompt(n: dict, requirement: str) -> str:
+    qs = "\n".join(
+        f"{i + 1}. {k}: {q}"
+        for i, (k, q) in enumerate(PHYSICS_QUESTIONS + (DIFFICULT,))
+    )
+    keys = ", ".join(f'"{k}": "yes|no"' for k, _ in PHYSICS_QUESTIONS + (DIFFICULT,))
+    return (
+        "You check whether an engineering concept can work physically. Judge only the physics of the mechanism as "
+        "described, not whether it is new, elegant or the best option. Answer each question yes or no.\n\n"
+        f"Requirement: {requirement}\n\nConcept: {show(n)}\n\n"
+        "First name the physical effect the concept relies on to deliver its function. Then answer:\n"
+        f"{qs}\n\n"
+        f'Return ONLY JSON: {{"effect": "...", {keys}, "reason": "one sentence on the first no, or why it works"}}'
+    )
+
+
+def physics_tree(j: dict | None) -> tuple[bool | None, int | None]:
+    """One answer -> (physically valid, feasibility 0/1/2). A missing or non-yes/no answer to any of the five physics
+    questions makes the answer unreadable (None, None): it is never counted as invalid."""
+    if not isinstance(j, dict):
+        return None, None
+    a = [str(j.get(k, "")).strip().lower() for k, _ in PHYSICS_QUESTIONS]
+    if any(x not in ("yes", "no") for x in a):
+        return None, None
+    if "no" in a:
+        return False, 0
+    return True, 1 if yes(j.get(DIFFICULT[0])) else 2
+
+
+def physics_vote(answers: list[tuple[bool | None, int | None]]) -> dict:
+    """Majority over k sampled answers. Valid or invalid needs more than half of ALL k answers (unreadable ones count
+    against both), otherwise undecided, as inconsistent judge verdicts count as ties in MT-Bench. Feasibility of a
+    valid concept: 2 only if more than half of its valid answers say 2."""
+    k = len(answers)
+    n_valid = sum(v is True for v, _ in answers)
+    n_invalid = sum(v is False for v, _ in answers)
+    valid = True if n_valid > k / 2 else False if n_invalid > k / 2 else None
+    feas = None
+    if valid is False:
+        feas = 0
+    elif valid is True:
+        feas = 2 if sum(f == 2 for v, f in answers if v) > n_valid / 2 else 1
+    read = n_valid + n_invalid
+    return {
+        "valid": valid,
+        "feasibility": feas,
+        "n_valid": n_valid,
+        "n_invalid": n_invalid,
+        "unreadable": k - read,
+        "agree": round(max(n_valid, n_invalid) / read, 3) if read else None,
+    }
+
+
 EFFECT_MENU = "\n".join(f"- {e}" for e in EFFECTS)
 
 
@@ -250,7 +355,11 @@ def novel_g(effects, papers: list[dict]) -> bool | None:
     """G: True if no paper serving the function uses any of the concept's listed effects; None if none of its effects
     is on the list or no paper serves the function (cannot be decided). Off-list effects are ignored when a listed one
     exists. `effects` may be one effect (rounds 1-2) or a list (round 3)."""
-    listed = [e for e in ([effects] if isinstance(effects, str) else effects) if not e.startswith(OTHER)]
+    listed = [
+        e
+        for e in ([effects] if isinstance(effects, str) else effects)
+        if not e.startswith(OTHER)
+    ]
     if not listed:
         return None
     serving = [p for p in papers if p.get("serves")]

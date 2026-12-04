@@ -586,6 +586,48 @@ All stages ran: 0 of 2,245 rewrites unreadable, 5 gpt-oss and 1 Qwen judgements 
 2. **New-effect test.** Add post-1990 new-effect inventions, where earlier literature is indexed. Otherwise add pre-1990 papers from a source with older abstracts, and count "no earlier serving paper" as its own outcome, not a fail.
 3. **Coverage.** Capillary adhesion and electroactive polymers still lack serving papers; the known-solution query for them should be checked by hand.
 
+### E5-P: a decision-tree physics check (rules written 4 Dec 2026, before any score)
+
+Round 3 showed two faults in the shared physics check. It is unstable: 7% of verdicts changed between identical runs. It is also narrow: it asks only whether the law is real and acts in the claimed direction, inside a long prompt that also compares 14 papers. The design literature (sources in `research_notes/BID evaluation methods/`) gives this replacement.
+
+**How design studies rate feasibility.**
+- **No BID paper checks physics automatically.** Feasibility is rated by people, so the method has to come from how their ratings are made reliable.
+- **Fixed questions beat a single overall rating.** Linsey (2007) rates technical feasibility with two questions. "Is it technically feasible?" No scores 0. Otherwise, "Is it technically difficult for the context?" Yes scores 1, no scores 2. Vandevenne et al. (2016, Design Studies 46) had two judges apply this tree independently and reached free-marginal κ 0.86. Glier et al. (2012) and Kim et al. (2014) use the same scale. Overall quality ratings are the least reliable score (Fu et al. 2013: r ≈ 0.52 between raters), and Ma et al. (IDETC 2023) dropped quality for that reason.
+- **Repeated judging, with disagreement treated as undecided.** EngDesign (NeurIPS 2025) runs 3 trials per task and reports how often all of them pass. Edwards et al. (2025) run each judge 3 times. MT-Bench (Zheng et al. 2023) counts inconsistent verdicts as ties.
+- **Judges validated against raters, next to rater–rater agreement.** BlenderLLM reports judge–human κ 0.79 against human–human 0.88. Edwards et al. add bootstrap intervals and equivalence tests.
+
+**The new check** (`r_common.physics_prompt`, `r_gpu.py physics`).
+1. **Physics only.** A separate prompt sees the requirement and the rewritten concept, with no papers and nothing about novelty.
+2. **Linsey's tree, with the first question split into five yes/no questions.** These are the five ways a mechanism fails in my ratings so far:
+   - *mechanism:* a real effect produces the function;
+   - *applies:* the effect acts on these materials and media;
+   - *direction:* it pushes the quantity the claimed way;
+   - *conservation:* it is consistent with energy and mass conservation and the second law in steady operation;
+   - *size:* it is within about a hundredfold of what is needed.
+
+   Any "no" means feasibility 0. If all five are yes, Linsey's second question gives 1 (difficult) or 2. The examples in the prompt are textbook cases, none taken from a rated concept.
+3. **Ten sampled answers per concept** (temperature 0.7). A concept is valid if more than 5 of the 10 say valid, invalid if more than 5 say invalid, and otherwise undecided. An undecided concept cannot pass the feasibility gate. An unreadable answer is never counted as invalid (the old check counted it so).
+4. **Stability** is measured without a second run: the majority of answers 1–5 is compared with the majority of answers 6–10.
+5. **Two judges, run independently:** gpt-oss-120b (the primary, the same model as before, so only the method changes) and Qwen3-VL-32B. Their agreement is reported, and so is a panel that needs both to agree.
+
+**Fresh held-out ratings.** The 175 earlier ratings shaped these questions, so they are reported only as a development set, and its κ is optimistic.
+- 100 new generated concepts: 20 per source, seed 29, excluding all 175 rated before (`r3_blind_sample.py CONCEPTS OUT 20 29 e5p`).
+- I rate them blind with the same tree, before any physics score exists, and save the ratings with their SHA-256.
+- A second Claude rater rates the same sheet independently with the same tree. It runs in a fresh context and sees only the sheet and the tree. Its agreement with me is the rater–rater reference, as in Vandevenne's two judges.
+
+**Pass marks** (gpt-oss majority vote, held-out ratings unless noted).
+
+| Check | Accept if |
+|---|---|
+| κ vs my ratings, undecided counted as invalid | ≥ 0.6 (bootstrap 95% interval reported) |
+| Verdict changes between the two halves of the votes | ≤ 3% of concepts (old check: 7% between runs) |
+| Undecided concepts | ≤ 5% |
+| Restated known solutions and dated inventions called valid (not held out) | ≥ 90% |
+
+- Reported without a mark: κ against the second Claude rater, the Claude–Claude κ, judge–judge κ, the panel, decided-only κ, and the old check on the same 100 concepts.
+- If all four pass, this becomes the physics gate for any later E5 scoring. It does not change the E5-R3 verdicts, which stand as recorded. If any fails, the gate stays unvalidated and no feasibility claim rests on it.
+- Cost: one GPU job, about 2,245 concepts × 10 answers × 2 judges, likely 1–2 hours on one GPU.
+
 ---
 
 ## Supporting checks

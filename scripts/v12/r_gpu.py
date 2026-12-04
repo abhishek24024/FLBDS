@@ -4,6 +4,7 @@
   rewrite  Qwen2.5-72B rewrites every concept (generated, known-solution controls, dated controls) into one template
   judge    pipeline J: physics check + SAPPhIRE comparison with the retrieved papers (any judge model)
   tag      pipeline G: tag every prior-art paper (serves the function? which effects?) and every concept (which effect?)
+  physics  E5-P: decision-tree physics check, --votes sampled answers per concept (any judge model)
 
 Usage: python scripts/v12/r_gpu.py STAGE --model PATH --data DIR
 DIR holds e5_concepts_with_prior_art.jsonl, e5_controls_with_prior_art.jsonl, r_dated.jsonl, e5_prior_art_pool.json.
@@ -60,22 +61,27 @@ def graph_papers(d: Path, rows: list[dict]) -> dict[str, dict[str, dict]]:
     return g
 
 
-def run(llm, prompts: list[str], max_tokens: int, reasoning: bool) -> list[str]:
+def run(llm, prompts: list[str], max_tokens: int, reasoning: bool, n: int = 1, temperature: float = 0.0):
+    """One text per prompt (n=1), or a list of n sampled texts per prompt."""
     from vllm import SamplingParams
 
     sysmsg = [{"role": "system", "content": "Reasoning: low"}] if reasoning else []
     outs = llm.chat(
         [sysmsg + [{"role": "user", "content": p}] for p in prompts],
-        SamplingParams(temperature=0.0, max_tokens=max_tokens, seed=1),
+        SamplingParams(temperature=temperature, max_tokens=max_tokens, seed=1, n=n),
     )
-    return [o.outputs[0].text for o in outs]
+    if n == 1:
+        return [o.outputs[0].text for o in outs]
+    return [[x.text for x in o.outputs] for o in outs]
 
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("stage", choices=("rewrite", "judge", "tag"))
+    ap.add_argument("stage", choices=("rewrite", "judge", "tag", "physics"))
     ap.add_argument("--model", required=True)
     ap.add_argument("--data", required=True)
+    ap.add_argument("--votes", type=int, default=10, help="physics: sampled answers per concept")
+    ap.add_argument("--temperature", type=float, default=0.7, help="physics: sampling temperature")
     a = ap.parse_args()
     from vllm import LLM
 
@@ -111,6 +117,38 @@ def main():
 
     norm = {x["id"]: x["norm"] for x in map(json.loads, open(d / "r_normalised.jsonl"))}
     rows = [r for r in rows if norm.get(r["id"])]
+
+    if a.stage == "physics":
+        texts = run(
+            llm,
+            [rc.physics_prompt(norm[r["id"]], req[r["requirement"]]) for r in rows],
+            1500,
+            reasoning,
+            n=a.votes,
+            temperature=a.temperature,
+        )
+        bad = 0
+        with open(d / f"r_physics_{tag}.jsonl", "w") as f:
+            for r, ts in zip(rows, texts):
+                ans = [rc.parse_json(t, "mechanism") for t in ts]
+                trees = [rc.physics_tree(j) for j in ans]
+                bad += sum(v is None for v, _ in trees)
+                f.write(
+                    json.dumps(
+                        {
+                            "id": r["id"],
+                            "set": r["set"],
+                            "judge": tag,
+                            **rc.physics_vote(trees),
+                            "half_a": rc.physics_vote(trees[: a.votes // 2])["valid"],
+                            "half_b": rc.physics_vote(trees[a.votes // 2 :])["valid"],
+                            "answers": ans,
+                        }
+                    )
+                    + "\n"
+                )
+        print(f"physics {tag}: {len(rows)} rows x {a.votes} votes, {bad} unreadable answers", flush=True)
+        return
 
     if a.stage == "judge":
         texts = run(
