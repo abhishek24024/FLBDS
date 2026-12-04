@@ -10,10 +10,11 @@ cd /home/abhishek24024/flbds_v12
 echo "$(date) broker CUDA_VISIBLE_DEVICES=$CUDA_VISIBLE_DEVICES"
 PICK=""
 for g in ${CUDA_VISIBLE_DEVICES//,/ }; do
-  if CUDA_VISIBLE_DEVICES=$g python -c "import torch,sys;sys.exit(0 if torch.cuda.is_available() else 1)" 2>/dev/null; then
+  # vLLM asks for 88% of the card, so the assigned GPU must be almost empty (memory left by another process fails it).
+  if CUDA_VISIBLE_DEVICES=$g python -c "import torch,sys;f,t=torch.cuda.mem_get_info();print(f'free {f/2**30:.1f} of {t/2**30:.1f} GiB');sys.exit(0 if f>0.9*t else 1)"; then
     PICK=$g; break
   fi
-  echo "assigned GPU $g cannot start CUDA"
+  echo "assigned GPU $g cannot start CUDA or is not free"
 done
 [ -z "$PICK" ] && { echo NO_WORKING_GPU; exit 1; }
 export CUDA_VISIBLE_DEVICES=$PICK
