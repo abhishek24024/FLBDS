@@ -628,6 +628,40 @@ Round 3 showed two faults in the shared physics check. It is unstable: 7% of ver
 - If all four pass, this becomes the physics gate for any later E5 scoring. It does not change the E5-R3 verdicts, which stand as recorded. If any fails, the gate stays unvalidated and no feasibility claim rests on it.
 - Cost: one GPU job, about 2,245 concepts × 10 answers × 2 judges, likely 1–2 hours on one GPU.
 
+### E5-P results (4 Dec 2026, GPU job 9258)
+
+**Ratings and job.**
+- My ratings were committed before the run (`e5p_ratings_claude.csv`, SHA-256 `cef6abf6…`): 35 of 100 physically wrong, 18 difficult, 47 buildable.
+- The second rater's were committed before the run too (`e5p_ratings_claude_b.csv`, `ac6b488a…`): 47 wrong, 11 difficult, 42 buildable.
+- The job ran in 25 minutes on one GPU, with 0 unreadable answers from gpt-oss and 2 of 22,450 from Qwen. Data: `docs/v12/results/p/`. Bold = fails its pass mark.
+
+| Check (pass mark) | gpt-oss (primary) | Qwen | Old check (gpt-oss, round 3) |
+|---|---|---|---|
+| κ vs my held-out ratings (≥ 0.6) | **0.54** (95% CI 0.36–0.70; 79% agree) | 0.44 (0.24–0.62) | 0.38 (0.21–0.55) |
+| Verdict changes between vote halves (≤ 3%) | **6.7%** | 1.4% | 7% between whole runs |
+| Undecided (≤ 5%) | 2.8% | 0.7% | n/a |
+| Known solutions and dated inventions called valid (≥ 90%) | 90.9% (159 of 175) | 92.6% | n/a |
+| κ vs the second rater | 0.49 | 0.38 | |
+| κ vs my development ratings (175) | 0.49 | 0.43 | 0.34 |
+
+- **Rater–rater κ (me vs the second Claude rater):** 0.76 (95% CI 0.63–0.88; 88% agree). The second rater is stricter: 47 wrong against my 35.
+- **Judge–judge κ (gpt-oss vs Qwen):** 0.64. A panel that needs both judges to agree reaches κ 0.52, with 12 of the 100 undecided.
+
+**The new check fails two of the four marks, so the physics gate stays unvalidated** and no feasibility claim rests on it.
+
+- **It is better than the old check, but not good enough.** On the same 100 held-out concepts, κ rose from 0.38 to 0.54, and on the development ratings from 0.34 to 0.49. It still falls short of the 0.6 mark and well short of the rater–rater 0.76, so the judge agrees with either rater less than the two raters agree with each other.
+- **gpt-oss's errors run both ways.** Of my 35 wrong concepts it called 10 valid; of my 65 valid ones it called 8 invalid. Its most common "no" is to the size question.
+- **Qwen is stable but too lenient.** Its halves flip only 1.4%, but it calls 16 of my 35 wrong concepts valid.
+- **Stability fails as measured, but the full vote is steadier.** gpt-oss gives the same answer on all 10 samples for only 66% of concepts at temperature 0.7, so two 5-answer halves differ on 6.7%. A single half differs from the full 10-answer verdict on only 1.8%. The mark was set on halves, so the row fails as written.
+- **Known designs pass.** 91% of restated known solutions and dated inventions are called valid. Their rewrites are short and generic, so they are mainly a test against false alarms.
+
+**What this means.** The decision tree and voting improved agreement by about 0.16 κ, but an open-weight judge still does not rate physics as consistently as two careful raters. Feasibility counts from either check remain descriptive. The E5 estimate is unchanged.
+
+**Next steps, if pursued.** The 100 held-out ratings have now been used, so any further change needs a fresh set.
+- Run the judge at temperature 0 with several prompt orderings instead of sampling.
+- Rate the five questions separately against the per-question answers, to find which question carries the disagreement. The size question is the likely one.
+- Use the strongest available judge for physics only.
+
 ---
 
 ## Supporting checks
