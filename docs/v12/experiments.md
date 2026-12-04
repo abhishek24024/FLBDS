@@ -548,6 +548,44 @@ Rounds 1 and 2 used the same test sets for both diagnosis and scoring. Round 3 i
 - If every row passes, G is used for claims. If the style row is the only failure, G's results are reported as provisional, with the content difference between controls and generated concepts named as the confound. Otherwise nothing is claimed.
 - If G is used, the 2,070 concepts are rescored, and I blind-rate every concept G calls feasible and novel (up to 60, mixed with an equal number of others) before any claim.
 
+### E5-R3 results (4 Dec 2026, GPU job 9237)
+
+All stages ran: 0 of 2,245 rewrites unreadable, 5 gpt-oss and 1 Qwen judgements unreadable. The known-solution search added 7,816 papers, and 18,980 papers were tagged in all; 3,177 serve their function. Data: `docs/v12/results/r3/`. Bold = fails its pass mark.
+
+**Disclosure.** While testing `r_compare.py` on round-2 data on 28 Nov, I saw one held-out number before this run: round 2's physics κ against the held-out ratings, 0.22. The physics prompt was already fixed for round 3 and was not changed, so this could not steer any change. The rest of that dry-run output was deleted unread.
+
+| Held-out check (pass mark) | J gpt-oss | J Qwen | J both | G graph |
+|---|---|---|---|---|
+| New-effect inventions called novel (≥ 3 of 5) | 3 of 5 (2 undecided) | **1 of 5** (3 undecided) | **1 of 5** | **2 of 5** (3 undecided) |
+| Incremental inventions called novel (≤ 1 of 10) | 1 of 10 | 0 of 10 | 0 of 10 | 0 of 10 |
+| Shared physics check vs Claude (κ ≥ 0.6) | **0.26** for all (80% agree; 95% CI −0.03 to 0.53) | | | |
+| Claude-known and valid, called novel (≤ 10%) | **30.4%** (14 of 46) | 8.7% | 8.7% | 6.5% (3 of 46) |
+| Restated known solutions called feasible and novel (≤ 10%) | 2.6% | 1.3% | 0% | 0.7% |
+| Style after rewriting (AUC ≤ 0.65) | **0.668** for all (requirement-matched: 0.768) | | | |
+
+| Development set (no pass mark) | J gpt-oss | J Qwen | J both | G graph | G, round 2 |
+|---|---|---|---|---|---|
+| New-effect inventions called novel | 2 of 5 | 0 of 5 | 0 of 5 | 3 of 5 | 3 of 5 |
+| Incremental inventions called novel | 1 of 4 | 1 of 4 | 1 of 4 | 0 of 4 | 0 of 4 |
+| Claude-known called novel | 30.4% | 18.5% | 10.9% | 6.5% (6 of 92) | 17.4% (16 of 92) |
+| Physics κ vs Claude (115 ratings) | 0.39 (95% CI 0.13 to 0.63) | | | | 0.68 |
+| Concepts called feasible and novel | 7.3% | 2.6% | 1.4% | 0.7% | 1.7% |
+
+**G fails three rows (new-effect, physics, style), so by the rules above nothing is claimed** and the 2,070 concepts are not rescored for claims. No pipeline passes every row.
+
+- **G's novelty logic was right on every held-out invention it could decide.** It called 2 of 2 decided new-effect inventions novel (ultrasonic wafer levitation 1996, superhydrophobic drag reduction 1999) and 0 of 10 incremental ones. All 15 effect tags were correct. The 3 undecided cases (electrostatic chuck 1973, riblets 1978, lotus glass 1997) have no tagged paper before their year that serves the function: Crossref holds 26–34 earlier abstracts for each, none on the function. The rules named this risk for 1973 and 1978 in advance and count undecided as not novel, so the row fails as written. The test is limited by old literature, not by G's lookup: genuinely new effects are mostly old, and indexed abstracts before about 1990 are sparse.
+- **The two G changes fixed most known designs being called novel.** Claude-known concepts called novel fell from 17.4% to 6.5% on the development set and are 6.5% on the held-out set. The 3 held-out misses are coverage gaps: two capillary-adhesion grippers and an electroactive-polymer panel, all known, but no serving paper in the graph uses them.
+- **The physics check is unstable, not merely weak.** The judge prompt and the rewrites (2,228 of 2,230 identical) are unchanged since round 2, and sampling is at temperature 0. Yet gpt-oss changed its physics verdict on 156 of 2,230 concepts (7%), including 7 of the 115 development ratings. That moved κ from 0.68 to 0.39, because only 19 of the 115 are physically wrong by Claude's ratings, and a few flips swing κ a lot. Round 2's pass was within this noise. The likely cause is that batched GPU inference is not bit-exact, and gpt-oss's long reasoning amplifies small differences.
+- **Style is unchanged** (AUC 0.668; 0.768 with requirements matched). This is the content difference between mainstream controls and unusual generated mechanisms described in round 2.
+- **J gpt-oss now passes the new-effect row** (3 of 5) but still calls 30% of known concepts novel, so it stays unusable.
+
+**What this means for the 2,070 concepts.** G, the best measure so far, calls 0.7% of them feasible and novel (about 14). Its remaining errors are known designs missing from the graph, so most of these are probably known as well. Nothing is claimed, and the E5 estimate stands: most likely no real innovation, fewer than 1% with more than 95% confidence.
+
+**Next steps, if pursued.**
+1. **Physics.** Take a majority vote over 3–5 runs or several judges, and report the flip rate. Measure κ with a bootstrap interval; at 14–19 invalid cases a single κ is too noisy to pass or fail on.
+2. **New-effect test.** Add post-1990 new-effect inventions, where earlier literature is indexed. Otherwise add pre-1990 papers from a source with older abstracts, and count "no earlier serving paper" as its own outcome, not a fail.
+3. **Coverage.** Capillary adhesion and electroactive polymers still lack serving papers; the known-solution query for them should be checked by hand.
+
 ---
 
 ## Supporting checks
