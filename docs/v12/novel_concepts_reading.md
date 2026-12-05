@@ -100,3 +100,43 @@ Columns:
 - The best concepts are competent reuses of known solutions. The concepts that look new are new because their physics fails.
 - The generator would gain most from a hard physics filter before novelty is judged. On this reading that would remove about 60% of the flagged set.
 - E5-P showed the open-weight judges cannot yet be that filter reliably.
+
+## Second reading: independent blinded reviewer (5 Dec 2026)
+
+A separate reviewer agent read the same 39 concepts and rated them blind.
+
+- **What it saw:** the concepts shuffled, with their requirement cards, from `results/n39/concepts.md`. The order key is in `results/n39/key.json`.
+- **What it could not see:** pipeline flags, my verdicts or any repository file.
+- **Rating method:** the same Linsey tree, and a web search for prior art before calling anything "not new". Its files are `results/n39/review.csv` and `review.md`. It checked its citations by web search; I have not re-checked them.
+
+| | Me (unblinded, from memory) | Reviewer (blinded, web-checked) |
+|---|---|---|
+| Physics 0 / 1 / 2 | 23 / 13 / 3 | 17 / 14 / 8 |
+| Mean like (1–5) | 1.72 | 1.59 |
+| Novel (new effect for the job) | 0 | 0 (34 no with cited prior art, 5 unsure, all with physics 0) |
+
+**Agreement on physics:**
+
+- Exact score: 21 of 39 (κ 0.24 over three levels).
+- Works or not: 27 of 39 (κ 0.40).
+- This is lower than the agreement between the two blinded raters in E5-P (κ 0.76). One reason is that this set was picked to be unusual, which is exactly where physics calls are hardest.
+
+**Where the reviewer's evidence corrects me** (I scored too low):
+
+- **MR-fluid grippers (`ADH-02/NATURE/2/3`, `/ORG_FAR/2/2`):** field-controlled MR-fluid tack adhesion to glass has been demonstrated at about 7 kPa (Lanzetta & Iagnemma 2013). They still fail the no-residue brief.
+- **Magnetic-particle elastomer (`ADH-02/NATURE/0/3`):** field-switched adhesion to non-magnetic objects is real (Testa et al. 2020), even though "magnetic attraction" is the wrong mechanism.
+- **Heat-switched superhydrophobic coating (`WET-02/NONE/2/2`):** PNIPAAm on a rough substrate switches all the way to superhydrophobic (Sun et al. 2004). My claim of "only about 90°" was wrong.
+- **Pressurised floor panels (`STR-01/...`):** about 30× short, which is inside the tree's 100× size rule. So they score 1, not 0.
+
+**Where it is stricter than me:**
+
+- **Ultrasonic wafer gripper (`ADH-02/NONE/0/4`):** squeeze films repel. The commercial grippers hold through Bernoulli or vacuum, which the brief rules out. I accept this; my 2 was too generous.
+- **Liquid-crystal green film (`OPT-01/...`):** reflectance from path length in a single layer is a few percent, not 60%.
+- **Piezo radome (`WET-02/ORG_KNOWN/1/3`, its 1 to my 2):** an electrode layer across the aperture would itself block the RF signal, so the piezo must be driven from the rim.
+
+**Conclusion.** The two readings disagree on a third of the physics calls. They agree completely on the point the user asked about: **none of the 39 concepts flagged as novel uses a physical effect new to its job.**
+
+- The reviewer found and cited prior art for 34 of them, including all 8 it rated as working with existing technology.
+- The other 5 have broken physics, so whether they are new does not matter.
+- Its top designs were gecko pads for glass climbing, a shape-memory-polymer dry adhesive for spacecraft, and microfibre pads for spacecraft. All three are known solutions.
+- It found five possible gaps at the application level: a known effect on a product it may not have been published for. These are unverified, and none is a new effect. The radome piezo is the only one both readings liked.
