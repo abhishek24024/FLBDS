@@ -493,7 +493,7 @@ All stages ran: 0 of 2,230 rewrites unreadable, 2 gpt-oss and 1 Qwen judgements 
 - **The rewriter ignored the length rule.** `how_it_works` has a median of 11 words, not 25–30. Lengths are now matched (controls 26.4 words, generated 25.4; round 1: 33.8 against 28.9) and the style AUC fell to 0.669, but the requirement-matched AUC stays at 0.768. Controls and generated concepts differ in content (mainstream against unusual mechanisms), which no rewrite can remove. This row probably cannot pass as designed.
 - **J is not improved by more fixes on its side.** It still cannot decide most dated positives, because its 14 papers per concept rarely serve the same function before the date, and gpt-oss still names known solutions loosely (37% of Claude-known concepts called novel).
 
-**What this means for the 2,070 concepts.** Nothing is claimed. G's 35 feasible-and-novel concepts are not rated. Its errors in this round are mostly known designs missing from the papers, so most of the 35 are likely to be known as well. The estimate under E5 (most likely no real innovation, fewer than 1% with more than 95% confidence) stands.
+**What this means for the 2,070 concepts.** Nothing is claimed. G's 35 feasible-and-novel concepts are not rated. Its errors in this round are mostly known designs missing from the papers, so most of the 35 are likely to be known as well. The estimate under E5 (most likely no real innovation, fewer than 1% with more than 95% confidence) stands. *(Correction, 6 Dec 2026: this estimate is a judgement, not a computed bound. The computed bound is 5.8%: 0 of 50 random generated concepts, one-sided 95%.)*
 
 **Next steps, if pursued.** Every further fix is checked on the same 9 dated controls and 92 Claude ratings, so further rounds risk fitting the measure to its tests. Before any round 3:
 1. Collect a fresh held-out set: at least 10 new dated new-effect inventions, at least 10 incremental ones, and about 60 more concepts rated blind by Claude. Score round 3 only on these.
@@ -579,7 +579,7 @@ All stages ran: 0 of 2,245 rewrites unreadable, 5 gpt-oss and 1 Qwen judgements 
 - **Style is unchanged** (AUC 0.668; 0.768 with requirements matched). This is the content difference between mainstream controls and unusual generated mechanisms described in round 2.
 - **J gpt-oss now passes the new-effect row** (3 of 5) but still calls 30% of known concepts novel, so it stays unusable.
 
-**What this means for the 2,070 concepts.** G, the best measure so far, calls 0.7% of them feasible and novel (about 14). Its remaining errors are known designs missing from the graph, so most of these are probably known as well. Nothing is claimed, and the E5 estimate stands: most likely no real innovation, fewer than 1% with more than 95% confidence.
+**What this means for the 2,070 concepts.** G, the best measure so far, calls 0.7% of them feasible and novel (about 14). Its remaining errors are known designs missing from the graph, so most of these are probably known as well. Nothing is claimed, and the E5 estimate stands: most likely no real innovation, fewer than 1% with more than 95% confidence (a judgement; the computed bound is 5.8%, see the correction under E5-R2).
 
 **Next steps, if pursued.**
 1. **Physics.** Take a majority vote over 3–5 runs or several judges, and report the flip rate. Measure κ with a bootstrap interval; at 14–19 invalid cases a single κ is too noisy to pass or fail on.

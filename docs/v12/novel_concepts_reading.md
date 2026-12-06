@@ -96,7 +96,7 @@ Columns:
 
 ## What it means for the project
 
-- It agrees with the measured E5 estimate: most likely no real innovation, fewer than 1% with more than 95% confidence.
+- It agrees with the E5 estimate: most likely no real innovation. The "fewer than 1%" figure given earlier was a judgement; the computed bound is 5.8% (0 of 50 random concepts, one-sided 95%).
 - The best concepts are competent reuses of known solutions. The concepts that look new are new because their physics fails.
 - The generator would gain most from a hard physics filter before novelty is judged. On this reading that would remove about 60% of the flagged set.
 - E5-P showed the open-weight judges cannot yet be that filter reliably.
