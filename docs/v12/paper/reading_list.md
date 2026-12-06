@@ -16,7 +16,7 @@ Papers grouped by the concept they give the project, in reading order. ★ = rea
 
 | Paper | Concept | Where FLBDS uses it |
 |---|---|---|
-| ★ Keshwani et al. 2017, *Comparing novelty of designs from biological inspiration with brainstorming*, J. Eng. Design [5] | Biology gives more novel ideas than brainstorming, measured with SAPPhIRE | The hypothesis FLBDS tests with a language model |
+| ★ Keshwani et al. 2017, *Comparing novelty of designs from biological inspiration with brainstorming*, J. Eng. Design [5] | Biology cards gave slightly higher mean SAPPhIRE novelty than brainstorming (p = 0.051, borderline), but no more highly novel concepts | The hypothesis FLBDS tests; the SAPPhIRE novelty procedure; the 70% rater-agreement bar |
 | ★ Wilson, Rosen, Nelson, Yen 2010, *The effects of biological examples in idea generation*, Design Studies [6] | Biological examples raise novelty **without** the fixation that engineered examples cause | Why E4/E5 have an "engineered analogue" control |
 | Jansson, Smith 1991, *Design fixation*, Design Studies 12(1) (not cited) | **Fixation**: designers copy features of an example they are shown | What E4 found: models copy the organism 96–100% of the time |
 | ★ Fu et al. 2013, *The meaning of "near" and "far"*, J. Mech. Des. [8] | **Analogical distance**: far sources can help or hurt; distance must be controlled | The "far principle without biology" control |
