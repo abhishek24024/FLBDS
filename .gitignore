@@ -46,3 +46,6 @@ flbds_v5.md
 *packet*.md
 *screening_packet*
 
+
+# Human-rating key: rebuilt by scripts/v12/human_build_packet.py; kept out of the public repo so raters cannot see it
+docs/v12/human_review/key_COORDINATOR_ONLY.json
