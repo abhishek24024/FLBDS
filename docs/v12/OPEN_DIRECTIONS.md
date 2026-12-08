@@ -1,12 +1,12 @@
-# What to explore next: a plan for the next semester
+# Open directions: what the research still needs to be complete
 
-The December 2026 report (`paper/paper.pdf`) is an interim result. It leaves three things open:
+The report (`paper/paper.pdf`) answers some of its questions and leaves others open. For the research to count as complete and strong, three gaps have to close:
 
 - **Measurement:** no automatic novelty or physics measure passed its marks, and the reference ratings come from AI.
 - **Innovation:** no feasible and new concept was found, and whether biology changes that rate is unanswered.
 - **The design path:** it rests on 6 base cards and 4 audited design models.
 
-This file lists what could be explored to close those gaps, in the order that makes later steps trustworthy. Each item gives:
+This file lists the paths that would close those gaps, and further paths that would raise the work's value, in the order that makes later steps trustworthy. Each item gives:
 
 - why it matters, in terms of the gap it closes and the review item it answers (`paper/third_party_review.md`);
 - the experiment, written as **measured = f(changed | kept fixed)**, as in the experiments file;
@@ -150,7 +150,7 @@ Only start this section once A2 and A4 pass.
   - the mechanism explanation scored against solution cards;
   - photo vs name vs both, to test whether the photo adds anything beyond the name.
 
-## D. Bigger prospects (pick at most one)
+## D. Further paths that would raise the work's value
 
 ### D1. From concept to tested object (L)
 
@@ -185,19 +185,33 @@ Only start this section once A2 and A4 pass.
 - **Reference rater:** record the exact rater model and version for any new AI ratings.
 - **Pass marks:** keep writing them down before scoring. Reviewers rated this the project's strongest habit.
 
-## A possible order for the semester
+## When the research can be called complete
 
-| Weeks | Work | Decision at the end |
+The study answers its own questions when all of these hold:
+
+1. **Measures validated against people.** Human raters agree with each other, and the novelty and physics measures pass their pre-written marks against human ratings and dated inventions (A1–A4).
+2. **Innovation measured fairly.** The feasible-and-new rate is measured with those measures, for a generator built to innovate (B1) and at least one other model (B3). Both effect-level and application-level novelty are reported (A5).
+3. **The biology question answered.** Far organism against the same principle without biology, with a sample large enough to rule an effect in or out (B4).
+4. **The design-path findings confirmed at size.** All design models audited, and E3–E4 on at least 30 base cards (C1, C2).
+5. **Reproducible by others.** A licence, pinned versions, and the cards, design models and controls released (E, D3).
+
+A negative answer on points 2 and 3 is still a complete result, once points 1, 4 and 5 hold.
+
+## Suggested order
+
+Each stage unlocks the next. The stages are ordered by dependency, not by calendar.
+
+| Stage | Work | Question it settles |
 |---|---|---|
-| 1–2 | A1 step 1 (human spot check); A5; licence and version pinning | Are AI ratings close enough to human ones to keep using them for development? |
-| 3–6 | A2 patents; A3 dated inventions; A4 physics check | Does a novelty measure and a physics check pass on held-out data? If not, the semester's main result is the measurement work itself. |
-| 5–8, in parallel | C1 audit; C2 larger E3–E4 | Is the design-path result (optimiser over language model; organisms as instructions) confirmed at a size that can show it? |
-| 7–11 | B1 generator; B3 other generators | Any feasible and new concepts, confirmed by humans? |
-| 11–14 | B4 biology question, if B1 gives a measurable rate; otherwise D3 benchmark | Does biology help, now that it can be measured? |
-| 14–16 | Write-up; one D item if time allows | Workshop paper (negative results or AI-for-design), or a conference paper (ASME IDETC) if B1/B4 are positive |
+| 1 | A1 step 1 (human spot check); A5; licence and version pinning | Are AI ratings close enough to human ones to keep using them during development? |
+| 2 | A2 patents; A3 dated inventions; A4 physics check | Does a novelty measure and a physics check pass on held-out data? If not, the measurement work itself is the main result. |
+| 2, in parallel | C1 audit; C2 larger E3–E4 | Is the design-path result (optimiser over language model; organisms as instructions) confirmed at a size that can show it? |
+| 3 | B1 generator; B3 other generators | Are there any feasible and new concepts, confirmed by people? |
+| 4 | B4 biology question, if B1 gives a measurable rate; otherwise D3 benchmark | Does biology help, now that it can be measured? |
+| 5 | Write-up; a D item | A workshop paper (negative results or AI for design), or a conference paper (ASME IDETC) if B1/B4 are positive |
 
-**If only three things get done, do these:**
+**The three paths that matter most:**
 
 1. A1, because it answers the reviewer's main objection.
-2. A2 with A4, because it gives measures that pass.
+2. A2 with A4, because they give measures that pass.
 3. B1, because it is the first generator designed to innovate rather than recall.
