@@ -105,12 +105,14 @@ Each experiment is written as a function:
 - **Feasible:**
   - one attempt: 24.3%;
   - with physics feedback: 54.9% (+30.6 points, Holm p = 3×10⁻⁵);
-  - optimiser alone: 67.7%.
+  - optimiser alone: 67.7% (96 runs).
+- **Planned test, optimiser against feedback:** +11.1 points (95% CI −4.2 to +26.4), Holm p = 0.37, not significant. The gain came from heat exchangers; the optimiser did worse on phase-change storage (−22) and radiative cooling (−19). This run predates the S1 audit.
 
 **Inference.**
-- The optimiser must set the numbers: (d) beats (b) by 19–40 points in every model.
-- The language model chooses no better than chance: (d) against (f) is −6 to +14 points.
-- The system therefore optimises every compatible design model instead of asking the language model to choose.
+- **Over the 6 base cards** (the declared unit), (d) beats (b) by +35, +11 and +35 points (7B, 32B, 72B); the 32B difference has a 95% CI of −15 to +37. Pooled over the 82 variants it is +19 to +40.
+- **The language model's choice is not reliably better than chance:** (d) against (f) over base cards is −9, +6 and +16 points. With 6 base cards no sign-flip test can go below p = 0.031, so none survives Holm, and bootstrap intervals over 6 units are unreliable.
+- **The cards favour the optimiser:** every variant was selected with the same optimiser.
+- **Recommended (not yet in the code):** optimise every compatible design model and keep the best, instead of asking the language model to choose.
 
 ---
 
@@ -120,9 +122,9 @@ Each experiment is written as a function:
 |---|---|
 | **Goal** | Given a requirement card, does a biological source lead to a design model that can meet it? |
 | **Function** | feasible, chose the source's design model = f(source \| requirement card, method (d), language model) |
-| **Changed** | Source: none; "think about how nature solves this"; one organism; both organisms; both engineered analogues. |
+| **Changed** | Source: none; the nature sentence, "consider how organisms in nature solve this kind of problem"; one organism; both organisms; both engineered analogues (the same physical effects described from engineered products). |
 | **Measured** | Feasible; how often the chosen design model is the one the organism points to. |
-| **Kept fixed** | The same 82 cards; method (d); prompt apart from the source text; the order of design models is balanced, and a test checks that prompts do not give away the answer. |
+| **Kept fixed** | The same 82 cards; method (d); for each of 3 language models, the prompt apart from the source text; the order of design models is balanced, and a test checks that prompts do not give away the answer. |
 | **Runs** | 328 per source and model, 3 models. |
 | **Input → output** | Requirement card + source → design → feasible? |
 | **Compared by** | Paired over base cards. |
@@ -136,8 +138,9 @@ Each experiment is written as a function:
 | Both engineered analogues | 57.0% | 50.9% | 58.8% |
 
 **Inference.**
-- An organism acts as an instruction, not as information: shown one organism, the 32B and 72B models chose its design model 96–100% of the time (7B: 77–80%), whether or not it could work.
-- Biology did not improve the choice of a known design model.
+- An organism acts as an instruction, not as information: shown one organism, the 32B and 72B models chose its design model 96–100% of the time (7B: 77–80%), whether or not it could work. This is design fixation, as seen in people (Jansson & Smith 1991).
+- Because each organism points to one of the two design models, following it succeeds about half the time by construction.
+- Biology did not improve the choice: one organism lowered the 72B's rate by 13 points; the nature sentence raised the two larger models' rates by 6–11 points; none is significant over 6 base cards.
 - A first run was discarded because its "matched organism" had been picked using the answer.
 
 ---
@@ -150,7 +153,7 @@ Each experiment is written as a function:
 | **Function** | feasible and new = f(source \| requirement card, generator, prompt) |
 | **Changed** | Source, 5 levels, as in the table below. |
 | **Measured** | Primary: feasible and new (both judges must rate it new, fully feasible and fitting the requirement, and neither may name an existing solution with the same function and effect). Secondary: each judge's novelty. |
-| **Kept fixed** | 23 requirement cards; Qwen2.5-72B; prompt; 6 concepts per session; 3 seeds; a prior-art pool collected before generation (14 papers per concept). |
+| **Kept fixed** | 23 requirement cards; Qwen2.5-72B; prompt; 6 concepts per session; 3 seeds; 14 prior-art papers per concept: 10 from a pool collected before generation, 4 found on Crossref per concept. |
 | **Runs** | 23 × 5 × 3 = 345 sessions, 2,070 concepts; plus 151 known solutions restated as concepts (control). |
 | **Input → output** | Requirement + source → 6 concepts → each compared with its prior art by two judges (phi-4, Qwen3-VL-32B). |
 | **Compared by** | Paired over the 23 cards, Holm over 3: far organism against none, against the nature sentence, and against far principle. |
@@ -172,13 +175,13 @@ The five sources:
 | Known solutions (control) | 1.3% | 0 |
 
 **Inference.**
-- **No source differs.** Far organism against none was +1.2 points (95% CI −0.7 to 3.4); Holm p = 1.0 for all three comparisons.
+- **Source comparisons are descriptive only**, because the judges failed their checks. Far organism against none was +1.2 points (95% CI −0.7 to 3.4); Holm p = 1.0 for all three comparisons. Whether biology raises the rate is unanswered, not answered "no".
 - **The judges cannot be trusted.**
   - They pass concepts as often as restated known solutions (1.5% against 1.3%).
   - They agree with each other only at κ = 0.16.
   - They gave the highest novelty to physically impossible concepts.
-- **Blinded rating of 60 concepts** (10 per source plus 10 controls): none feasible and new. For the 50 generated concepts, the one-sided 95% upper bound is 5.8%.
-- **Targeted screen of the 57 most promising concepts** (rated new and fully feasible by Qwen3-VL-32B): 42 known, 10 physically wrong, 5 not meeting the requirement, 0 feasible and new.
+- **Blinded rating of 60 concepts** (10 per source plus 10 controls): none feasible and new. For the 50 generated concepts, the one-sided 95% Clopper–Pearson upper bound is 5.8%. It bounds what this AI rater, judging prior art from its own knowledge, would call feasible and new, not the true rate.
+- **Targeted screen of the 57 most promising concepts** (rated new and fully feasible by Qwen3-VL-32B; rated unblinded, prior art from memory): 42 known, 10 physically wrong, 5 not meeting the requirement, 0 feasible and new.
 
 ---
 
@@ -213,7 +216,7 @@ The validation sets:
 - No method passes, so nothing is claimed.
 - **G is right on every invention it can decide.** That is 2 of 2 new-effect inventions and 0 of 10 incremental ones, with all 15 effect tags correct.
 - **G fails because old inventions (1973–1997) have no indexed earlier paper on their function.**
-- **J keeps calling known designs new**, even though J with gpt-oss alone passes the new-effect check.
+- **J trades one failure for another.** J with gpt-oss alone calls 30% of known designs new; J with both judges passes that check but finds only 1 of 5 new-effect inventions.
 - **The physics check was unstable:** 7% of verdicts changed between identical runs. That led to E5-P.
 
 ---
@@ -252,7 +255,7 @@ The validation sets:
 |---|---|
 | **Goal** | Read every concept a best measure called feasible and new, as a design reviewer would. |
 | **Function** | physics (0–2), meets brief, new = f(reader \| 39 flagged concepts, requirement cards) |
-| **Changed** | Reader:<br>- the rater, who knew the concepts were flagged;<br>- an independent reviewer, given the concepts shuffled and blind to the flags and to the first reading, who searched the web for prior art. |
+| **Changed** | Reader:<br>- the rater, unblinded (it knew the concepts were flagged) and citing prior art from memory;<br>- a second rater (a separate AI agent), given the concepts shuffled and blind to the flags and to the first reading, who searched the web for prior art. |
 | **Measured** | Physics on Linsey's scale; meets the brief; new; closest prior art. |
 | **Kept fixed** | The 39 concepts (G's 14 and the 29 both judges passed, 4 in both), with their requirement cards. |
 | **Runs** | 39 concepts × 2 readers. |
@@ -261,11 +264,12 @@ The validation sets:
 | | First reading | Second reading |
 |---|---|---|
 | Physics wrong or far too weak | 23 | 17 |
-| Physics sound and inside the brief | 9 | 6 |
+| Physically valid and inside the brief | 9 | 6 |
 | New effect for the job | 0 | 0 (prior art cited for 34; the other 5 do not work) |
 
 **Inference.**
-- The readers disagree on a third of the physics calls (κ 0.40 on works or not), but agree that none of the 39 is new.
+- The two raters disagree on a third of the physics calls (κ 0.40 on works or not), but agree that none of the 39 is new. The first reading is an unblinded opinion; the second is the one to cite.
+- The second rater noted five possible application-level gaps (a known effect on a product where it may not yet be published), none a new effect.
 - The failures are of four kinds:
   - an effect that cannot act on the materials;
   - an effect far too small;

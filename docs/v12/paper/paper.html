@@ -2,12 +2,12 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Does Biology Help a Language Model Invent? A Physics-Checked Evaluation of Bio-Inspired Design</title>
+<title>Does Biology Help a Language Model Invent? Evaluating Bio-Inspired Design with Physics Models, Prior Art and Blinded Ratings</title>
 <style>
   @page { size: A4; margin: 16mm 17mm 17mm 17mm; }
   :root { --ink:#1b1b1b; --muted:#555; --rule:#c9c9c9; --soft:#f4f4f4; }
   html { background:#fff; }
-  body { font-family:"Charter","Bitstream Charter","Georgia",serif; font-size:9.9pt; line-height:1.31; color:var(--ink); background:#fff; margin:0 auto; max-width:176mm; padding:0; }
+  body { font-family:"Charter","Bitstream Charter","Georgia",serif; font-size:9.7pt; line-height:1.28; color:var(--ink); background:#fff; margin:0 auto; max-width:176mm; padding:0; }
   h1 { font-size:16pt; line-height:1.22; text-align:center; margin:0 0 2mm; }
   .sub { text-align:center; color:var(--muted); font-size:9.4pt; margin:0 0 3.5mm; }
   h2 { font-size:11.4pt; margin:4.5mm 0 1.4mm; }
@@ -24,53 +24,38 @@
   figcaption { font-size:8.4pt; color:var(--muted); margin-top:1mm; }
   ul, ol { margin:0 0 1.8mm 5mm; padding-left:3mm; }
   li { margin:0 0 .6mm; }
-  .refs { font-size:7.9pt; line-height:1.2; columns:2; column-gap:6mm; }
-  .refs li { margin-bottom:.5mm; }
+  .refs { font-size:7.4pt; line-height:1.15; columns:2; column-gap:6mm; }
+  .refs li { margin-bottom:.4mm; }
   .avoid { break-inside:avoid; }
   b.fail { color:#9b1c1c; }
 </style>
 </head>
 <body>
-<h1>Does Biology Help a Language Model Invent?<br>A Physics-Checked Evaluation of Bio-Inspired Design</h1>
-<p class="sub">IP project report · 6 December 2026 · Code, data and every rating: github.com/abhishek24024/FLBDS</p>
+<h1>Does Biology Help a Language Model Invent?<br>Evaluating Bio-Inspired Design with Physics Models, Prior Art and Blinded Ratings</h1>
+<p class="sub">IP project report · 8 December 2026 · Code, data and every rating: github.com/abhishek24024/FLBDS</p>
 
-<div class="abstract"><p><b>Abstract.</b> Bio-inspired design borrows working principles from organisms to meet engineering needs. Recent AI tools write bio-inspired ideas as text and have a few people rate them. None checks whether an idea works, or whether it is new compared with published work. We built a system that identifies an organism from a photo, links its mechanism to an engineering requirement, and lets a numerical optimiser set every number and check it against physics equations. We then tested whether biology helps a language model write concepts that are both feasible and new. Following the controls of bio-inspired design studies, we compared five sources of inspiration on 23 requirements (2,070 concepts), and validated each automatic measure against blinded ratings, held-out ratings and dated inventions. Three findings stand out. (1) The optimiser, not the language model, makes designs work: it raised the share meeting every requirement from 24% to 68%. (2) Shown an organism, the larger models adopted its design 96–100% of the time whether or not it could work, so biology did not improve the choice. (3) No concept was both feasible and new: none of 50 in a random blinded sample (95% upper bound 5.8%), and none of the 39 our best automatic measures flagged. Automatic physics judges agreed with blinded ratings at κ = 0.54, against 0.76 between two raters.</p></div>
+<div class="abstract"><p><b>Abstract.</b> Recent AI tools for bio-inspired design write bio-inspired ideas as text that a few people rate; few check whether an idea works, and none we found checks requirements with physics equations or tests novelty against published work with controls. We built a system that identifies an organism from a photo, links its mechanism to an engineering requirement, and lets an optimiser set the numbers of a design that physics equations check. We then asked whether biology helps a language model write concepts that are both feasible and new, comparing five sources of inspiration on 23 requirements (2,070 concepts), and tested every automatic measure against pass marks set in advance, using known solutions, dated inventions and blinded ratings by an AI model (we had no human raters). (1) Language models set design numbers poorly: on one benchmark 24% of designs met every requirement in one attempt, 55% with physics feedback and 68% with an optimiser, though the planned optimiser-versus-feedback test was not significant. (2) Shown an organism, the larger models adopted its design 96–100% of the time whether or not it could work. (3) We found no concept that was both feasible and new, where new means using a physical effect not yet used for the function: none of 50 random concepts as rated by the AI rater (one-sided 95% upper bound 5.8% for that rating), and none of the 39 our best automatic measures flagged. No automatic measure passed all its marks (best physics judge κ = 0.54, against 0.76 between two instances of the AI rater), so whether biology raises the rate remains open.</p></div>
 
 <h2>1 Introduction</h2>
-<p>Many products copy a mechanism found in nature: self-cleaning surfaces from the lotus leaf, fog-collecting meshes from desert beetles, and pigment-free colour from the blue morpho butterfly. In controlled experiments, designers shown biological examples produce ideas rated higher in novelty [5, 6, 9], and large language models now find such examples quickly [10–13].</p>
-<p>Two problems limit what these tools show. <b>Nobody checks whether the ideas work.</b> In one study, AI-inspired ideas were rated more novel but less feasible than a baseline tool's [10]; in another, raters were told to ignore numbers [11]. <b>Novelty is judged by a few people from memory, not against published work.</b> Language models have memorised famous bio-inspired designs [14, 16], so recreating a known design can look like an invention.</p>
-<p>We ask: <i>does biology help a language model produce engineering concepts that both work and are new?</i> We contribute (1) a system in which the language model only chooses, while an optimiser sets the numbers and physics equations check every requirement (Section 3); (2) an evaluation built from bio-inspired design practice, with controls earlier studies lacked: a wrong organism, the same principle with the biology removed, restated known solutions, dated inventions and held-out ratings (Section 4); and (3) results on recognition, design, choice, innovation and measurement (Section 5). The main result is negative: from no source did we find a concept that is both feasible and new.</p>
+<p>Many products copy a mechanism found in nature: self-cleaning surfaces from the lotus leaf, fog-collecting meshes from desert beetles, and pigment-free colour from the blue morpho butterfly. In controlled experiments, designers shown biological examples produced ideas of higher novelty [6, 9] (borderline in [5]), and large language models now find such examples quickly [10–13].</p>
+<p>Two problems limit what these tools show. <b>Feasibility is rarely checked.</b> In one study, AI-inspired ideas were rated more novel but less feasible than a baseline tool's [10]; in another, raters were told to ignore numbers [11]; one group lab-tested selected generated materials [24]. <b>Novelty is judged by a few people from memory, not against published work.</b> Famous bio-inspired designs are easy to recall: in our pilot, naming the organism put its known use among the top 5 suggestions every time (Section 5.1), so recreating a known design can look like an invention.</p>
+<p>We ask: <i>does biology help a language model produce engineering concepts that both work and are new?</i> We contribute (1) a system in which an optimiser sets the numbers and physics equations check every requirement of the designs it can build (Section 3); (2) an evaluation built from bio-inspired design practice, with controls earlier studies lacked: the same principle with the biology removed, restated known solutions, dated inventions, and held-out ratings with pass marks set in advance (Section 4); and (3) results on recognition, design, choice, innovation and measurement (Section 5). The main result is negative: from no source did we find a concept that is both feasible and new, and whether biology changes that rate could not be measured reliably.</p>
 
 <h2>2 How bio-inspired design is evaluated, and the gap</h2>
-<p>Controlled design experiments give designers a problem with or without a biological example and score their ideas [5–9] by the measures of Shah et al. [1]: quantity, quality (how well an idea meets the requirements), novelty and variety. A second tradition measures novelty with SAPPhIRE [2]: a design is more novel the more abstract the element of its working at which it differs from existing solutions [3–5]. Feasibility is rated by people, often with Linsey's two questions: is it technically feasible, and is it difficult [9, 22]? AI systems are evaluated with worked examples or 1–6 raters, on benchmarks written by their authors [10–13]. Three lessons recur: novelty gains rarely come with feasibility gains [8–10]; famous cases are easy because models remember them [14, 16]; and simple methods can beat a language model [17]. Table 1 shows the gap.</p>
+<p>Controlled design experiments give designers a problem with or without a biological example and score their ideas [5–9] by the measures of Shah et al. [1]: quantity, quality (how well an idea meets the requirements), novelty and variety. A second tradition measures novelty with SAPPhIRE [2]: a design is more novel the more abstract the element of its working at which it differs from existing solutions [3–5]. Feasibility is rated by people, often with Linsey's two questions: is it technically feasible, and is it difficult [9, 22]? AI systems are evaluated with worked examples or 1–6 raters [10–13]. Lessons recur: novelty gains rarely come with feasibility gains [9, 10], and distant examples can lower both [8]; famous cases serve only as sanity checks [14], and rediscovery is informative only when the model sees only work published before the invention [16]; and simple methods can beat a language model [17]. Outside bio-inspired design, language-model research ideas were rated more novel but slightly less feasible than experts' [25], lost that lead once carried out [26], and a quarter borrowed substantially from existing papers [27]; language-model design concepts were rated more feasible but less novel than crowd concepts [28]; and AI design judges have been tested against expert agreement [29]. Table 1 shows the gap.</p>
 <table class="avoid">
 <tr><th>System</th><th>Starts from an image</th><th>Checks the physics</th><th>Novelty against published work</th><th>Evaluation</th></tr>
 <tr><td>BioSpark [10]</td><td>no</td><td>no</td><td>no</td><td>12-person user study, 2 raters</td></tr>
 <tr><td>Zhu et al. [11]</td><td>no</td><td>no</td><td>no</td><td>9 raters, one design project</td></tr>
-<tr><td>BioinspiredLLM [12]</td><td>no</td><td>no</td><td>no</td><td>question answering</td></tr>
 <tr><td>Bioinspired123D [13]</td><td>no</td><td>geometry only</td><td>no</td><td>320 prompts graded by hand</td></tr>
-<tr><td>This work</td><td>yes</td><td>every requirement</td><td>yes, with controls</td><td>automatic, with controls, ≥ 3 seeds, blinded reference ratings</td></tr>
+<tr><td>Luu et al. [24]</td><td>no</td><td>lab tests of selected designs</td><td>no</td><td>blind experts, model judge</td></tr>
+<tr><td>This work</td><td>yes</td><td>every requirement (design path); judged (concepts)</td><td>measured with controls; no measure passed</td><td>automatic, with controls, ≥ 3 seeds; blinded AI reference ratings</td></tr>
 <caption>Table 1. The closest AI systems for bio-inspired design.</caption>
 </table>
 
 <h2>3 The system</h2>
-<p>Table 2 defines the terms; each keeps exactly this meaning throughout.</p>
-<table class="avoid">
-<tr><th style="width:21%">Term</th><th>Meaning</th></tr>
-<tr><td>Physical effect</td><td>The physical law a mechanism relies on, such as thin-film interference or capillary adhesion, from one fixed list of 77. It connects biology to engineering.</td></tr>
-<tr><td>Solution card</td><td>One biological mechanism: organism, structure, how it works, and its physical effect.</td></tr>
-<tr><td>Requirement card</td><td>One real engineering need with no biology: the function, numeric targets and limits, and operating conditions. We use 23, in seven domains (heat, structures, fluid flow, adhesion, wetting, optics, mass transfer).</td></tr>
-<tr><td>Design model</td><td>A family of engineered designs using one physical effect, such as a multilayer reflector: design variables plus published equations that check every requirement. We use 11.</td></tr>
-<tr><td>Feasible</td><td>Meets every requirement of its card. In the design path a design model computes this; for concepts it is rated 0 (physically wrong), 1 (possible but difficult) or 2 (buildable today), following Linsey [22].</td></tr>
-<tr><td>Concept</td><td>A design idea written as text, not limited to the 11 design models, in SAPPhIRE's seven elements: parts, their properties, physical effect, phenomenon, input, change of state, and function.</td></tr>
-<tr><td>Source</td><td>The inspiration given with a requirement card, such as an organism, or nothing.</td></tr>
-<tr><td>Prior art</td><td>Published work that serves the same function as the requirement card.</td></tr>
-<tr><td>New</td><td>A concept meets the function with a physical effect that no prior art uses for it (SAPPhIRE novelty level 3 or above).</td></tr>
-<tr><td>Judge; rater</td><td>A judge is a language model that scores concepts automatically. A rater produces the blinded reference ratings (Section 4).</td></tr>
-<caption>Table 2. Terms.</caption>
-</table>
 <figure>
-<svg viewBox="0 0 700 250" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Helvetica, Arial, sans-serif" font-size="10.5">
+<svg viewBox="0 0 700 250" width="80%" style="display:block;margin:0 auto" xmlns="http://www.w3.org/2000/svg" font-family="Helvetica, Arial, sans-serif" font-size="10.5">
   <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#444"/></marker></defs>
   <text x="6" y="16" font-weight="700" font-size="11">(a) Design path: experiments E1–E4</text>
   <rect x="6" y="28" width="86" height="54" rx="6" fill="#fff" stroke="#444"/>
@@ -88,43 +73,57 @@
   <text x="81" y="164" text-anchor="middle" font-weight="700">Requirement card</text><text x="81" y="179" text-anchor="middle">+ one of five sources</text><text x="81" y="194" text-anchor="middle">(Table 3)</text>
   <rect x="174" y="146" width="132" height="62" rx="6" fill="#fff" stroke="#444" stroke-width="1.6"/>
   <text x="240" y="164" text-anchor="middle" font-weight="700">Generator</text><text x="240" y="179" text-anchor="middle">language model writes</text><text x="240" y="194" text-anchor="middle">6 concepts</text>
-  <rect x="324" y="146" width="160" height="62" rx="6" fill="#fdf3e1" stroke="#8a5a00"/>
-  <text x="404" y="164" text-anchor="middle" font-weight="700">Physics check</text><text x="404" y="179" text-anchor="middle">can it work? (feasibility</text><text x="404" y="194" text-anchor="middle">0, 1 or 2)</text>
-  <rect x="502" y="146" width="192" height="62" rx="6" fill="#fdf3e1" stroke="#8a5a00"/>
-  <text x="598" y="164" text-anchor="middle" font-weight="700">Novelty check</text><text x="598" y="179" text-anchor="middle">does any prior art use this</text><text x="598" y="194" text-anchor="middle">effect for this function?</text>
+  <rect x="324" y="146" width="160" height="62" rx="6" fill="#fff" stroke="#444" stroke-width="1.6"/>
+  <text x="404" y="164" text-anchor="middle" font-weight="700">Physics judge</text><text x="404" y="179" text-anchor="middle">language model rates</text><text x="404" y="194" text-anchor="middle">feasibility 0, 1 or 2</text>
+  <rect x="502" y="146" width="192" height="62" rx="6" fill="#fff" stroke="#444" stroke-width="1.6"/>
+  <text x="598" y="164" text-anchor="middle" font-weight="700">Novelty check</text><text x="598" y="179" text-anchor="middle">judge, or lookup of the effects</text><text x="598" y="194" text-anchor="middle">that prior art uses for the function</text>
   <line x1="156" y1="177" x2="172" y2="177" stroke="#444" marker-end="url(#ar)"/><line x1="306" y1="177" x2="322" y2="177" stroke="#444" marker-end="url(#ar)"/><line x1="484" y1="177" x2="500" y2="177" stroke="#444" marker-end="url(#ar)"/>
   <text x="598" y="222" text-anchor="middle" font-size="9.5" fill="#444">prior art: 18,980 papers</text>
-  <text x="404" y="222" text-anchor="middle" font-size="9.5" fill="#444">both checks validated (5.5)</text>
+  <text x="404" y="222" text-anchor="middle" font-size="9.5" fill="#9b1c1c">neither check passed its marks (5.5)</text>
   <rect x="6" y="236" width="11" height="9" fill="#eaf5ee" stroke="#2f7d4f"/><text x="22" y="244" font-size="9.5">biology</text>
   <rect x="72" y="236" width="11" height="9" fill="#e8f0fa" stroke="#245f9e"/><text x="88" y="244" font-size="9.5">engineering need</text>
   <rect x="180" y="236" width="11" height="9" fill="#fff" stroke="#444" stroke-width="1.6"/><text x="196" y="244" font-size="9.5">language model</text>
-  <rect x="280" y="236" width="11" height="9" fill="#fdf3e1" stroke="#8a5a00"/><text x="296" y="244" font-size="9.5">calculation or check</text>
+  <rect x="280" y="236" width="11" height="9" fill="#fdf3e1" stroke="#8a5a00"/><text x="296" y="244" font-size="9.5">calculation</text>
 </svg>
-<figcaption>Figure 1. The two paths. (a) A photo becomes a design whose numbers are set by an optimiser and checked by physics equations. (b) A language model writes free concepts, which are checked for physics and then compared with prior art.</figcaption>
+<figcaption>Figure 1. The two paths. (a) A photo becomes a design whose numbers are set by an optimiser and checked by physics equations. (b) A language model writes free concepts, which language-model judges check for physics and for novelty against prior art.</figcaption>
 </figure>
-<p><b>Design path.</b> A species-recognition model, BioCLIP 2 [19], names the organism. A language model (Qwen3-VL-32B) explains its mechanism and chooses a requirement card and a design model with the same physical effect. An optimiser, differential evolution [20], searches the design variables for the design with the most room to spare on its worst requirement, and the design model checks every requirement. Example: for the blue morpho, the language model chose a fade-proof blue coating and the multilayer reflector. Its own layer thicknesses reflected ultraviolet (peak near 330 nm); the optimiser's 11 layer pairs of about 57 nm met every requirement (peak within 4 nm of 470 nm, reflectance 0.82).</p>
+<table>
+<tr><th style="width:21%">Term</th><th>Meaning</th></tr>
+<tr><td>Physical effect</td><td>The physical law a mechanism relies on, such as thin-film interference or capillary adhesion, from one fixed list of 77. It connects biology to engineering.</td></tr>
+<tr><td>Solution card</td><td>One biological mechanism: organism, structure, how it works, and its physical effect.</td></tr>
+<tr><td>Requirement card</td><td>One real engineering need with no biology: the function, numeric targets and limits, and operating conditions. We use 23, in seven domains (heat, structures, fluid flow, adhesion, wetting, optics, mass transfer).</td></tr>
+<tr><td>Design model</td><td>A family of engineered designs using one physical effect, such as a multilayer reflector: design variables plus published equations that check every requirement. We use 11.</td></tr>
+<tr><td>Feasible</td><td>Meets every requirement of its card. In the design path (Figure 1a) a design model computes this; concepts are rated 0 (physically wrong), 1 (possible but difficult) or 2 (buildable today), following Linsey [22]. <i>Physically valid</i> means 1 or 2.</td></tr>
+<tr><td>Concept</td><td>A design idea written as text, not limited to the 11 design models, in SAPPhIRE's seven elements: parts, their properties, physical effect, phenomenon, input, change of state, and function.</td></tr>
+<tr><td>Source</td><td>The inspiration given with a requirement card: nothing, the nature sentence, an organism's solution card, or an <i>engineered analogue</i> (the same physical effect described from an engineered product, at the same length).</td></tr>
+<tr><td>Prior art</td><td>Published work that serves the same function as the requirement card.</td></tr>
+<tr><td>New</td><td>A concept meets the function with a physical effect that no prior art uses for it (SAPPhIRE novelty level 3 or above).</td></tr>
+<tr><td>Judge; rater</td><td>A judge is a language model that scores concepts automatically. A rater is an AI model (Claude) that produces the reference ratings, blind unless stated (Section 4).</td></tr>
+<caption>Table 2. Terms; each keeps exactly this meaning throughout.</caption>
+</table>
+<p><b>Design path.</b> A species-recognition model, BioCLIP 2 [19], names the organism. A language model (Qwen3-VL-32B) explains its mechanism and chooses a requirement card and a design model with the same physical effect (E3 tests whether it should choose). An optimiser, differential evolution [20], searches the design variables for the design with the most room to spare on its worst requirement, and the design model checks every requirement. In a pilot (before the reflector equations were corrected), the language model matched the blue morpho to a fade-proof blue coating and the multilayer reflector; its own layer thicknesses reflected ultraviolet (peak near 330 nm), while the optimiser's 11 layer pairs (about 57 nm, refractive indices 1.92 and 2.16) met every requirement (peak 4 nm from 470 nm, reflectance 0.82).</p>
 <p><b>Concept path.</b> The design path can only recreate the 11 known design models, so it cannot test innovation. For that, a generator (Qwen2.5-72B) writes free concepts for a requirement card, and two checks decide whether each can work and whether it is new (Figure 1b).</p>
 
 <h2>4 Research questions and method</h2>
-<table class="avoid">
+<table>
 <tr><th style="width:27%">Research question</th><th>Experiment: what changes; what is measured</th><th class="n">Size</th></tr>
-<tr><td><b>RQ1 Recognition.</b> Can the system identify the organism from a photo?</td><td><b>E1.</b> Identifier: species-recognition model, or language model choosing from the same list, or asked openly. Measured: genus and species correct. <b>E2</b> (pilot): is the known engineering use among the top 5 suggestions, from a photo or a name?</td><td class="n">150 photos,<br>52 species</td></tr>
+<tr><td><b>RQ1 Recognition.</b> Can the system identify the organism from a photo?</td><td><b>E1.</b> Identifier: species-recognition model, alone or overruled by the language model, or the language model alone. Measured: genus, species correct. <b>E2</b> (pilot): known use in the top 5, from a photo or a name?</td><td class="n">150 photos,<br>52 species</td></tr>
 <tr><td><b>RQ2 Design.</b> Which part makes designs feasible?</td><td><b>E3.</b> Who sets the numbers (language model, with or without physics feedback, or the optimiser); who chooses the design model (language model, a fixed rule, or chance). Measured: feasible.</td><td class="n">82 cards × 4 seeds<br>× 3 models</td></tr>
-<tr><td><b>RQ3 Choice.</b> Does an organism help choose a design model that works?</td><td><b>E4.</b> Source: none; "think about how nature solves this" [7, 15]; an organism; an engineered analogue. Measured: feasible.</td><td class="n">as E3</td></tr>
-<tr><td><b>RQ4 Innovation.</b> Are concepts feasible and new, and does biology raise that rate?</td><td><b>E5.</b> Source: none; the nature sentence; a known organism (already used for this kind of need); a far organism (used for another need); the far organism's principle with the biology removed. Measured: feasible and new.</td><td class="n">23 cards × 5 sources<br>× 3 seeds × 6 = 2,070</td></tr>
+<tr><td><b>RQ3 Choice.</b> Does an organism help choose a design model that works?</td><td><b>E4.</b> Source: none; the nature sentence, "consider how organisms in nature solve this kind of problem" [7, 15]; one or both organisms' solution cards; both engineered analogues. Measured: feasible.</td><td class="n">as E3</td></tr>
+<tr><td><b>RQ4 Innovation.</b> Are concepts feasible and new, and does biology raise that rate?</td><td><b>E5.</b> Source: none; the nature sentence; the solution card of a known organism (already used for this kind of need) or of a far organism (used for another need); the far organism's principle with the biology removed. Measured: feasible and new.</td><td class="n">23 cards × 5 sources<br>× 3 seeds × 6 = 2,070</td></tr>
 <tr><td><b>RQ5 Measurement.</b> Can physics and novelty be judged automatically?</td><td><b>E5-R, E5-P.</b> Judge method. Measured: agreement with reference ratings and with dated inventions.</td><td class="n">Table 6</td></tr>
 <caption>Table 3. Research questions and experiments. The experiments file gives each one's variables, constants, runs and comparisons.</caption>
 </table>
-<p><b>Hypothesis and controls.</b> If biology carries information, a far organism should give more feasible and new concepts than no source, than the nature sentence, and than the same principle without biology. Design studies compared biology with no example, an engineered example or a nature instruction [6–8], but never at matched distance, so "biology helps" could not be told apart from "any distant idea helps" [8, 21]. The far-principle source makes that separation. A known transfer such as morpho → blue coating shows that the system reasons correctly, but a recreated design has no novelty by definition [1, 3, 5]. We use known transfers only to check correctness (E2), and measure innovation separately (E5), with <i>feasible and new</i> as the headline measure.</p>
-<p><b>Reference ratings.</b> We had no human raters. An AI rater (Claude, from a different developer than every generator and judge) rated shuffled concepts blind to their source and to every judge score, and its ratings were committed with a checksum before any comparison. A second instance, in a fresh context with only the sheet and the rubric, rated the same 100 held-out concepts. Their agreement (κ = 0.76) is the reference for judges, as BlenderLLM reports judge–human next to human–human agreement [23].</p>
-<p><b>Validation sets and statistics.</b> Each automatic measure must pass marks written down before it is scored, on: 151 known solutions restated as concepts (must not be called new); 9 development and 15 held-out dated inventions, each judged only against work published before its date (a new-effect invention should be called new, an incremental one should not); and 175 development and 160 held-out ratings. The unit of analysis is the base requirement card, with seeds and variants averaged within it. Conditions are compared with paired sign-flip tests, Holm correction and bootstrap 95% intervals; agreement is Cohen's κ.</p>
+<p><b>Hypothesis and controls.</b> If biology carries information, a far organism should give more feasible and new concepts than no source, than the nature sentence, and than the same principle without biology. Design studies compared biology with no example, an engineered example or a nature instruction [6–8], but never at matched distance, so "biology helps" could not be told apart from "any distant idea helps" [8, 21]. The far-principle source makes that separation. A recreated known transfer such as morpho → blue coating has no novelty by definition [1, 3, 5], so known transfers only check correctness (E2); innovation is measured in E5, with <i>feasible and new</i> as the headline measure.</p>
+<p><b>Reference ratings.</b> We had no human raters. The reference rater is an AI model, Claude (Anthropic, a different developer from every generator and judge; the exact model version was not recorded). It rated shuffled concepts blind to source and judge scores, committing its ratings with a checksum before any comparison. It is not independent of the study: the same assistant designed the protocol and the physics questions, and before rating the first sheet it had seen the titles of the 31 concepts both judges passed (one is on that sheet). A second Claude instance, in a fresh context with only the sheet and the rubric, rated the same 100 held-out concepts (κ = 0.76). This is agreement between two copies of one model, not human reliability; we report judges next to it, as others report judge–human next to human–human agreement [23, 29].</p>
+<p><b>Validation sets and statistics.</b> Each automatic measure must pass marks written down before it is scored, on: 151 known solutions restated as concepts (must not be called new); 9 development and 15 held-out (not used to build the measure) dated inventions, each judged only against work published before its date (a new-effect invention should be called new, an incremental one should not); and 275 blinded ratings: 115 for development, 60 held out for the novelty measures (then reused to develop the physics check), and 100 fresh held out for the physics check. The unit of analysis is the base requirement card, with seeds and variants averaged within it. Conditions are compared with exact paired sign-flip tests, Holm correction for several tests, and bootstrap 95% intervals; agreement is Cohen's κ (agreement beyond chance; 1 is perfect).</p>
 
 <h2>5 Results</h2>
 <h3>5.1 Recognition (RQ1)</h3>
-<p>On 150 iNaturalist photos of 52 species, the species-recognition model named the right genus for 96.7% and species for 84.0%. The language model got the genus right for 83.1% when choosing from the same list, and 61.8% when asked openly. Letting it overrule the species-recognition model <i>lowered</i> genus accuracy by 6.6 points (95% CI 1.9–12.2, p = 0.018), so the system uses the recognition model's answer. In the pilot on 22 famous organisms (E2), the known engineering use was in the top 5 for 71% of photo runs and 100% of name runs, which mostly measures memory.</p>
+<p>On 150 iNaturalist photos of 52 species, the species-recognition model named the right genus for 96.7% and species for 84.0%. The language model got the genus right for 83.1% when choosing from the same list, and 61.8% when asked openly. Letting it overrule the species-recognition model <i>lowered</i> genus accuracy by 6.6 points (95% CI 1.9–12.2, p = 0.018; exploratory), so the system uses the recognition model's answer. The right name was always among the candidates, and the recognition model may have been trained on iNaturalist photos, so these rates are optimistic. In the E2 pilot (22 famous organisms), the known use was in the top 5 for 71% of photo and 100% of name runs: mostly memory.</p>
 
-<h3>5.2 The optimiser, not the language model, makes designs feasible (RQ2)</h3>
-<p>On a thermal benchmark of 48 requirement cards, designs met every requirement in 24% of runs when the language model set the numbers in one attempt, 55% with physics feedback, and 68% with the optimiser. To test the choice of design model, we built 82 <i>choice-sensitive</i> variants of 6 requirement cards, each with two compatible design models of which only one can meet it (Table 4).</p>
+<h3>5.2 Language models set design numbers poorly (RQ2)</h3>
+<p>On a thermal benchmark of 48 requirement cards, designs met every requirement in 24% of runs when the language model set the numbers once (144 runs), 55% with physics feedback (144) and 68% with the optimiser alone (96). Feedback beat one attempt by 31 points (Holm p = 3×10⁻⁵), but the planned test of the optimiser against feedback was not significant (+11 points, 95% CI −4 to +26, Holm p = 0.37): the gain came from heat exchangers, and the optimiser did worse on storage and radiative cooling. To test the choice of design model, we built 82 <i>choice-sensitive</i> variants of 6 requirement cards, each with two compatible design models of which only one can meet it (Table 4). The variants were selected with the same optimiser, so they favour it by construction.</p>
 <table class="avoid">
 <tr><th>Method (no source)</th><th class="n">Qwen2.5-7B</th><th class="n">Qwen3-VL-32B</th><th class="n">Qwen2.5-72B</th></tr>
 <tr><td>Language model chooses and sets the numbers, one attempt</td><td class="n">0.3%</td><td class="n">12.8%</td><td class="n">8.5%</td></tr>
@@ -133,93 +132,99 @@
 <tr><td>Fixed rule (first compatible model); optimiser</td><td class="n">54.9%</td><td class="n">54.9%</td><td class="n">54.9%</td></tr>
 <tr><td>Random compatible model; optimiser</td><td class="n">50.0%</td><td class="n">50.0%</td><td class="n">50.0%</td></tr>
 <tr><td>Optimise every compatible model, keep the best</td><td class="n">100%</td><td class="n">100%</td><td class="n">100%</td></tr>
-<caption>Table 4. Feasible designs on the 82 choice-sensitive cards, 4 seeds each. The last row is 100% by construction. With 6 base cards no difference survives Holm correction, so the table is descriptive.</caption>
+<caption>Table 4. Feasible designs on the 82 choice-sensitive cards, 4 seeds each (328 runs per cell, pooled over runs). The last row is 100% by construction.</caption>
 </table>
-<p>The optimiser beat physics feedback by 19–40 points in every model, while the language model's choice was no better than chance (−6 to +14 points against a random compatible model). The system therefore optimises every compatible design model. An audit of four design models against detailed calculations on 4,400 designs found and fixed two faults: the optimiser combined material properties no real material has, and the reflector equations were too approximate (241 of 498 passing designs failed the exact calculation).</p>
+<p>Over the 6 base cards, the optimiser beat physics feedback by 35, 11 and 35 points (7B, 32B, 72B). The language model's choice was 9 points worse than a random compatible model for the 7B, and 6 and 16 points better for the 32B and 72B. With 6 base cards no sign-flip test can go below p = 0.031, so none survives Holm. Optimising every compatible design model would remove the choice (100% here by construction; not yet in the code). An audit of four design models on 4,400 designs, against more detailed calculations (an exact optics calculation for the reflector; the project's earlier numerical scorer for the three thermal models), found and fixed two faults: the optimiser combined material properties no real material has, and the reflector equations were too approximate (241 of 498 passing designs failed the exact calculation).</p>
 
 <h3>5.3 An organism acts as an instruction, not as information (RQ3)</h3>
-<p>On the same cards, no source helped. Feasible designs were 44–64% with no source, 42–70% with the nature sentence, 41–52% with one organism, and 51–59% with engineered analogues. Shown one organism, the 32B and 72B models chose that organism's design model 96–100% of the time (7B: 77–80%), whether or not it could meet the requirement.</p>
+<p>On the same cards, feasible designs were 44–64% with no source, 42–70% with the nature sentence, 45–53% with both organisms, and 51–59% with both engineered analogues. Shown one organism, the 32B and 72B models chose that organism's design model 96–100% of the time (7B: 77–80%), whether or not it could meet the requirement: the design fixation seen in people [30]. Following an organism succeeds about half the time by construction. One organism lowered the 72B's rate by 13 points, and the nature sentence raised the two larger models' rates by 6–11 points, neither significant over 6 base cards.</p>
 
-<h3>5.4 No concept is both feasible and new (RQ4)</h3>
-<p>Two judges (phi-4 and Qwen3-VL-32B) compared each of the 2,070 concepts with its 14 closest prior-art papers. They passed 1.5% as feasible and new, but also 1.3% of restated known solutions, and agreed on novelty only at κ = 0.16 (Table 5). No source differed: far organism against none was +1.2 points (95% CI −0.7 to 3.4), with Holm-corrected p = 1.0 for all three planned comparisons.</p>
-<table class="avoid">
-<tr><th>Source</th><th class="n">Judges: feasible and new</th><th class="n">Rater: same as known work (of 10)</th><th class="n">Rater: feasible and new (of 10)</th></tr>
+<h3>5.4 We found no concept that is both feasible and new (RQ4)</h3>
+<p>Two judges (phi-4, and Qwen3-VL-32B from the generator's family) compared each of the 2,070 concepts with 14 prior-art papers (10 collected before generation, 4 searched per concept). They passed 1.5% as feasible and new, but also 1.3% of restated known solutions, and agreed on novelty only at κ = 0.16 (Table 5). The restated solutions also stay recognisable by content (AUC 0.67–0.77), weakening this control. Because the judges failed their checks, source comparisons are descriptive only: far organism against none was +1.2 points (95% CI −0.7 to 3.4; Holm p = 1.0), and only differences of several points were detectable.</p>
+<table>
+<tr><th>Source</th><th class="n">Judges: feasible and new</th><th class="n">Rater: identical to prior art</th><th class="n">Rater: feasible and new</th></tr>
 <tr><td>None</td><td class="n">1.0%</td><td class="n">6</td><td class="n">0</td></tr>
 <tr><td>Nature sentence</td><td class="n">1.7%</td><td class="n">5</td><td class="n">0</td></tr>
 <tr><td>Known organism</td><td class="n">1.2%</td><td class="n">4</td><td class="n">0</td></tr>
 <tr><td>Far organism</td><td class="n">2.2%</td><td class="n">7</td><td class="n">0</td></tr>
-<tr><td>Far principle (biology removed)</td><td class="n">1.4%</td><td class="n">1</td><td class="n">0</td></tr>
-<tr><td>Known solutions restated (control)</td><td class="n">1.3%</td><td class="n">10</td><td class="n">0</td></tr>
-<caption>Table 5. Innovation by source: 414 concepts per source and 151 controls. The rater columns are the blinded 60-concept sample.</caption>
+<tr><td>Far principle (no biology)</td><td class="n">1.4%</td><td class="n">1</td><td class="n">0</td></tr>
+<tr><td>Known solutions (control)</td><td class="n">1.3%</td><td class="n">10</td><td class="n">0</td></tr>
+<caption>Table 5. Innovation by source: 414 concepts per source and 151 controls. The rater columns count the blinded 60-concept sample, 10 per row.</caption>
 </table>
-<p>The blinded rating found <b>no feasible and new concept among 50 random generated concepts</b>, which bounds the true rate below 5.8% (one-sided 95%). All five concepts it rated new were physically wrong (for example, magnets holding glass), yet the judges gave several the highest novelty level: comparing elements rewards nonsense unless physics is checked first. Of the 57 concepts most likely to be inventions (rated new and fully feasible by Qwen3-VL-32B), the rater found 42 known, 10 physically wrong, 5 not meeting the requirement, and none feasible and new.</p>
+<p>In the blinded sample, the rater, judging prior art from its own knowledge, found <b>no feasible and new concept among 50 random generated concepts</b>. This bounds the rate at which this rater would call a concept feasible and new below 5.8% (one-sided 95%, Clopper–Pearson). All five it rated new were physically wrong (for example, magnets holding glass), yet the judges gave several the highest novelty level. Of the 57 concepts most likely to be inventions (rated new and fully feasible by Qwen3-VL-32B), the rater, unblinded and citing prior art from memory, found 42 known, 10 physically wrong, 5 not meeting the requirement, and none feasible and new.</p>
 
 <h3>5.5 Physics and novelty cannot yet be judged automatically (RQ5)</h3>
-<p>We rebuilt both checks and validated them on held-out sets (Table 6). In the <i>judge method</i> (J), a language model reads each concept's 14 retrieved papers. In the <i>graph method</i> (G), each of 18,980 prior-art papers is tagged with whether it serves the function and which of the 77 effects it uses, and a concept is new if no paper serving the function uses its effect. The new physics check splits Linsey's first question into five (a real mechanism; acting on these materials; in the claimed direction; within conservation laws; at a useful size) and takes the majority of 10 sampled answers, counting a split vote as undecided, as MT-Bench counts inconsistent verdicts as ties [18].</p>
+<p>We rebuilt both checks and tested them on held-out sets (Table 6). In the <i>judge method</i> (J), a language model reads each concept's 14 retrieved papers. In the <i>graph method</i> (G), each of 18,980 prior-art papers is tagged with whether it serves the function and which of the 77 effects it uses, and a concept is new if no paper serving the function uses its effect. The new physics check splits Linsey's first question into five (a real mechanism; acting on these materials; in the claimed direction; within conservation laws; at a useful size) and takes the majority of 10 sampled answers, counting a split vote as undecided, as MT-Bench counts inconsistent verdicts as ties [18].</p>
+<p>The graph method was right on every held-out invention it could decide: it called both decidable new-effect inventions new (ultrasonic wafer levitation, 1996; superhydrophobic drag reduction, 1999) and none of the 10 incremental ones, with all 15 effect tags correct. It fails because three inventions from 1973–1997 have no indexed earlier paper on their function and stay undecided. The new physics check raised agreement from κ 0.38 to 0.54, still short of the 0.76 between rater instances, and it errs both ways: of the rater's 35 wrong concepts it passed 10, and of the 65 valid ones it failed 8 and left 3 undecided. Neither measure passes all its marks, so neither is used for claims.</p>
 <table class="avoid">
-<tr><th>Held-out check</th><th class="n">Pass mark</th><th class="n">J (both judges)</th><th class="n">G (graph)</th></tr>
+<tr><th>Novelty check, held out</th><th class="n">Pass mark</th><th class="n">J (both judges)</th><th class="n">G (graph)</th></tr>
 <tr><td>New-effect inventions called new</td><td class="n">≥ 3 of 5</td><td class="n"><b class="fail">1 of 5</b></td><td class="n"><b class="fail">2 of 5</b> (3 undecided)</td></tr>
-<tr><td>Incremental inventions called new</td><td class="n">≤ 1 of 10</td><td class="n">0</td><td class="n">0</td></tr>
-<tr><td>Concepts the rater judged known, called new</td><td class="n">≤ 10%</td><td class="n">8.7%</td><td class="n">6.5%</td></tr>
-<tr><td>Restated known solutions called feasible and new</td><td class="n">≤ 10%</td><td class="n">0%</td><td class="n">0.7%</td></tr>
-<tr><th>Physics check, 100 held-out concepts</th><th class="n">Pass mark</th><th class="n" colspan="2">Result</th></tr>
-<tr><td>Agreement with the rater, old check / new check</td><td class="n">κ ≥ 0.6</td><td class="n" colspan="2">0.38 / <b class="fail">0.54</b> (95% CI 0.36–0.70)</td></tr>
-<tr><td>Agreement between the two raters (reference)</td><td class="n">—</td><td class="n" colspan="2">0.76 (95% CI 0.63–0.88)</td></tr>
-<tr><td>Verdicts that change between the two halves of the votes</td><td class="n">≤ 3%</td><td class="n" colspan="2"><b class="fail">6.7%</b></td></tr>
-<tr><td>Known solutions and dated inventions called physically valid</td><td class="n">≥ 90%</td><td class="n" colspan="2">90.9%</td></tr>
-<caption>Table 6. Validation of the automatic measures (judge: gpt-oss-120b). Red: fails its pass mark, written down before scoring.</caption>
+<tr><td>Incremental inventions called new</td><td class="n">≤ 1 of 10</td><td class="n">0 of 10</td><td class="n">0 of 10</td></tr>
+<tr><td>Concepts the rater judged known, called new</td><td class="n">≤ 10%</td><td class="n">4 of 46</td><td class="n">3 of 46</td></tr>
+<tr><td>Restated known solutions called feasible and new</td><td class="n">≤ 10%</td><td class="n">0 of 151</td><td class="n">1 of 151</td></tr>
+<tr><td>Controls told apart from concepts by wording (AUC)</td><td class="n">≤ 0.65</td><td class="n" colspan="2"><b class="fail">0.67</b> (shared by both)</td></tr>
+<tr><th>Physics check (judge: gpt-oss-120b)</th><th class="n">Pass mark</th><th class="n" colspan="2">Result</th></tr>
+<tr><td>Agreement with the rater on 100 held-out concepts, old / new check</td><td class="n">κ ≥ 0.6</td><td class="n" colspan="2">0.38 / <b class="fail">0.54</b> (95% CI 0.36–0.70)</td></tr>
+<tr><td>Agreement between two rater instances (reference)</td><td class="n">—</td><td class="n" colspan="2">0.76 (95% CI 0.63–0.88)</td></tr>
+<tr><td>Verdicts that change between the two halves of the votes (all 2,245 concepts)</td><td class="n">≤ 3%</td><td class="n" colspan="2"><b class="fail">6.7%</b></td></tr>
+<tr><td>Known solutions and dated inventions called physically valid</td><td class="n">≥ 90%</td><td class="n" colspan="2">159 of 175 (90.9%)</td></tr>
+<caption>Table 6. Validation of the automatic measures. J needs gpt-oss-120b and Qwen3-VL-32B to agree; G's tags are by gpt-oss-120b. Red: fails its pass mark, written down before scoring.</caption>
 </table>
-<p>The graph method was right on every held-out invention it could decide: it called both decidable new-effect inventions new (ultrasonic wafer levitation, 1996; superhydrophobic drag reduction, 1999) and none of the 10 incremental ones, with all 15 effect tags correct. It fails because three inventions from 1973–1997 have no indexed earlier paper on their function and stay undecided. The new physics check raised agreement from κ 0.38 to 0.54, still short of the 0.76 between raters, and it errs both ways: of the rater's 35 wrong concepts it passed 10, and of the 65 valid ones it failed 8. Neither measure passes all its marks, so neither is used for claims.</p>
 
 <h3>5.6 What the flagged concepts are</h3>
-<p>Finally, we read every concept that a best automatic measure called feasible and new: 14 from the graph method and 29 from both judges, 39 in all. The rater read them knowing they were flagged; a second reader, blind to the flags and to the first reading, searched the web for prior art. The readings disagreed on whether the physics works for a third of the concepts (κ = 0.40). The first found 23 of the 39 physically wrong or far too weak and 9 sound and inside their brief; the second found 17 and 6. <b>Neither found a concept that uses an effect new to its job.</b> The second reading cited published, patented or sold prior art for 34 of the 39; the other 5 do not work.</p>
+<p>Finally, we read all 39 concepts that a best automatic measure called feasible and new (14 from the graph method, 29 from both judges, 4 in both). The rater read them unblinded, knowing they were flagged and citing prior art from memory; a second rater (a separate AI agent), blind to the flags and to the first reading, searched the web for prior art. They disagreed on whether the physics works for a third of the concepts (κ = 0.40): the first found 23 of the 39 physically wrong or far too weak and 9 physically valid and inside their brief, the second 17 and 6. <b>Neither found a concept that uses an effect new to its job.</b> The second cited published, patented or sold prior art for 34 of the 39; the other 5 do not work. It noted five possible application-level gaps (a known effect on a new product), none a new effect.</p>
 <table class="avoid">
-<tr><th>Concept (requirement)</th><th class="n">Physics, two readings</th><th>Why it is not new, or why it fails</th></tr>
+<tr><th>Concept (requirement)</th><th class="n">Physics, two ratings</th><th>Why it is not new, or why it fails</th></tr>
 <tr><td>Piezo layer shakes rain drops off a radome (rain-shedding radome)</td><td class="n">2 | 1</td><td>Ultrasonic cleaning of camera covers is a product; electrodes must not cover the radio window.</td></tr>
-<tr><td>Gecko-like microfibre pads (glass-climbing robot)</td><td class="n">2 | 2</td><td>The textbook answer (Stickybot, Waalbot).</td></tr>
-<tr><td>Bright blue from correlated nanopores (fade-proof blue coating)</td><td class="n">1 | 1</td><td>Photonic glass, inspired by bird feathers, is published.</td></tr>
 <tr><td>Magnetic-particle gripper (silicon wafer gripper)</td><td class="n">0 | 1</td><td>Silicon and glass are not magnetic; the named effect cannot act.</td></tr>
 <tr><td>Gradient-density film (airliner drag reduction)</td><td class="n">0 | 0</td><td>Flagged new by both measures; density inside a solid film cannot change air friction.</td></tr>
 <caption>Table 7. Examples from the 39 flagged concepts, best first. Physics: 0 wrong, 1 difficult, 2 buildable.</caption>
 </table>
-<p>The failures are of four kinds: an effect that cannot act on the materials (magnets on glass); an effect far too small (buoyant air moving pinned rain drops); a concept that breaks its brief (a liquid where dry pads are required, a metal coating on a radio window); and an actuator mistaken for attachment (seven shape-memory-alloy grips with nothing to grip).</p>
+<p>The failures are of four kinds: an effect that cannot act on the materials (magnets on glass); an effect far too small (buoyant air moving pinned rain drops); a concept that breaks its brief (a metal coating on a radio window); and an actuator mistaken for attachment (four shape-memory-alloy grippers and one magnetic-shape-memory gripper, none able to hold a flat surface).</p>
 
 <h2>6 Discussion</h2>
-<p><b>Why no innovation.</b> The generator writes mechanisms it has read about. Those that work are well documented, so they are already in use; the effects nobody has used for a job usually cannot do it. In our data, working and new pulled in opposite directions, and biology did not change this: an organism steered the model toward its known use, and a far organism did no better than its principle without biology.</p>
-<p><b>Measurement is the bottleneck.</b> Checking prior art paper by paper made almost no false novelty claims, but it finds only what is indexed: patents are missing and abstracts before 1990 are sparse. Fixed questions and voting improved the physics judge, but not to rater-level agreement.</p>
-<p><b>Lessons for evaluating bio-inspired design.</b> (1) Recovering a known transfer tests correctness, not innovation. (2) Check feasibility before novelty, or novelty rewards nonsense. (3) Compare biology with the same principle stripped of biology, not only with no source. (4) Report a judge's agreement next to rater–rater agreement, on held-out ratings, with known solutions and dated inventions as controls.</p>
+<p><b>Why no innovation.</b> Our hypothesis is that the generator writes mechanisms it has read about: those that work are already in use, and effects nobody has used for a job usually cannot do it. In the samples we rated, working and new pulled apart. We could not detect any effect of biology: an organism steered the model toward its known use, and no measure we could trust separated a far organism from its principle without biology.</p>
+<p><b>Measurement is the bottleneck.</b> The paper lookup made almost no false novelty claims but finds only what is indexed (no patents; few abstracts before 1990), and voting improved the physics judge but not to rater-level agreement.</p>
+<p><b>Lessons for evaluating bio-inspired design.</b> (1) Recovering a known transfer tests correctness, not innovation. (2) Check feasibility before novelty. (3) Compare biology with the same principle stripped of biology. (4) Report judge agreement next to rater–rater agreement, with known solutions and dated inventions as controls.</p>
 
 <h2>7 Limitations</h2>
-<p><b>No human raters:</b> the reference ratings come from two instances of one AI model, so inter-human reliability is unknown and the raters may share blind spots. <b>Prior art is papers only:</b> patents and products were not searched systematically, so measured novelty is an upper bound. <b>Small sets:</b> 15 held-out dated inventions and 6 base cards for E3–E4 detect only large effects. <b>Simplified equations:</b> 4 of the 11 design models are audited against detailed calculations. <b>One generator, famous organisms:</b> a stronger generator, or one that searches prior art first, could behave differently.</p>
+<p><b>No human raters:</b> the reference ratings come from instances of one AI model, which also designed the protocol, so they may share blind spots. <b>Narrow novelty:</b> "new" means a new physical effect, so application-level novelty is not counted, and prior art is papers only, without a systematic patent or product search. <b>Small sets:</b> 15 held-out dated inventions and 6 base cards for E3–E4 detect only large effects; three of those base cards use unaudited design models, and all 82 variants were selected with the optimiser E3 evaluates. <b>Simplified equations:</b> 7 of the 11 design models are unaudited. <b>One generator and prompt:</b> a stronger generator, or one that searches prior art first, could behave differently.</p>
 
 <h2>8 Conclusion</h2>
-<p>Biology, as given to a language model today, did not produce new and workable engineering concepts in our tests, nor improve the choice of a known design. The parts that worked had no language model: species recognition, the optimiser and the physics equations. A next generator should search prior art first, be required to change the physical effect, and be filtered by a validated physics check scored on fresh held-out ratings. Until automatic checks reach rater-level agreement, claims that AI bio-inspired design innovates should be read with caution.</p>
+<p>Biology, as given in one prompt to one open-weight 72B model, did not produce concepts we could confirm as new and workable, nor improve the choice of a known design. The parts that worked used no generative language model: species recognition, the optimiser and the physics equations. A next generator should search prior art first, be required to change the physical effect, and pass a physics check validated against human experts. Until then, claims that AI bio-inspired design innovates should be read with caution.</p>
 
 <h2>References</h2>
 <ol class="refs">
 <li>Shah, Vargas-Hernandez, Smith. Metrics for measuring ideation effectiveness. Design Studies 24(2):111–134, 2003.</li>
-<li>Chakrabarti, Sarkar, Leelavathamma, Nataraju. A functional representation for aiding biomimetic and artificial inspiration of new ideas. AI EDAM 19(2):113–132, 2005.</li>
+<li>Chakrabarti et al. A functional representation for aiding biomimetic and artificial inspiration of new ideas. AI EDAM 19(2):113–132, 2005.</li>
 <li>Srinivasan, Chakrabarti. Investigating novelty–outcome relationships in engineering design. AI EDAM 24(2):161–178, 2010.</li>
 <li>Sarkar, Chakrabarti. Assessing design creativity. Design Studies 32(4):348–383, 2011.</li>
-<li>Keshwani, Lenau, Ahmed-Kristensen, Chakrabarti. Comparing novelty of designs from biological inspiration with those from brainstorming. J. Engineering Design 28:654–680, 2017.</li>
+<li>Keshwani, Lenau, Ahmed-Kristensen, Chakrabarti. Comparing novelty of designs from biological inspiration with those from brainstorming. J. Eng. Des. 28(10–12):654–680, 2017.</li>
 <li>Wilson, Rosen, Nelson, Yen. The effects of biological examples in idea generation. Design Studies 31(2):169–186, 2010.</li>
 <li>Glier, Tsenn, Linsey, McAdams. Evaluating the directed intuitive approach for bioinspired design. J. Mech. Des. 136(7):071012, 2014.</li>
-<li>Fu, Chan, Cagan, Kotovsky, Schunn, Wood. The meaning of "near" and "far": the impact of structuring design databases and the effect of distance of analogy on design output. J. Mech. Des. 135(2):021007, 2013.</li>
+<li>Fu et al. The meaning of "near" and "far". J. Mech. Des. 135(2):021007, 2013.</li>
 <li>Vandevenne, Pieters, Duflou. Enhancing novelty with knowledge-based support for biologically-inspired design. Design Studies 46:152–173, 2016.</li>
-<li>Kang et al. BioSpark: beyond analogical inspiration to LLM-augmented transfer. CHI 2025. arXiv:2503.09838.</li>
-<li>Zhu, Zhang, Luo. Biologically inspired design concept generation using generative pre-trained transformers. J. Mech. Des. 145(4), 2023.</li>
+<li>Kang et al. BioSpark: beyond analogical inspiration to LLM-augmented transfer. CHI 2025.</li>
+<li>Zhu, Zhang, Luo. Biologically inspired design concept generation using generative pre-trained transformers. J. Mech. Des. 145(4):041409, 2023.</li>
 <li>Luu, Buehler. BioinspiredLLM. Advanced Science 11(10):2306724, 2024.</li>
-<li>Luu, Buehler. Bioinspired123D. AI for Science 2(2):025004, 2026. arXiv:2603.29592.</li>
-<li>Emuna et al. Imitation of life: a search engine for biologically inspired design. AAAI 2024. arXiv:2312.12681.</li>
-<li>Xiao, Hassan, Layton, Linsey, McAdams. AI-assisted bio-inspired design: evaluating the effectiveness of directed intuition in LLM outputs. J. Mech. Des. 2026. doi:10.1115/1.4072315.</li>
-<li>Larraz, Corma. Human analogical guidance amplifies LLM performance through cross-domain knowledge activation. Nature Communications 2026.</li>
-<li>Wang, Uzzi. TRIZBench. Findings of ACL 2026.</li>
-<li>Zheng et al. Judging LLM-as-a-judge with MT-Bench and Chatbot Arena. NeurIPS 2023. arXiv:2306.05685.</li>
-<li>Gu et al. BioCLIP 2. NeurIPS 2025. arXiv:2505.23883.</li>
+<li>Luu, Buehler. Bioinspired123D: generative 3D modeling system for bioinspired structures. AI for Science 2(2), 2026.</li>
+<li>Emuna et al. Imitation of life: a search engine for biologically inspired design. AAAI 2024.</li>
+<li>Xiao et al. AI-assisted bio-inspired design: evaluating the effectiveness of directed intuition in LLM outputs. J. Mech. Des. 148(12):124501, 2026.</li>
+<li>Larraz, Corma. Human analogical guidance amplifies LLM performance through cross-domain knowledge activation. Nat. Commun. 17, 2026.</li>
+<li>Wang, Uzzi. Inventive problem solving with LLMs: a benchmark for TRIZ reasoning (TRIZBench). Findings of ACL 2026.</li>
+<li>Zheng et al. Judging LLM-as-a-judge with MT-Bench and Chatbot Arena. NeurIPS 2023.</li>
+<li>Gu et al. BioCLIP 2. NeurIPS 2025.</li>
 <li>Storn, Price. Differential evolution. J. Global Optimization 11:341–359, 1997.</li>
 <li>Chan, Dow, Schunn. Do the best design ideas (really) come from conceptually distant sources of inspiration? Design Studies 36:31–58, 2015.</li>
-<li>Linsey. Design-by-analogy and representation in innovative engineering concept generation. PhD thesis, University of Texas at Austin, 2007.</li>
-<li>Du et al. BlenderLLM: training large language models for computer-aided design with self-improvement. arXiv:2412.14203, 2024.</li>
+<li>Linsey. Design-by-analogy and representation in innovative engineering concept generation. PhD thesis, UT Austin, 2007.</li>
+<li>Du et al. BlenderLLM: training large language models for computer-aided design. arXiv:2412.14203, 2024.</li>
+<li>Luu et al. Generative artificial intelligence extracts structure–function relationships from plants for new materials. arXiv:2508.06591.</li>
+<li>Si, Yang, Hashimoto. Can LLMs generate novel research ideas? ICLR 2025.</li>
+<li>Si, Hashimoto, Yang. The ideation–execution gap. arXiv:2506.20803, 2025.</li>
+<li>Gupta, Pruthi. All that glitters is not novel: plagiarism in AI generated research. ACL 2025.</li>
+<li>Ma et al. Conceptual design generation using large language models. ASME IDETC 2023.</li>
+<li>Edwards et al. AI judges in design. arXiv:2504.00938, 2025.</li>
+<li>Jansson, Smith. Design fixation. Design Studies 12(1):3–11, 1991.</li>
 </ol>
 </body>
 </html>

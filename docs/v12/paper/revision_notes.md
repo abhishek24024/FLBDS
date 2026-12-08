@@ -12,7 +12,7 @@ The first draft was revised against two checklists:
 | Introduction and gap; background on how ideas are evaluated | §1 and §2, with Table 1 comparing the closest AI systems |
 | Research questions and hypotheses stated before the method | Table 3 (RQ1–RQ5). The hypothesis was added in revision: a far organism should beat no source, the nature sentence and the same principle without biology. |
 | Conditions and controls, including no-example, engineered-example and "think about nature" arms | E4 and E5 sources. The matched-distance control (far principle) is named as the arm earlier studies lacked. |
-| Metric definitions: Shah's measures, SAPPhIRE novelty, Linsey's feasibility tree | Table 2 and §4. Linsey's scale is cited through Vandevenne et al., who report its reliability. |
+| Metric definitions: Shah's measures, SAPPhIRE novelty, Linsey's feasibility tree | Table 2 and §4. Linsey's scale is cited to her thesis [22]; Vandevenne et al. [9] report its reliability. |
 | Inter-rater reliability | Rater–rater κ of 0.76 reported as the reference. Judge κ is given next to it, as BlenderLLM does. |
 | Results one subsection per question | §5.1–§5.5, plus §5.6 for the close reading |
 | A main table of conditions × measures | Tables 4 and 5 |
@@ -40,7 +40,7 @@ The first draft was revised against two checklists:
 - **Key diagrams only.**
   - Figure 1 shows the two paths.
   - The funnel figure was cut because Table 7 and the text carry it.
-- **Readable without this project's history.** Earlier names (Mode A/B, physics card, NOBIO) do not appear. Every number is given with its denominator.
+- **Readable without this project's history.** Earlier names (Mode A/B, physics card, NOBIO) do not appear. Rates are given with their run counts or denominators where space allows (Tables 4–6 give them in captions or cells).
 - **Length:** 6 pages including references.
 
 ## Corrections made while writing
@@ -49,3 +49,58 @@ The first draft was revised against two checklists:
   - The paper reports the computed bound instead: 0 of 50 random generated concepts gives a one-sided 95% upper bound of 5.8%.
   - It also reports the targeted screens (0 of 57, 0 of 39) as evidence, without a bound, because they are not random samples.
 - **Citations.** Uncited references [15] and [18] are now cited: [15] for the nature instruction and [18] for counting split votes as undecided. References [22] (Linsey's thesis) and [23] (BlenderLLM) were added.
+
+## Third-party review (8 December 2026)
+
+An independent reviewer agent, with no access to this conversation, reviewed the paper and every supporting file (`third_party_review.md`). It scored the work 5.5/10 overall, and B+ to A− as a project report. Every MUST-FIX item was checked against the data before it was changed.
+
+**Fixed in the paper (all 11 MUST-FIX):**
+- **M1.** "None checks whether an idea works" became "few check". Luu et al. 2025 (lab tests) is cited and added to Table 1.
+- **M2.** [14] and [16] are no longer cited for LLM memorisation. That claim now rests on our own E2 pilot.
+- **M3.** The planned optimiser-versus-feedback test (+11 points, Holm p = 0.37) is reported, with run counts and the note that the variants favour the optimiser.
+- **M4.** §5.2 uses base-card numbers (+35/+11/+35; −9/+6/+16), the paper's declared unit.
+- **M5.** The main result is scoped:
+  - "new" means a new physical effect;
+  - the 5.8% bound applies to the AI rater's judgement;
+  - the five application-level gaps are reported.
+- **M6.** The AI rater is disclosed in the abstract and §4: its version was not recorded, it is not independent of the study, it had prior exposure to judge-passed titles, and κ 0.76 is between two copies of one model.
+- **M7.**
+  - The title no longer says "Physics-Checked".
+  - Figure 1b draws the concept checks as language-model judges and says neither passed.
+  - Table 1's row for this work is qualified.
+- **M8.**
+  - The first reading is labelled unblinded and from memory.
+  - "Seven shape-memory-alloy grips" became four, plus one magnetic-shape-memory gripper.
+- **M9.** The source comparisons are labelled descriptive, and RQ4's biology question is stated as open.
+- **M10.** The validation sets are 275 unique ratings, not 335.
+- **M11.** The undefined "wrong organism" control was removed.
+
+**SHOULD-FIX items done:**
+- the missing related work (5 papers plus Jansson & Smith);
+- the Keshwani and Fu citations softened;
+- the style failure (AUC) shown;
+- same-family judge disclosed;
+- §5.3 compares matched arms;
+- E3/E4 limitations added;
+- the audit's reference described;
+- the morpho example dated;
+- "the system optimises every model" corrected;
+- E1 caveats added;
+- terms: physically valid, engineered analogue, rater, one nature sentence;
+- Table 6 denominators;
+- "failed 8 and left 3 undecided";
+- discussion hedged and conclusion scoped;
+- reference details completed;
+- E1's fourth identifier added to Table 3.
+
+**Also fixed:**
+- `paper/experiments.md`: E3 base-card numbers and the planned test; the E4 nature sentence; the prior-art counts; the J inference; the E5 and C1 scoping.
+- `reading_list.md`: the SAPPhIRE levels; the roles of [14]–[16] and [20]; the new references.
+- `../experiments.md`: "six" became "seven" unaudited design models.
+
+**Still open:**
+- **Human ratings.** A small packet for 2–3 human raters is ready in `../human_review/`.
+- **A licence file.** This is the author's decision.
+- **Model revisions and vLLM version.** They were not recorded; see `../REPRODUCE.md`.
+- **The per-concept prior-art file.** It is not committed because it holds third-party abstracts.
+- **The morpho example.** It has not been rerun with the corrected reflector equations.

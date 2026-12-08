@@ -694,7 +694,7 @@ These validate the tools E1–E4 depend on. They do not answer a research questi
 
 - **Phase-change storage.** The optimiser exploited a gap: material density and latent heat were separate design variables. It combined their maxima into 361 MJ/m³, more than any real material holds (paraffin about 172; the best salt hydrates about 298). Fix: a new requirement caps the volumetric latent heat at the paraffin value used by the detailed calculation.
 - **Multilayer reflector.** The quarter-wave formulas are exact only when every layer is exactly a quarter wave. The design model allowed a 0.8–1.25 ratio, which moves the real peak by about 18 nm against a ±10 nm tolerance. The formulas also overstate reflectance when the low-index layer faces the light. Fix: the design model now computes the exact spectrum (transfer-matrix method, about 0.25 ms per design). The number of layer pairs was already rounded down to a whole number in the check.
-- **Not yet audited.** The other six design models (panels, lattices, riblets, adhesion, wetting, fog and plastron) still need their detailed calculations.
+- **Not yet audited.** The other seven design models (panels, lattices, riblets, adhesion, wetting, fog and plastron) still need their detailed calculations.
 
 **Effect on the pilot.** With the fixed design models, and the optimiser searching wide ranges on a log scale, the comparison of methods on the 66 photo runs (pilot part 2 of E3) becomes:
 
