@@ -104,3 +104,17 @@ An independent reviewer agent, with no access to this conversation, reviewed the
 - **Model revisions and vLLM version.** They were not recorded; see `../REPRODUCE.md`.
 - **The per-concept prior-art file.** It is not committed because it holds third-party abstracts.
 - **The morpho example.** It has not been rerun with the corrected reflector equations.
+
+## Corrections after the six-agent review (9 December 2026)
+
+Six read-only agents reviewed measurement, generation, the design path, statistics, code and positioning. These corrections were made to the paper; the theme and conclusions are unchanged.
+
+- **Intervals over 6 base cards:** the methods now say t-intervals are used for the 6 base cards (percentile bootstrap was too narrow). The 32B optimiser-versus-feedback interval is now −29 to +50 (was −15 to +37 in `experiments.md`).
+- **v10 feedback result:** the 48 cards are 12 from each of 4 families, so Holm p = 3×10⁻⁵ is stated as valid for these four families only.
+- **Optimiser losses on storage and radiative cooling:** the paper now says all 49 optimiser failures passed its own checks but broke limits only the final calculation applied (storage density; panel leakage); later design models add them, but v10 was not rerun.
+- **Physics-model faults disclosed:** the radiative-cooling scorer ignores net cooling; heat-exchanger area and U are not tied to geometry; the axial-conduction correction jumps at equal flow rates. The heat-exchanger gain is called provisional; Limitations updated.
+- **Pass-mark verdicts:** physics κ 0.54 (CI 0.36–0.70) and style AUC 0.67 (CI 0.62–0.72) are marked inconclusive (amber) rather than failed; the physics check still fails its stability mark, so "no measure passed all its marks" stands.
+- **Related work:** AskNatureGPT (Chen et al., J. Eng. Des. 2026) added to Section 2 and Table 1 as [31].
+- **Length:** body font 9.7 → 9.5 pt and references 7.4 → 7.2 pt, and three passages shortened, to stay at 6 pages.
+
+Not changed (need new runs): rerunning v10 with matched screens, fixing the three physics faults, and the photo-centred directions listed in the suggestions document.
