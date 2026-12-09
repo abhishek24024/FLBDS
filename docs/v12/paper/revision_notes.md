@@ -118,3 +118,9 @@ Six read-only agents reviewed measurement, generation, the design path, statisti
 - **Length:** body font 9.7 → 9.5 pt and references 7.4 → 7.2 pt, and three passages shortened, to stay at 6 pages.
 
 Not changed (need new runs): rerunning v10 with matched screens, fixing the three physics faults, and the photo-centred directions listed in the suggestions document.
+
+## Self-contained terms (9 December 2026)
+
+- Table 2 is now a full glossary (32 terms in six groups), so the paper can be read without the repository. Added: bio-inspired design, base card and variant, compatible design model, language model and open-weight, optimiser, physics feedback, generator, rater instance, nature sentence, known and far organism, far principle, known use, innovation, automatic measure (physics check, novelty check), pass mark, development and held-out sets, restated known solution, dated invention, repeat, design fixation. Statistical terms (points, sign-flip test, Holm, planned/exploratory, CI, Clopper–Pearson, κ, AUC) are defined in Section 4.
+- One name per idea throughout: "repeat" replaces "seed"; "variant" replaces "choice-sensitive card"; "known use" replaces "known transfer"; "restated known solution" replaces "known solution (control)"; "physics check" replaces "physics judge"; "feasible" replaces "works/workable"; "requirement card" replaces "brief"; "design model" replaces "design family"; "rater instance" replaces "second Claude instance/AI agent"; "rebuilt" replaces "new" when describing checks, so "new" keeps only its defined meaning.
+- Keywords line added under the abstract. Still 6 pages (margins 12/15 mm, body 9.3 pt).
