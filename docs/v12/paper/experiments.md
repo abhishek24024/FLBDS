@@ -94,20 +94,23 @@ Each experiment is written as a function:
 |---|---|---|---|
 | (a) Language model chooses and sets the numbers, one attempt | 0.3% | 12.8% | 8.5% |
 | (b) As (a), with physics feedback (3 attempts × 7 rounds) | 4.3% | 38.4% | 23.5% |
-| (c) Language model chooses from all design models; optimiser sets the numbers | 41.2% | 67.1% | 51.5% |
-| (d) Language model chooses from compatible design models; optimiser sets the numbers | 43.6% | 57.6% | 63.7% |
+| (c) Language model chooses from all design models; scored by the variant's optimiser result (optimiser not rerun) | 41.2% | 67.1% | 51.5% |
+| (d) Language model chooses from compatible design models; scored by the variant's optimiser result (optimiser not rerun) | 43.6% | 57.6% | 63.7% |
 | (e) Fixed rule (first compatible model); optimiser | 54.9% | 54.9% | 54.9% |
 | (f) Random compatible model; optimiser | 50.0% | 50.0% | 50.0% |
 | Optimise every compatible model, keep the best | 100% | 100% | 100% (by construction) |
+
+Rows (a)–(b) are real runs (328 per cell). Rows (c)–(d) count a choice as feasible when it names the design model the optimiser met the variant with when the variants were built (`ok_choice` in `scripts/v12/analyse_v12_fair.py`). Rows (e), (f) and the last row follow from the variant construction (no runs). The (d)-versus-(b) gap is therefore largely built in.
 
 **Thermal benchmark (earlier).**
 - **Setup:** 48 requirement cards, Qwen2.5-72B, 3 seeds.
 - **Feasible:**
   - one attempt: 24.3%;
   - with physics feedback: 54.9% (+30.6 points, Holm p = 3×10⁻⁵ over the 48 cards; the cards are 12 from each of 4 families whose results differ, so this holds for these families only);
-  - optimiser alone: 67.7% (96 runs).
-- **Planned test, optimiser against feedback:** +11.1 points (95% CI −4.2 to +26.4), Holm p = 0.37, not significant. The gain came from heat exchangers; the optimiser did worse on phase-change storage (−22) and radiative cooling (−19). This run predates the S1 audit. All 49 of the optimiser's failures passed its own screen and failed the hidden scorer: the v10 screens lacked the storage-density bound and the inner-leakage limit that the scorer applies. The v11 design models add both, but the benchmark was not rerun.
-- **Physics-model faults found later (9 Dec review, not yet fixed):** the radiative-cooling hidden scorer (`flbds/physics/tpl09_radiative.py`) never checks the required net cooling; the heat-exchanger design sets area and U freely, not from channel geometry (`flbds/v10/families.py`); the axial-conduction correction (`flbds/physics/tpl08_countercurrent.py`) jumps at Cr = 1. The heat-exchanger gain (+86) is therefore provisional.
+  - language model's design passed to the optimiser (OPT): 66.0% (144 runs);
+  - optimiser told the right design model, no language model (OPTONLY): 67.7% (96 runs).
+- **Planned test, OPT against feedback:** +11.1 points (95% CI −4.2 to +26.4), Holm p = 0.37, not significant. **Planned test of biology:** matching organism against mismatched, +2.8 points (−4.2 to +9.7), Holm p = 0.56. Source: `docs/v10/results_72b/analysis.md`. The gain came from heat exchangers; the optimiser did worse on phase-change storage (−22) and radiative cooling (−19). This run predates the S1 audit. Every optimiser failure (49 of 144 for OPT, 31 of 96 for OPTONLY) passed its own screen and failed the hidden scorer: the v10 screens lacked the storage-density bound and the inner-leakage limit that the scorer applies. The v11 design models add both, but the benchmark was not rerun.
+- **Physics-model faults found later (9 Dec review, not yet fixed):** the radiative-cooling hidden scorer (`flbds/physics/tpl09_radiative.py`) never checks the required net cooling; the heat-exchanger design sets area and U freely, not from channel geometry (`flbds/v10/families.py`); the axial-conduction correction (`flbds/physics/tpl08_countercurrent.py`) jumps at Cr = 1. The heat-exchanger model allows about 100 times the tube's surface area (10 Dec review), so the heat-exchanger gain (+86) is uninformative.
 
 **Inference.**
 - **Over the 6 base cards** (the declared unit), (d) beats (b) by +35, +11 and +35 points (7B, 32B, 72B); the 32B difference has a 95% CI of −29 to +50 (t-distribution over 6 base cards; the earlier percentile bootstrap, −15 to +37, is too narrow for 6 units). Pooled over the 82 variants it is +19 to +40.
@@ -211,7 +214,7 @@ The validation sets:
 | Concepts the rater judged known, called new | ≤ 10% | 8.7% | 6.5% |
 | Restated known solutions called feasible and new | ≤ 10% | 0% | 0.7% |
 | Shared physics check against the rater, κ | ≥ 0.6 | 0.26 | 0.26 |
-| Controls told apart from concepts by wording (AUC) | ≤ 0.65 | 0.668 (95% CI 0.62–0.72; inconclusive) | 0.668 (inconclusive) |
+| Controls told apart from concepts by wording (AUC) | ≤ 0.65 | **0.668** (95% CI 0.62–0.72; fails) | **0.668** (fails) |
 
 **Inference.**
 - No method passes, so nothing is claimed.
@@ -237,7 +240,7 @@ The validation sets:
 
 | Check | Pass mark | Result (gpt-oss) |
 |---|---|---|
-| κ against the rater, held out | ≥ 0.6 | 0.54 (0.36–0.70; inconclusive, the mark lies inside the interval); old check 0.38 |
+| κ against the rater, held out | ≥ 0.6 | **0.54** (0.36–0.70; fails: the mark is judged on the point value); old check 0.38 |
 | Verdict changes between vote halves | ≤ 3% | 6.7% |
 | Undecided | ≤ 5% | 2.8% |
 | Known solutions and dated inventions called valid | ≥ 90% | 90.9% |

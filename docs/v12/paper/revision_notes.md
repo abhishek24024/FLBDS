@@ -124,3 +124,30 @@ Not changed (need new runs): rerunning v10 with matched screens, fixing the thre
 - Table 2 is now a full glossary (32 terms in six groups), so the paper can be read without the repository. Added: bio-inspired design, base card and variant, compatible design model, language model and open-weight, optimiser, physics feedback, generator, rater instance, nature sentence, known and far organism, far principle, known use, innovation, automatic measure (physics check, novelty check), pass mark, development and held-out sets, restated known solution, dated invention, repeat, design fixation. Statistical terms (points, sign-flip test, Holm, planned/exploratory, CI, Clopper–Pearson, κ, AUC) are defined in Section 4.
 - One name per idea throughout: "repeat" replaces "seed"; "variant" replaces "choice-sensitive card"; "known use" replaces "known transfer"; "restated known solution" replaces "known solution (control)"; "physics check" replaces "physics judge"; "feasible" replaces "works/workable"; "requirement card" replaces "brief"; "design model" replaces "design family"; "rater instance" replaces "second Claude instance/AI agent"; "rebuilt" replaces "new" when describing checks, so "new" keeps only its defined meaning.
 - Keywords line added under the abstract. Still 6 pages (margins 12/15 mm, body 9.3 pt).
+
+## Fixes after the five independent reviews (10 December 2026)
+
+Reviews and checked summary: `reviews/`. Every item below was rechecked against the code or results before changing the paper.
+
+1. **48-card benchmark:** 66% (144 runs) is the arm the planned test used, and the 49 failures belong to it; optimiser-only 68% (96 runs, 31 failures) is reported separately. The third planned test (biology: +2.8 points, Holm p = 0.56) is now reported. The model (Qwen2.5-72B) is named, and the run is noted as predating the audit.
+2. **Table 6:** κ 0.54 and AUC 0.67 are back to fails, as recorded on 4 December (commit 2ef22d4). The "inconclusive" band added on 9 December was post hoc and applied only to failing rows. The "undecided ≤ 5%" row (2.8%, pass) is added.
+3. **Table 4 and §5.2:** the "optimiser" rows of E3–E4 are not optimiser runs. Row 3 scores the language model's choice against the optimiser result used to build the variant; rows 4–6 follow from the construction. The caption and text say so, and the 35/11/35 gap is called largely built in.
+4. **Pipeline disclosure (§5.5, Table 2 "Rewrite"):** the rebuilt checks judge a ~30-word rewrite without numbers; the judges see only the card's title and statement; the rater read the original text. The settings are reported: gpt-oss-120b at low reasoning effort, temperature 0.7, with the whole five-question answer sampled 10 times.
+5. **Definitions:** "feasible" for a concept means rated 2 and meeting its card, and "physically valid" means 1 or 2. "New" uses this project's 0–6 novelty score (parts 1 … change of state 6), with new meaning 3 or above; this is no longer called a SAPPhIRE level. Figure 1b now says "physical validity".
+6. **E4:** following the organism is described as anchoring and partly instruction-following, not as the design fixation shown in people.
+7. **Conclusion and audit:** the conclusion no longer says the parts that worked used no language model, and E4 is credited to three models. The audit sentence states that only the reflector and storage models were checked independently. The heat-exchanger gain is called uninformative, and the net-cooling fault is placed in the benchmark's final scoring.
+8. **Units and Holm:** the unit of analysis is stated per experiment, with Holm applied over each experiment's three planned tests.
+9. **Pilot reflector:** the exact calculation gives peak 8.8 nm off (limit 10) and R = 0.66 (minimum 0.5), so the design passes with little margin.
+10. **Small fixes:**
+    - The original judges' wording AUC is 0.91, not 0.67–0.77, and the rater picked 8 of 10 controls by wording.
+    - The κ 0.16 pointer to Table 5 is removed.
+    - The Table 6 denominators are explained.
+    - The 39 flagged concepts are said to be gated by the earlier physics verdict (κ 0.26).
+    - The ratings are now "275 (218 blind)".
+    - The rater marked two titles as seen before.
+    - Crossref is named as the prior-art source.
+    - "IP" is expanded.
+11. **Related work:** Siddharth, Madhusudanan & Chakrabarti (JCISE 2020; verified via Crossref) replaces ref 23 (BlenderLLM did not support its sentence); ref 18 now supports judge–human against human–human agreement. Xiao et al.'s finding that the nature prompt raised novelty and variety is discussed. The gap is restated as "AI-generated bio-inspired concepts with controls".
+12. **Limitations:** the paper now names the strict-novelty floor, the prompt and card anchoring, and the famous-organism cue.
+
+For space, Table 7 was folded into the text. Body text is now 9.1 pt, and the paper is still 6 pages.
