@@ -1,0 +1,3038 @@
+{
+ "n_candidates": 181,
+ "candidates": [
+  "Alcedo atthis",
+  "Alcedo coerulescens",
+  "Alcedo meninting",
+  "Alcedo semitorquata",
+  "Apis cerana",
+  "Apis koschevnikovi",
+  "Apis mellifera",
+  "Apis nigrocincta",
+  "Aptenodytes forsteri",
+  "Aptenodytes patagonicus",
+  "Arctium lappa",
+  "Arctium minus",
+  "Arctium nemorosum",
+  "Ardea alba",
+  "Ardea cinerea",
+  "Ardea herodias",
+  "Ardea ibis",
+  "Argyroneta aquatica",
+  "Bufo bufo",
+  "Camelus bactrianus",
+  "Camelus dromedarius",
+  "Camelus ferus",
+  "Cataglyphis bombycina",
+  "Cataglyphis sabulosa",
+  "Chrysina adelaida",
+  "Chrysina beyeri",
+  "Chrysina gloriosa",
+  "Chrysina lecontei",
+  "Chrysochroa buqueti",
+  "Chrysochroa fulgidissima",
+  "Chrysochroa fulminans",
+  "Chrysochroa rajah",
+  "Dionaea muscipula",
+  "Dryophytes arenicolor",
+  "Dryophytes cinereus",
+  "Dryophytes squirellus",
+  "Dytiscus dimidiatus",
+  "Dytiscus harrisii",
+  "Dytiscus marginalis",
+  "Dytiscus verticalis",
+  "Echeneis naucrates",
+  "Echeneis neucratoides",
+  "Euplectella aspergillum",
+  "Euplectella marshalli",
+  "Euplectella oweni",
+  "Gekko albofasciolatus",
+  "Gekko gecko",
+  "Gekko reevesii",
+  "Gekko smithii",
+  "Greta oto",
+  "Haliotis rubra",
+  "Haliotis rufescens",
+  "Haliotis scalaris",
+  "Haliotis tuberculata",
+  "Hippocampus abdominalis",
+  "Hippocampus hippocampus",
+  "Hippocampus kuda",
+  "Hippocampus whitei",
+  "Hippopotamus amphibius",
+  "Hippopotamus gorgops",
+  "Hippopotamus lemerlei",
+  "Hippopotamus madagascariensis",
+  "Hyla cinerea",
+  "Incilius alvarius",
+  "Incilius nebulifer",
+  "Incilius valliceps",
+  "Istiophorus platypterus",
+  "Isurus oxyrinchus",
+  "Isurus paucus",
+  "Isurus planus",
+  "Ligia exotica",
+  "Ligia occidentalis",
+  "Ligia oceanica",
+  "Ligia pallasii",
+  "Litoria caerulea",
+  "Loxodonta africana",
+  "Loxodonta cyclotis",
+  "Megaptera novaeangliae",
+  "Melanerpes aurifrons",
+  "Melanerpes carolinus",
+  "Melanerpes erythrocephalus",
+  "Melanerpes formicivorus",
+  "Mimosa albida",
+  "Mimosa pigra",
+  "Mimosa pudica",
+  "Mimosa strigillosa",
+  "Moloch horridus",
+  "Morpho menelaus",
+  "Mytilus californianus",
+  "Mytilus coruscus",
+  "Mytilus edulis",
+  "Myxine australis",
+  "Myxine glutinosa",
+  "Myxine jespersenae",
+  "Myxine limosa",
+  "Nelumbo lutea",
+  "Nelumbo nucifera",
+  "Nepenthes alata",
+  "Nepenthes ampullaria",
+  "Nepenthes gracilis",
+  "Nepenthes mirabilis",
+  "Odontodactylus brevirostris",
+  "Odontodactylus cultrifer",
+  "Odontodactylus latirostris",
+  "Odontodactylus scyllarus",
+  "Onymacris marginipennis",
+  "Onymacris plana",
+  "Onymacris rugatipennis",
+  "Onymacris unguicularis",
+  "Opuntia basilaris",
+  "Opuntia ficus-indica",
+  "Opuntia microdasys",
+  "Opuntia polyacantha",
+  "Oryza latifolia",
+  "Oryza longistaminata",
+  "Oryza rufipogon",
+  "Oryza sativa",
+  "Ostracion cubicum",
+  "Ostracion cubicus",
+  "Ostracion meleagris",
+  "Ostracion solorense",
+  "Papilio bianor",
+  "Papilio maackii",
+  "Papilio paris",
+  "Papilio ulysses",
+  "Pelodryas caerulea",
+  "Pelodryas gilleni",
+  "Pelodryas splendida",
+  "Phrynosoma blainvillii",
+  "Phrynosoma cornutum",
+  "Phrynosoma hernandesi",
+  "Phrynosoma platyrhinos",
+  "Physalia megalista",
+  "Physalia minuta",
+  "Physalia physalis",
+  "Physalia utriculus",
+  "Psaltoda claripennis",
+  "Psaltoda harrisii",
+  "Psaltoda moerens",
+  "Psaltoda plaga",
+  "Ramphastos ambiguus",
+  "Ramphastos sulfuratus",
+  "Ramphastos toco",
+  "Ramphastos tucanus",
+  "Salvinia auriculata",
+  "Salvinia minima",
+  "Salvinia molesta",
+  "Salvinia natans",
+  "Sarracenia purpurea",
+  "Scincus scincus",
+  "Sepia officinalis",
+  "Sepioteuthis australis",
+  "Sepioteuthis lessoniana",
+  "Sepioteuthis sepioidea",
+  "Sequoia sempervirens",
+  "Stenocara aenescens",
+  "Stenocara dentata",
+  "Stenocara gracilipes",
+  "Stenocara longipes",
+  "Strongylocentrotus droebachiensis",
+  "Strongylocentrotus fragilis",
+  "Strongylocentrotus intermedius",
+  "Strongylocentrotus purpuratus",
+  "Tetrodontophora bielanensis",
+  "Thunnus alalunga",
+  "Thunnus albacares",
+  "Thunnus atlanticus",
+  "Thunnus thynnus",
+  "Trichonephila clavata",
+  "Trichonephila clavipes",
+  "Trichonephila edulis",
+  "Trichonephila plumipes",
+  "Tyto alba",
+  "Tyto furcata",
+  "Tyto javanica",
+  "Tyto tenebricosa",
+  "Ursus maritimus",
+  "Victoria amazonica",
+  "Victoria boliviana",
+  "Victoria colombiana",
+  "Victoria cruziana"
+ ],
+ "results": [
+  {
+   "species": "Nelumbo nucifera",
+   "group": "gold",
+   "file": "nelumbo_nucifera_0.jpg",
+   "top5": [
+    "Nelumbo nucifera",
+    "Loxodonta cyclotis",
+    "Loxodonta africana",
+    "Nelumbo lutea",
+    "Victoria cruziana"
+   ],
+   "top5_prob": [
+    0.6951,
+    0.2735,
+    0.0183,
+    0.0045,
+    0.0026
+   ]
+  },
+  {
+   "species": "Nelumbo nucifera",
+   "group": "gold",
+   "file": "nelumbo_nucifera_1.jpg",
+   "top5": [
+    "Nelumbo nucifera",
+    "Nelumbo lutea",
+    "Papilio bianor",
+    "Victoria cruziana",
+    "Papilio paris"
+   ],
+   "top5_prob": [
+    0.9864,
+    0.0093,
+    0.003,
+    0.0005,
+    0.0004
+   ]
+  },
+  {
+   "species": "Nelumbo nucifera",
+   "group": "gold",
+   "file": "nelumbo_nucifera_2.jpg",
+   "top5": [
+    "Nelumbo nucifera",
+    "Victoria amazonica",
+    "Victoria boliviana",
+    "Victoria cruziana",
+    "Nelumbo lutea"
+   ],
+   "top5_prob": [
+    0.9484,
+    0.0276,
+    0.0124,
+    0.0058,
+    0.0056
+   ]
+  },
+  {
+   "species": "Gekko gecko",
+   "group": "gold",
+   "file": "gekko_gecko_0.jpg",
+   "top5": [
+    "Gekko gecko",
+    "Gekko smithii",
+    "Gekko albofasciolatus",
+    "Gekko reevesii",
+    "Tyto javanica"
+   ],
+   "top5_prob": [
+    0.8945,
+    0.0786,
+    0.0236,
+    0.0032,
+    0.0
+   ]
+  },
+  {
+   "species": "Gekko gecko",
+   "group": "gold",
+   "file": "gekko_gecko_1.jpg",
+   "top5": [
+    "Gekko gecko",
+    "Gekko smithii",
+    "Gekko reevesii",
+    "Gekko albofasciolatus",
+    "Pelodryas gilleni"
+   ],
+   "top5_prob": [
+    0.705,
+    0.152,
+    0.1037,
+    0.0392,
+    0.0001
+   ]
+  },
+  {
+   "species": "Gekko gecko",
+   "group": "gold",
+   "file": "gekko_gecko_2.jpg",
+   "top5": [
+    "Gekko gecko",
+    "Gekko reevesii",
+    "Gekko smithii",
+    "Gekko albofasciolatus",
+    "Scincus scincus"
+   ],
+   "top5_prob": [
+    0.9587,
+    0.033,
+    0.0063,
+    0.0019,
+    0.0
+   ]
+  },
+  {
+   "species": "Isurus oxyrinchus",
+   "group": "gold",
+   "file": "isurus_oxyrinchus_0.jpg",
+   "top5": [
+    "Isurus oxyrinchus",
+    "Isurus paucus",
+    "Thunnus alalunga",
+    "Echeneis naucrates",
+    "Thunnus atlanticus"
+   ],
+   "top5_prob": [
+    0.8922,
+    0.0401,
+    0.0228,
+    0.0186,
+    0.0097
+   ]
+  },
+  {
+   "species": "Isurus oxyrinchus",
+   "group": "gold",
+   "file": "isurus_oxyrinchus_1.jpg",
+   "top5": [
+    "Isurus oxyrinchus",
+    "Isurus paucus",
+    "Isurus planus",
+    "Thunnus alalunga",
+    "Thunnus albacares"
+   ],
+   "top5_prob": [
+    0.954,
+    0.0239,
+    0.0116,
+    0.0053,
+    0.0021
+   ]
+  },
+  {
+   "species": "Isurus oxyrinchus",
+   "group": "gold",
+   "file": "isurus_oxyrinchus_2.jpg",
+   "top5": [
+    "Isurus oxyrinchus",
+    "Isurus paucus",
+    "Isurus planus",
+    "Thunnus thynnus",
+    "Thunnus atlanticus"
+   ],
+   "top5_prob": [
+    0.9688,
+    0.0156,
+    0.0118,
+    0.0012,
+    0.0009
+   ]
+  },
+  {
+   "species": "Apis mellifera",
+   "group": "gold",
+   "file": "apis_mellifera_0.jpg",
+   "top5": [
+    "Apis mellifera",
+    "Apis cerana",
+    "Apis koschevnikovi",
+    "Apis nigrocincta",
+    "Tyto alba"
+   ],
+   "top5_prob": [
+    0.8011,
+    0.16,
+    0.0335,
+    0.0052,
+    0.0
+   ]
+  },
+  {
+   "species": "Apis mellifera",
+   "group": "gold",
+   "file": "apis_mellifera_1.jpg",
+   "top5": [
+    "Apis mellifera",
+    "Apis cerana",
+    "Apis koschevnikovi",
+    "Apis nigrocincta",
+    "Argyroneta aquatica"
+   ],
+   "top5_prob": [
+    0.9845,
+    0.0111,
+    0.0033,
+    0.0005,
+    0.0001
+   ]
+  },
+  {
+   "species": "Apis mellifera",
+   "group": "gold",
+   "file": "apis_mellifera_2.jpg",
+   "top5": [
+    "Apis mellifera",
+    "Apis cerana",
+    "Apis koschevnikovi",
+    "Apis nigrocincta",
+    "Sequoia sempervirens"
+   ],
+   "top5_prob": [
+    0.9702,
+    0.0149,
+    0.0133,
+    0.0013,
+    0.0
+   ]
+  },
+  {
+   "species": "Morpho menelaus",
+   "group": "gold",
+   "file": "morpho_menelaus_0.jpg",
+   "top5": [
+    "Morpho menelaus",
+    "Papilio ulysses",
+    "Pelodryas gilleni",
+    "Pelodryas caerulea",
+    "Papilio maackii"
+   ],
+   "top5_prob": [
+    0.9996,
+    0.0003,
+    0.0001,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "species": "Morpho menelaus",
+   "group": "gold",
+   "file": "morpho_menelaus_1.jpg",
+   "top5": [
+    "Morpho menelaus",
+    "Papilio ulysses",
+    "Pelodryas caerulea",
+    "Papilio paris",
+    "Pelodryas gilleni"
+   ],
+   "top5_prob": [
+    0.9395,
+    0.0599,
+    0.0002,
+    0.0002,
+    0.0001
+   ]
+  },
+  {
+   "species": "Morpho menelaus",
+   "group": "gold",
+   "file": "morpho_menelaus_2.jpg",
+   "top5": [
+    "Morpho menelaus",
+    "Pelodryas gilleni",
+    "Papilio ulysses",
+    "Pelodryas caerulea",
+    "Pelodryas splendida"
+   ],
+   "top5_prob": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "species": "Stenocara gracilipes",
+   "group": "gold",
+   "file": "stenocara_gracilipes_0.jpg",
+   "top5": [
+    "Stenocara longipes",
+    "Stenocara aenescens",
+    "Stenocara dentata",
+    "Stenocara gracilipes",
+    "Onymacris marginipennis"
+   ],
+   "top5_prob": [
+    0.5686,
+    0.2584,
+    0.1258,
+    0.034,
+    0.005
+   ]
+  },
+  {
+   "species": "Stenocara gracilipes",
+   "group": "gold",
+   "file": "stenocara_gracilipes_1.jpg",
+   "top5": [
+    "Stenocara longipes",
+    "Stenocara aenescens",
+    "Stenocara dentata",
+    "Stenocara gracilipes",
+    "Onymacris marginipennis"
+   ],
+   "top5_prob": [
+    0.6112,
+    0.289,
+    0.0837,
+    0.0122,
+    0.0028
+   ]
+  },
+  {
+   "species": "Stenocara gracilipes",
+   "group": "gold",
+   "file": "stenocara_gracilipes_2.jpg",
+   "top5": [
+    "Stenocara aenescens",
+    "Stenocara longipes",
+    "Stenocara dentata",
+    "Stenocara gracilipes",
+    "Onymacris plana"
+   ],
+   "top5_prob": [
+    0.4221,
+    0.328,
+    0.2332,
+    0.0101,
+    0.0024
+   ]
+  },
+  {
+   "species": "Argyroneta aquatica",
+   "group": "gold",
+   "file": "argyroneta_aquatica_0.jpg",
+   "top5": [
+    "Argyroneta aquatica",
+    "Stenocara aenescens",
+    "Stenocara dentata",
+    "Tetrodontophora bielanensis",
+    "Isurus oxyrinchus"
+   ],
+   "top5_prob": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "species": "Argyroneta aquatica",
+   "group": "gold",
+   "file": "argyroneta_aquatica_1.jpg",
+   "top5": [
+    "Argyroneta aquatica",
+    "Trichonephila edulis",
+    "Trichonephila plumipes",
+    "Trichonephila clavipes",
+    "Isurus oxyrinchus"
+   ],
+   "top5_prob": [
+    0.9994,
+    0.0004,
+    0.0001,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "species": "Argyroneta aquatica",
+   "group": "gold",
+   "file": "argyroneta_aquatica_2.jpg",
+   "top5": [
+    "Argyroneta aquatica",
+    "Dytiscus dimidiatus",
+    "Onymacris unguicularis",
+    "Victoria boliviana",
+    "Stenocara aenescens"
+   ],
+   "top5_prob": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "species": "Cataglyphis bombycina",
+   "group": "gold",
+   "file": "cataglyphis_bombycina_0.jpg",
+   "top5": [
+    "Scincus scincus",
+    "Pelodryas gilleni",
+    "Stenocara aenescens",
+    "Onymacris rugatipennis",
+    "Camelus dromedarius"
+   ],
+   "top5_prob": [
+    0.226,
+    0.166,
+    0.1615,
+    0.1159,
+    0.079
+   ]
+  },
+  {
+   "species": "Cataglyphis bombycina",
+   "group": "gold",
+   "file": "cataglyphis_bombycina_1.jpg",
+   "top5": [
+    "Cataglyphis bombycina",
+    "Cataglyphis sabulosa",
+    "Stenocara aenescens",
+    "Stenocara longipes",
+    "Stenocara gracilipes"
+   ],
+   "top5_prob": [
+    0.7046,
+    0.2482,
+    0.0215,
+    0.0124,
+    0.01
+   ]
+  },
+  {
+   "species": "Cataglyphis bombycina",
+   "group": "gold",
+   "file": "cataglyphis_bombycina_2.jpg",
+   "top5": [
+    "Cataglyphis bombycina",
+    "Cataglyphis sabulosa",
+    "Stenocara aenescens",
+    "Stenocara longipes",
+    "Stenocara gracilipes"
+   ],
+   "top5_prob": [
+    0.6071,
+    0.1993,
+    0.0903,
+    0.0587,
+    0.0309
+   ]
+  },
+  {
+   "species": "Loxodonta africana",
+   "group": "gold",
+   "file": "loxodonta_africana_0.jpg",
+   "top5": [
+    "Loxodonta africana",
+    "Camelus dromedarius",
+    "Hippopotamus lemerlei",
+    "Hippopotamus gorgops",
+    "Hippopotamus amphibius"
+   ],
+   "top5_prob": [
+    0.5389,
+    0.2817,
+    0.0712,
+    0.0597,
+    0.0164
+   ]
+  },
+  {
+   "species": "Loxodonta africana",
+   "group": "gold",
+   "file": "loxodonta_africana_1.jpg",
+   "top5": [
+    "Loxodonta africana",
+    "Loxodonta cyclotis",
+    "Hippopotamus amphibius",
+    "Hippopotamus madagascariensis",
+    "Hippopotamus lemerlei"
+   ],
+   "top5_prob": [
+    0.9298,
+    0.0699,
+    0.0002,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "species": "Loxodonta africana",
+   "group": "gold",
+   "file": "loxodonta_africana_2.jpg",
+   "top5": [
+    "Loxodonta cyclotis",
+    "Loxodonta africana",
+    "Megaptera novaeangliae",
+    "Hippopotamus madagascariensis",
+    "Hippopotamus amphibius"
+   ],
+   "top5_prob": [
+    0.601,
+    0.3886,
+    0.0031,
+    0.0024,
+    0.0016
+   ]
+  },
+  {
+   "species": "Ardea cinerea",
+   "group": "gold",
+   "file": "ardea_cinerea_0.jpg",
+   "top5": [
+    "Ardea cinerea",
+    "Ardea herodias",
+    "Ardea ibis",
+    "Bufo bufo",
+    "Ardea alba"
+   ],
+   "top5_prob": [
+    0.995,
+    0.0031,
+    0.0007,
+    0.0003,
+    0.0002
+   ]
+  },
+  {
+   "species": "Ardea cinerea",
+   "group": "gold",
+   "file": "ardea_cinerea_1.jpg",
+   "top5": [
+    "Ardea cinerea",
+    "Ardea herodias",
+    "Ardea ibis",
+    "Ardea alba",
+    "Alcedo atthis"
+   ],
+   "top5_prob": [
+    0.9944,
+    0.004,
+    0.0016,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "species": "Ardea cinerea",
+   "group": "gold",
+   "file": "ardea_cinerea_2.jpg",
+   "top5": [
+    "Ardea cinerea",
+    "Ardea herodias",
+    "Ardea ibis",
+    "Ardea alba",
+    "Alcedo atthis"
+   ],
+   "top5_prob": [
+    0.9774,
+    0.0214,
+    0.0011,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "species": "Phrynosoma cornutum",
+   "group": "gold",
+   "file": "phrynosoma_cornutum_0.jpg",
+   "top5": [
+    "Phrynosoma cornutum",
+    "Phrynosoma hernandesi",
+    "Incilius nebulifer",
+    "Phrynosoma platyrhinos",
+    "Moloch horridus"
+   ],
+   "top5_prob": [
+    0.9979,
+    0.0013,
+    0.0003,
+    0.0002,
+    0.0001
+   ]
+  },
+  {
+   "species": "Phrynosoma cornutum",
+   "group": "gold",
+   "file": "phrynosoma_cornutum_1.jpg",
+   "top5": [
+    "Phrynosoma cornutum",
+    "Phrynosoma hernandesi",
+    "Incilius nebulifer",
+    "Chrysina gloriosa",
+    "Opuntia polyacantha"
+   ],
+   "top5_prob": [
+    0.9573,
+    0.0342,
+    0.0029,
+    0.0025,
+    0.0012
+   ]
+  },
+  {
+   "species": "Phrynosoma cornutum",
+   "group": "gold",
+   "file": "phrynosoma_cornutum_2.jpg",
+   "top5": [
+    "Phrynosoma cornutum",
+    "Phrynosoma platyrhinos",
+    "Phrynosoma hernandesi",
+    "Phrynosoma blainvillii",
+    "Incilius nebulifer"
+   ],
+   "top5_prob": [
+    0.9691,
+    0.0121,
+    0.0118,
+    0.0059,
+    0.0004
+   ]
+  },
+  {
+   "species": "Alcedo atthis",
+   "group": "gold",
+   "file": "alcedo_atthis_0.jpg",
+   "top5": [
+    "Alcedo atthis",
+    "Alcedo coerulescens",
+    "Alcedo semitorquata",
+    "Alcedo meninting",
+    "Victoria boliviana"
+   ],
+   "top5_prob": [
+    0.8829,
+    0.0622,
+    0.0529,
+    0.002,
+    0.0
+   ]
+  },
+  {
+   "species": "Alcedo atthis",
+   "group": "gold",
+   "file": "alcedo_atthis_1.jpg",
+   "top5": [
+    "Alcedo atthis",
+    "Alcedo semitorquata",
+    "Alcedo coerulescens",
+    "Ardea cinerea",
+    "Alcedo meninting"
+   ],
+   "top5_prob": [
+    0.999,
+    0.0007,
+    0.0003,
+    0.0001,
+    0.0
+   ]
+  },
+  {
+   "species": "Alcedo atthis",
+   "group": "gold",
+   "file": "alcedo_atthis_2.jpg",
+   "top5": [
+    "Alcedo atthis",
+    "Alcedo semitorquata",
+    "Alcedo coerulescens",
+    "Alcedo meninting",
+    "Ardea cinerea"
+   ],
+   "top5_prob": [
+    0.983,
+    0.0136,
+    0.0031,
+    0.0003,
+    0.0
+   ]
+  },
+  {
+   "species": "Arctium lappa",
+   "group": "gold",
+   "file": "arctium_lappa_0.jpg",
+   "top5": [
+    "Arctium lappa",
+    "Arctium minus",
+    "Arctium nemorosum",
+    "Strongylocentrotus intermedius",
+    "Tetrodontophora bielanensis"
+   ],
+   "top5_prob": [
+    0.7372,
+    0.1912,
+    0.0716,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "species": "Arctium lappa",
+   "group": "gold",
+   "file": "arctium_lappa_1.jpg",
+   "top5": [
+    "Arctium lappa",
+    "Arctium minus",
+    "Arctium nemorosum",
+    "Apis cerana",
+    "Apis mellifera"
+   ],
+   "top5_prob": [
+    0.9672,
+    0.0295,
+    0.0033,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "species": "Arctium lappa",
+   "group": "gold",
+   "file": "arctium_lappa_2.jpg",
+   "top5": [
+    "Arctium lappa",
+    "Arctium minus",
+    "Arctium nemorosum",
+    "Opuntia microdasys",
+    "Opuntia ficus-indica"
+   ],
+   "top5_prob": [
+    0.8121,
+    0.1212,
+    0.0666,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "species": "Megaptera novaeangliae",
+   "group": "gold",
+   "file": "megaptera_novaeangliae_0.jpg",
+   "top5": [
+    "Megaptera novaeangliae",
+    "Istiophorus platypterus",
+    "Haliotis rufescens",
+    "Echeneis neucratoides",
+    "Thunnus alalunga"
+   ],
+   "top5_prob": [
+    0.9818,
+    0.008,
+    0.0017,
+    0.0017,
+    0.0016
+   ]
+  },
+  {
+   "species": "Megaptera novaeangliae",
+   "group": "gold",
+   "file": "megaptera_novaeangliae_1.jpg",
+   "top5": [
+    "Hippopotamus gorgops",
+    "Megaptera novaeangliae",
+    "Isurus oxyrinchus",
+    "Loxodonta africana",
+    "Hippopotamus madagascariensis"
+   ],
+   "top5_prob": [
+    0.3409,
+    0.3077,
+    0.1692,
+    0.0456,
+    0.027
+   ]
+  },
+  {
+   "species": "Megaptera novaeangliae",
+   "group": "gold",
+   "file": "megaptera_novaeangliae_2.jpg",
+   "top5": [
+    "Megaptera novaeangliae",
+    "Istiophorus platypterus",
+    "Thunnus thynnus",
+    "Isurus oxyrinchus",
+    "Myxine glutinosa"
+   ],
+   "top5_prob": [
+    0.9994,
+    0.0003,
+    0.0001,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "species": "Tetrodontophora bielanensis",
+   "group": "gold",
+   "file": "tetrodontophora_bielanensis_0.jpg",
+   "top5": [
+    "Tetrodontophora bielanensis",
+    "Pelodryas caerulea",
+    "Pelodryas gilleni",
+    "Salvinia natans",
+    "Sepia officinalis"
+   ],
+   "top5_prob": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "species": "Tetrodontophora bielanensis",
+   "group": "gold",
+   "file": "tetrodontophora_bielanensis_1.jpg",
+   "top5": [
+    "Tetrodontophora bielanensis",
+    "Physalia minuta",
+    "Aptenodytes patagonicus",
+    "Onymacris unguicularis",
+    "Stenocara dentata"
+   ],
+   "top5_prob": [
+    0.9991,
+    0.0004,
+    0.0001,
+    0.0001,
+    0.0001
+   ]
+  },
+  {
+   "species": "Tetrodontophora bielanensis",
+   "group": "gold",
+   "file": "tetrodontophora_bielanensis_2.jpg",
+   "top5": [
+    "Tetrodontophora bielanensis",
+    "Physalia minuta",
+    "Physalia utriculus",
+    "Physalia physalis",
+    "Ligia oceanica"
+   ],
+   "top5_prob": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "species": "Opuntia microdasys",
+   "group": "gold",
+   "file": "opuntia_microdasys_0.jpg",
+   "top5": [
+    "Opuntia microdasys",
+    "Opuntia basilaris",
+    "Opuntia ficus-indica",
+    "Victoria cruziana",
+    "Opuntia polyacantha"
+   ],
+   "top5_prob": [
+    0.9996,
+    0.0004,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "species": "Opuntia microdasys",
+   "group": "gold",
+   "file": "opuntia_microdasys_1.jpg",
+   "top5": [
+    "Opuntia microdasys",
+    "Opuntia basilaris",
+    "Opuntia ficus-indica",
+    "Opuntia polyacantha",
+    "Victoria cruziana"
+   ],
+   "top5_prob": [
+    0.9999,
+    0.0001,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "species": "Opuntia microdasys",
+   "group": "gold",
+   "file": "opuntia_microdasys_2.jpg",
+   "top5": [
+    "Opuntia microdasys",
+    "Opuntia basilaris",
+    "Opuntia polyacantha",
+    "Phrynosoma cornutum",
+    "Phrynosoma platyrhinos"
+   ],
+   "top5_prob": [
+    0.9823,
+    0.0176,
+    0.0001,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "species": "Chrysochroa fulgidissima",
+   "group": "gold",
+   "file": "chrysochroa_fulgidissima_0.jpg",
+   "top5": [
+    "Chrysochroa fulgidissima",
+    "Chrysochroa rajah",
+    "Chrysochroa fulminans",
+    "Chrysochroa buqueti",
+    "Pelodryas splendida"
+   ],
+   "top5_prob": [
+    0.6986,
+    0.1898,
+    0.1106,
+    0.0009,
+    0.0
+   ]
+  },
+  {
+   "species": "Chrysochroa fulgidissima",
+   "group": "gold",
+   "file": "chrysochroa_fulgidissima_1.jpg",
+   "top5": [
+    "Chrysochroa fulgidissima",
+    "Chrysochroa rajah",
+    "Chrysochroa fulminans",
+    "Chrysochroa buqueti",
+    "Chrysina adelaida"
+   ],
+   "top5_prob": [
+    0.952,
+    0.0382,
+    0.0073,
+    0.0024,
+    0.0
+   ]
+  },
+  {
+   "species": "Chrysochroa fulgidissima",
+   "group": "gold",
+   "file": "chrysochroa_fulgidissima_2.jpg",
+   "top5": [
+    "Chrysochroa fulgidissima",
+    "Chrysochroa rajah",
+    "Chrysochroa fulminans",
+    "Chrysochroa buqueti",
+    "Chrysina adelaida"
+   ],
+   "top5_prob": [
+    0.8294,
+    0.1311,
+    0.0343,
+    0.0051,
+    0.0
+   ]
+  },
+  {
+   "species": "Victoria amazonica",
+   "group": "gold",
+   "file": "victoria_amazonica_0.jpg",
+   "top5": [
+    "Victoria amazonica",
+    "Victoria boliviana",
+    "Victoria cruziana",
+    "Victoria colombiana",
+    "Nepenthes ampullaria"
+   ],
+   "top5_prob": [
+    0.6706,
+    0.1743,
+    0.155,
+    0.0001,
+    0.0
+   ]
+  },
+  {
+   "species": "Victoria amazonica",
+   "group": "gold",
+   "file": "victoria_amazonica_1.jpg",
+   "top5": [
+    "Victoria boliviana",
+    "Victoria cruziana",
+    "Victoria amazonica",
+    "Tyto javanica",
+    "Tyto alba"
+   ],
+   "top5_prob": [
+    0.3916,
+    0.1862,
+    0.0803,
+    0.0702,
+    0.0536
+   ]
+  },
+  {
+   "species": "Victoria amazonica",
+   "group": "gold",
+   "file": "victoria_amazonica_2.jpg",
+   "top5": [
+    "Victoria amazonica",
+    "Victoria boliviana",
+    "Victoria cruziana",
+    "Nelumbo lutea",
+    "Nelumbo nucifera"
+   ],
+   "top5_prob": [
+    0.5632,
+    0.3472,
+    0.0809,
+    0.006,
+    0.0017
+   ]
+  },
+  {
+   "species": "Nepenthes alata",
+   "group": "gold",
+   "file": "nepenthes_alata_0.jpg",
+   "top5": [
+    "Nepenthes mirabilis",
+    "Nepenthes alata",
+    "Nepenthes gracilis",
+    "Nepenthes ampullaria",
+    "Sarracenia purpurea"
+   ],
+   "top5_prob": [
+    0.5719,
+    0.3837,
+    0.0426,
+    0.0016,
+    0.0001
+   ]
+  },
+  {
+   "species": "Aptenodytes forsteri",
+   "group": "gold",
+   "file": "aptenodytes_forsteri_0.jpg",
+   "top5": [
+    "Aptenodytes forsteri",
+    "Aptenodytes patagonicus",
+    "Myxine glutinosa",
+    "Ursus maritimus",
+    "Myxine australis"
+   ],
+   "top5_prob": [
+    0.9778,
+    0.0221,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "species": "Aptenodytes forsteri",
+   "group": "gold",
+   "file": "aptenodytes_forsteri_1.jpg",
+   "top5": [
+    "Aptenodytes forsteri",
+    "Aptenodytes patagonicus",
+    "Myxine glutinosa",
+    "Ursus maritimus",
+    "Myxine australis"
+   ],
+   "top5_prob": [
+    0.9781,
+    0.0219,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "species": "Aptenodytes forsteri",
+   "group": "gold",
+   "file": "aptenodytes_forsteri_2.jpg",
+   "top5": [
+    "Aptenodytes forsteri",
+    "Aptenodytes patagonicus",
+    "Myxine glutinosa",
+    "Myxine australis",
+    "Isurus oxyrinchus"
+   ],
+   "top5_prob": [
+    0.964,
+    0.036,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "species": "Mytilus edulis",
+   "group": "gold",
+   "file": "mytilus_edulis_0.jpg",
+   "top5": [
+    "Mytilus edulis",
+    "Mytilus coruscus",
+    "Mytilus californianus",
+    "Sepia officinalis",
+    "Thunnus alalunga"
+   ],
+   "top5_prob": [
+    0.8895,
+    0.0989,
+    0.0068,
+    0.0021,
+    0.0007
+   ]
+  },
+  {
+   "species": "Mytilus edulis",
+   "group": "gold",
+   "file": "mytilus_edulis_1.jpg",
+   "top5": [
+    "Mytilus edulis",
+    "Mytilus coruscus",
+    "Mytilus californianus",
+    "Sepia officinalis",
+    "Physalia utriculus"
+   ],
+   "top5_prob": [
+    0.5552,
+    0.407,
+    0.0373,
+    0.0002,
+    0.0001
+   ]
+  },
+  {
+   "species": "Mytilus edulis",
+   "group": "gold",
+   "file": "mytilus_edulis_2.jpg",
+   "top5": [
+    "Mytilus edulis",
+    "Mytilus californianus",
+    "Mytilus coruscus",
+    "Thunnus thynnus",
+    "Thunnus atlanticus"
+   ],
+   "top5_prob": [
+    0.9876,
+    0.0102,
+    0.0021,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "species": "Sequoia sempervirens",
+   "group": "gold",
+   "file": "sequoia_sempervirens_0.jpg",
+   "top5": [
+    "Sequoia sempervirens",
+    "Psaltoda moerens",
+    "Euplectella marshalli",
+    "Psaltoda plaga",
+    "Trichonephila edulis"
+   ],
+   "top5_prob": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "species": "Sequoia sempervirens",
+   "group": "gold",
+   "file": "sequoia_sempervirens_1.jpg",
+   "top5": [
+    "Sequoia sempervirens",
+    "Tyto furcata",
+    "Tyto alba",
+    "Euplectella marshalli",
+    "Haliotis rufescens"
+   ],
+   "top5_prob": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "species": "Sequoia sempervirens",
+   "group": "gold",
+   "file": "sequoia_sempervirens_2.jpg",
+   "top5": [
+    "Sequoia sempervirens",
+    "Melanerpes formicivorus",
+    "Tyto alba",
+    "Tyto furcata",
+    "Tyto javanica"
+   ],
+   "top5_prob": [
+    0.9984,
+    0.0006,
+    0.0005,
+    0.0003,
+    0.0
+   ]
+  },
+  {
+   "species": "Moloch horridus",
+   "group": "extra",
+   "file": "moloch_horridus_0.jpg",
+   "top5": [
+    "Moloch horridus",
+    "Phrynosoma cornutum",
+    "Phrynosoma blainvillii",
+    "Phrynosoma platyrhinos",
+    "Phrynosoma hernandesi"
+   ],
+   "top5_prob": [
+    0.9998,
+    0.0001,
+    0.0001,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "species": "Moloch horridus",
+   "group": "extra",
+   "file": "moloch_horridus_1.jpg",
+   "top5": [
+    "Moloch horridus",
+    "Phrynosoma cornutum",
+    "Phrynosoma platyrhinos",
+    "Phrynosoma blainvillii",
+    "Phrynosoma hernandesi"
+   ],
+   "top5_prob": [
+    0.9997,
+    0.0001,
+    0.0001,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "species": "Moloch horridus",
+   "group": "extra",
+   "file": "moloch_horridus_2.jpg",
+   "top5": [
+    "Moloch horridus",
+    "Phrynosoma blainvillii",
+    "Phrynosoma platyrhinos",
+    "Phrynosoma cornutum",
+    "Phrynosoma hernandesi"
+   ],
+   "top5_prob": [
+    0.9917,
+    0.0063,
+    0.0013,
+    0.0007,
+    0.0001
+   ]
+  },
+  {
+   "species": "Ligia exotica",
+   "group": "extra",
+   "file": "ligia_exotica_0.jpg",
+   "top5": [
+    "Ligia occidentalis",
+    "Ligia pallasii",
+    "Ligia exotica",
+    "Ligia oceanica",
+    "Stenocara aenescens"
+   ],
+   "top5_prob": [
+    0.7257,
+    0.133,
+    0.1106,
+    0.0307,
+    0.0
+   ]
+  },
+  {
+   "species": "Ligia exotica",
+   "group": "extra",
+   "file": "ligia_exotica_1.jpg",
+   "top5": [
+    "Ligia exotica",
+    "Ligia pallasii",
+    "Ligia occidentalis",
+    "Ligia oceanica",
+    "Scincus scincus"
+   ],
+   "top5_prob": [
+    0.5247,
+    0.2516,
+    0.1835,
+    0.0402,
+    0.0
+   ]
+  },
+  {
+   "species": "Ligia exotica",
+   "group": "extra",
+   "file": "ligia_exotica_2.jpg",
+   "top5": [
+    "Ligia exotica",
+    "Ligia oceanica",
+    "Ligia pallasii",
+    "Ligia occidentalis",
+    "Stenocara aenescens"
+   ],
+   "top5_prob": [
+    0.4562,
+    0.3637,
+    0.0944,
+    0.0857,
+    0.0
+   ]
+  },
+  {
+   "species": "Salvinia molesta",
+   "group": "extra",
+   "file": "salvinia_molesta_0.jpg",
+   "top5": [
+    "Salvinia natans",
+    "Salvinia molesta",
+    "Salvinia auriculata",
+    "Salvinia minima",
+    "Victoria cruziana"
+   ],
+   "top5_prob": [
+    0.4178,
+    0.4008,
+    0.1094,
+    0.0641,
+    0.0037
+   ]
+  },
+  {
+   "species": "Salvinia molesta",
+   "group": "extra",
+   "file": "salvinia_molesta_1.jpg",
+   "top5": [
+    "Salvinia minima",
+    "Salvinia natans",
+    "Salvinia auriculata",
+    "Salvinia molesta",
+    "Victoria cruziana"
+   ],
+   "top5_prob": [
+    0.4454,
+    0.2486,
+    0.1962,
+    0.1096,
+    0.0002
+   ]
+  },
+  {
+   "species": "Salvinia molesta",
+   "group": "extra",
+   "file": "salvinia_molesta_2.jpg",
+   "top5": [
+    "Salvinia molesta",
+    "Salvinia auriculata",
+    "Salvinia minima",
+    "Salvinia natans",
+    "Victoria cruziana"
+   ],
+   "top5_prob": [
+    0.474,
+    0.1907,
+    0.1897,
+    0.1454,
+    0.0001
+   ]
+  },
+  {
+   "species": "Psaltoda claripennis",
+   "group": "extra",
+   "file": "psaltoda_claripennis_0.jpg",
+   "top5": [
+    "Psaltoda claripennis",
+    "Psaltoda plaga",
+    "Psaltoda harrisii",
+    "Psaltoda moerens",
+    "Chrysina adelaida"
+   ],
+   "top5_prob": [
+    0.9559,
+    0.0441,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "species": "Psaltoda claripennis",
+   "group": "extra",
+   "file": "psaltoda_claripennis_1.jpg",
+   "top5": [
+    "Psaltoda claripennis",
+    "Psaltoda plaga",
+    "Psaltoda moerens",
+    "Psaltoda harrisii",
+    "Chrysina adelaida"
+   ],
+   "top5_prob": [
+    0.9905,
+    0.0093,
+    0.0002,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "species": "Psaltoda claripennis",
+   "group": "extra",
+   "file": "psaltoda_claripennis_2.jpg",
+   "top5": [
+    "Psaltoda claripennis",
+    "Psaltoda plaga",
+    "Psaltoda harrisii",
+    "Psaltoda moerens",
+    "Trichonephila plumipes"
+   ],
+   "top5_prob": [
+    0.5281,
+    0.4593,
+    0.0063,
+    0.0037,
+    0.0013
+   ]
+  },
+  {
+   "species": "Odontodactylus scyllarus",
+   "group": "extra",
+   "file": "odontodactylus_scyllarus_1.jpg",
+   "top5": [
+    "Odontodactylus scyllarus",
+    "Odontodactylus cultrifer",
+    "Odontodactylus brevirostris",
+    "Odontodactylus latirostris",
+    "Sepioteuthis lessoniana"
+   ],
+   "top5_prob": [
+    0.7346,
+    0.1436,
+    0.084,
+    0.0378,
+    0.0
+   ]
+  },
+  {
+   "species": "Odontodactylus scyllarus",
+   "group": "extra",
+   "file": "odontodactylus_scyllarus_2.jpg",
+   "top5": [
+    "Odontodactylus scyllarus",
+    "Odontodactylus cultrifer",
+    "Odontodactylus latirostris",
+    "Odontodactylus brevirostris",
+    "Sepioteuthis sepioidea"
+   ],
+   "top5_prob": [
+    0.9353,
+    0.0405,
+    0.014,
+    0.0101,
+    0.0
+   ]
+  },
+  {
+   "species": "Haliotis rufescens",
+   "group": "extra",
+   "file": "haliotis_rufescens_0.jpg",
+   "top5": [
+    "Haliotis rufescens",
+    "Haliotis tuberculata",
+    "Haliotis rubra",
+    "Haliotis scalaris",
+    "Mytilus californianus"
+   ],
+   "top5_prob": [
+    0.9972,
+    0.0015,
+    0.0013,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "species": "Haliotis rufescens",
+   "group": "extra",
+   "file": "haliotis_rufescens_1.jpg",
+   "top5": [
+    "Haliotis rufescens",
+    "Haliotis rubra",
+    "Haliotis scalaris",
+    "Haliotis tuberculata",
+    "Mytilus californianus"
+   ],
+   "top5_prob": [
+    0.6371,
+    0.1669,
+    0.1169,
+    0.0739,
+    0.0021
+   ]
+  },
+  {
+   "species": "Haliotis rufescens",
+   "group": "extra",
+   "file": "haliotis_rufescens_2.jpg",
+   "top5": [
+    "Haliotis rufescens",
+    "Haliotis tuberculata",
+    "Haliotis rubra",
+    "Haliotis scalaris",
+    "Mytilus californianus"
+   ],
+   "top5_prob": [
+    0.9363,
+    0.0471,
+    0.0163,
+    0.0003,
+    0.0
+   ]
+  },
+  {
+   "species": "Ramphastos toco",
+   "group": "extra",
+   "file": "ramphastos_toco_0.jpg",
+   "top5": [
+    "Ramphastos toco",
+    "Ramphastos tucanus",
+    "Ramphastos sulfuratus",
+    "Ramphastos ambiguus",
+    "Victoria boliviana"
+   ],
+   "top5_prob": [
+    0.9257,
+    0.0727,
+    0.0013,
+    0.0003,
+    0.0
+   ]
+  },
+  {
+   "species": "Ramphastos toco",
+   "group": "extra",
+   "file": "ramphastos_toco_1.jpg",
+   "top5": [
+    "Ramphastos toco",
+    "Ramphastos tucanus",
+    "Ramphastos sulfuratus",
+    "Ramphastos ambiguus",
+    "Aptenodytes patagonicus"
+   ],
+   "top5_prob": [
+    0.9989,
+    0.0009,
+    0.0002,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "species": "Ramphastos toco",
+   "group": "extra",
+   "file": "ramphastos_toco_2.jpg",
+   "top5": [
+    "Ramphastos toco",
+    "Ramphastos tucanus",
+    "Ramphastos sulfuratus",
+    "Ramphastos ambiguus",
+    "Aptenodytes patagonicus"
+   ],
+   "top5_prob": [
+    0.9973,
+    0.0021,
+    0.0005,
+    0.0001,
+    0.0
+   ]
+  },
+  {
+   "species": "Melanerpes carolinus",
+   "group": "extra",
+   "file": "melanerpes_carolinus_0.jpg",
+   "top5": [
+    "Melanerpes carolinus",
+    "Melanerpes aurifrons",
+    "Melanerpes erythrocephalus",
+    "Melanerpes formicivorus",
+    "Apis mellifera"
+   ],
+   "top5_prob": [
+    0.9982,
+    0.0009,
+    0.0008,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "species": "Melanerpes carolinus",
+   "group": "extra",
+   "file": "melanerpes_carolinus_1.jpg",
+   "top5": [
+    "Myxine australis",
+    "Myxine glutinosa",
+    "Aptenodytes patagonicus",
+    "Thunnus albacares",
+    "Ramphastos toco"
+   ],
+   "top5_prob": [
+    0.1637,
+    0.1576,
+    0.109,
+    0.0734,
+    0.0542
+   ]
+  },
+  {
+   "species": "Melanerpes carolinus",
+   "group": "extra",
+   "file": "melanerpes_carolinus_2.jpg",
+   "top5": [
+    "Melanerpes carolinus",
+    "Melanerpes aurifrons",
+    "Melanerpes erythrocephalus",
+    "Ardea herodias",
+    "Tyto alba"
+   ],
+   "top5_prob": [
+    0.9997,
+    0.0002,
+    0.0001,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "species": "Tyto alba",
+   "group": "extra",
+   "file": "tyto_alba_0.jpg",
+   "top5": [
+    "Tyto alba",
+    "Tyto furcata",
+    "Tyto javanica",
+    "Tyto tenebricosa",
+    "Scincus scincus"
+   ],
+   "top5_prob": [
+    0.6728,
+    0.2631,
+    0.0641,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "species": "Tyto alba",
+   "group": "extra",
+   "file": "tyto_alba_1.jpg",
+   "top5": [
+    "Tyto alba",
+    "Tyto furcata",
+    "Tyto javanica",
+    "Tyto tenebricosa",
+    "Gekko gecko"
+   ],
+   "top5_prob": [
+    0.7713,
+    0.1263,
+    0.0751,
+    0.0265,
+    0.0005
+   ]
+  },
+  {
+   "species": "Tyto alba",
+   "group": "extra",
+   "file": "tyto_alba_2.jpg",
+   "top5": [
+    "Tyto alba",
+    "Tyto javanica",
+    "Tyto furcata",
+    "Tyto tenebricosa",
+    "Sepia officinalis"
+   ],
+   "top5_prob": [
+    0.8267,
+    0.1041,
+    0.0692,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "species": "Chrysina gloriosa",
+   "group": "extra",
+   "file": "chrysina_gloriosa_0.jpg",
+   "top5": [
+    "Chrysina gloriosa",
+    "Chrysina adelaida",
+    "Chrysina lecontei",
+    "Chrysina beyeri",
+    "Victoria colombiana"
+   ],
+   "top5_prob": [
+    0.8998,
+    0.0954,
+    0.0047,
+    0.0001,
+    0.0
+   ]
+  },
+  {
+   "species": "Chrysina gloriosa",
+   "group": "extra",
+   "file": "chrysina_gloriosa_1.jpg",
+   "top5": [
+    "Chrysina gloriosa",
+    "Chrysina adelaida",
+    "Chrysina lecontei",
+    "Chrysina beyeri",
+    "Chrysochroa fulgidissima"
+   ],
+   "top5_prob": [
+    0.9503,
+    0.044,
+    0.0053,
+    0.0004,
+    0.0
+   ]
+  },
+  {
+   "species": "Chrysina gloriosa",
+   "group": "extra",
+   "file": "chrysina_gloriosa_2.jpg",
+   "top5": [
+    "Chrysina gloriosa",
+    "Chrysina lecontei",
+    "Chrysina adelaida",
+    "Chrysina beyeri",
+    "Chrysochroa fulgidissima"
+   ],
+   "top5_prob": [
+    0.79,
+    0.1192,
+    0.0904,
+    0.0003,
+    0.0
+   ]
+  },
+  {
+   "species": "Euplectella aspergillum",
+   "group": "extra",
+   "file": "euplectella_aspergillum_0.jpg",
+   "top5": [
+    "Euplectella marshalli",
+    "Euplectella oweni",
+    "Euplectella aspergillum",
+    "Victoria cruziana",
+    "Opuntia microdasys"
+   ],
+   "top5_prob": [
+    0.4662,
+    0.3163,
+    0.2172,
+    0.0001,
+    0.0001
+   ]
+  },
+  {
+   "species": "Myxine glutinosa",
+   "group": "extra",
+   "file": "myxine_glutinosa_0.jpg",
+   "top5": [
+    "Myxine limosa",
+    "Myxine glutinosa",
+    "Myxine australis",
+    "Sepioteuthis lessoniana",
+    "Sepia officinalis"
+   ],
+   "top5_prob": [
+    0.55,
+    0.2244,
+    0.1079,
+    0.0327,
+    0.0224
+   ]
+  },
+  {
+   "species": "Myxine glutinosa",
+   "group": "extra",
+   "file": "myxine_glutinosa_1.jpg",
+   "top5": [
+    "Myxine limosa",
+    "Myxine glutinosa",
+    "Myxine australis",
+    "Myxine jespersenae",
+    "Isurus paucus"
+   ],
+   "top5_prob": [
+    0.5768,
+    0.3754,
+    0.0384,
+    0.009,
+    0.0002
+   ]
+  },
+  {
+   "species": "Myxine glutinosa",
+   "group": "extra",
+   "file": "myxine_glutinosa_2.jpg",
+   "top5": [
+    "Myxine limosa",
+    "Myxine glutinosa",
+    "Myxine australis",
+    "Myxine jespersenae",
+    "Isurus paucus"
+   ],
+   "top5_prob": [
+    0.5474,
+    0.4212,
+    0.0175,
+    0.0139,
+    0.0
+   ]
+  },
+  {
+   "species": "Dytiscus marginalis",
+   "group": "extra",
+   "file": "dytiscus_marginalis_0.jpg",
+   "top5": [
+    "Dytiscus marginalis",
+    "Dytiscus dimidiatus",
+    "Dytiscus verticalis",
+    "Dytiscus harrisii",
+    "Argyroneta aquatica"
+   ],
+   "top5_prob": [
+    0.8591,
+    0.1017,
+    0.0215,
+    0.0178,
+    0.0
+   ]
+  },
+  {
+   "species": "Dytiscus marginalis",
+   "group": "extra",
+   "file": "dytiscus_marginalis_1.jpg",
+   "top5": [
+    "Dytiscus marginalis",
+    "Dytiscus dimidiatus",
+    "Dytiscus harrisii",
+    "Dytiscus verticalis",
+    "Chrysina adelaida"
+   ],
+   "top5_prob": [
+    0.6705,
+    0.3131,
+    0.014,
+    0.0024,
+    0.0
+   ]
+  },
+  {
+   "species": "Dytiscus marginalis",
+   "group": "extra",
+   "file": "dytiscus_marginalis_2.jpg",
+   "top5": [
+    "Dytiscus marginalis",
+    "Dytiscus harrisii",
+    "Dytiscus dimidiatus",
+    "Dytiscus verticalis",
+    "Chrysina adelaida"
+   ],
+   "top5_prob": [
+    0.958,
+    0.024,
+    0.0164,
+    0.0017,
+    0.0
+   ]
+  },
+  {
+   "species": "Echeneis naucrates",
+   "group": "extra",
+   "file": "echeneis_naucrates_0.jpg",
+   "top5": [
+    "Echeneis naucrates",
+    "Isurus oxyrinchus",
+    "Thunnus alalunga",
+    "Echeneis neucratoides",
+    "Istiophorus platypterus"
+   ],
+   "top5_prob": [
+    0.9143,
+    0.0369,
+    0.0176,
+    0.012,
+    0.0098
+   ]
+  },
+  {
+   "species": "Echeneis naucrates",
+   "group": "extra",
+   "file": "echeneis_naucrates_1.jpg",
+   "top5": [
+    "Echeneis naucrates",
+    "Echeneis neucratoides",
+    "Sepioteuthis sepioidea",
+    "Sepioteuthis lessoniana",
+    "Ostracion solorense"
+   ],
+   "top5_prob": [
+    0.8126,
+    0.1628,
+    0.0196,
+    0.0016,
+    0.0005
+   ]
+  },
+  {
+   "species": "Echeneis naucrates",
+   "group": "extra",
+   "file": "echeneis_naucrates_2.jpg",
+   "top5": [
+    "Thunnus albacares",
+    "Ostracion cubicus",
+    "Sepioteuthis australis",
+    "Pelodryas splendida",
+    "Sepioteuthis sepioidea"
+   ],
+   "top5_prob": [
+    0.2483,
+    0.2307,
+    0.0984,
+    0.0887,
+    0.0757
+   ]
+  },
+  {
+   "species": "Istiophorus platypterus",
+   "group": "extra",
+   "file": "istiophorus_platypterus_0.jpg",
+   "top5": [
+    "Istiophorus platypterus",
+    "Megaptera novaeangliae",
+    "Thunnus alalunga",
+    "Echeneis neucratoides",
+    "Echeneis naucrates"
+   ],
+   "top5_prob": [
+    0.633,
+    0.3344,
+    0.0078,
+    0.0077,
+    0.006
+   ]
+  },
+  {
+   "species": "Istiophorus platypterus",
+   "group": "extra",
+   "file": "istiophorus_platypterus_1.jpg",
+   "top5": [
+    "Istiophorus platypterus",
+    "Thunnus alalunga",
+    "Isurus oxyrinchus",
+    "Isurus paucus",
+    "Thunnus albacares"
+   ],
+   "top5_prob": [
+    0.5815,
+    0.1841,
+    0.1597,
+    0.0279,
+    0.0268
+   ]
+  },
+  {
+   "species": "Istiophorus platypterus",
+   "group": "extra",
+   "file": "istiophorus_platypterus_2.jpg",
+   "top5": [
+    "Thunnus alalunga",
+    "Isurus oxyrinchus",
+    "Thunnus thynnus",
+    "Isurus paucus",
+    "Thunnus atlanticus"
+   ],
+   "top5_prob": [
+    0.3091,
+    0.2805,
+    0.178,
+    0.1248,
+    0.0457
+   ]
+  },
+  {
+   "species": "Onymacris unguicularis",
+   "group": "extra",
+   "file": "onymacris_unguicularis_0.jpg",
+   "top5": [
+    "Onymacris plana",
+    "Onymacris rugatipennis",
+    "Stenocara aenescens",
+    "Onymacris unguicularis",
+    "Onymacris marginipennis"
+   ],
+   "top5_prob": [
+    0.4292,
+    0.2031,
+    0.1482,
+    0.1228,
+    0.0357
+   ]
+  },
+  {
+   "species": "Onymacris unguicularis",
+   "group": "extra",
+   "file": "onymacris_unguicularis_1.jpg",
+   "top5": [
+    "Onymacris plana",
+    "Stenocara aenescens",
+    "Onymacris unguicularis",
+    "Onymacris rugatipennis",
+    "Stenocara dentata"
+   ],
+   "top5_prob": [
+    0.5672,
+    0.1633,
+    0.1449,
+    0.0665,
+    0.0221
+   ]
+  },
+  {
+   "species": "Camelus dromedarius",
+   "group": "extra",
+   "file": "camelus_dromedarius_0.jpg",
+   "top5": [
+    "Camelus dromedarius",
+    "Camelus ferus",
+    "Camelus bactrianus",
+    "Onymacris rugatipennis",
+    "Hippopotamus amphibius"
+   ],
+   "top5_prob": [
+    0.9847,
+    0.0113,
+    0.0039,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "species": "Camelus dromedarius",
+   "group": "extra",
+   "file": "camelus_dromedarius_1.jpg",
+   "top5": [
+    "Camelus dromedarius",
+    "Camelus ferus",
+    "Camelus bactrianus",
+    "Hippopotamus lemerlei",
+    "Pelodryas gilleni"
+   ],
+   "top5_prob": [
+    0.9091,
+    0.0495,
+    0.041,
+    0.0001,
+    0.0001
+   ]
+  },
+  {
+   "species": "Camelus dromedarius",
+   "group": "extra",
+   "file": "camelus_dromedarius_2.jpg",
+   "top5": [
+    "Camelus dromedarius",
+    "Camelus ferus",
+    "Camelus bactrianus",
+    "Hippopotamus amphibius",
+    "Hippopotamus madagascariensis"
+   ],
+   "top5_prob": [
+    0.9672,
+    0.0258,
+    0.0061,
+    0.0003,
+    0.0002
+   ]
+  },
+  {
+   "species": "Thunnus thynnus",
+   "group": "extra",
+   "file": "thunnus_thynnus_0.jpg",
+   "top5": [
+    "Thunnus albacares",
+    "Thunnus thynnus",
+    "Thunnus alalunga",
+    "Istiophorus platypterus",
+    "Thunnus atlanticus"
+   ],
+   "top5_prob": [
+    0.5875,
+    0.1266,
+    0.1255,
+    0.12,
+    0.0325
+   ]
+  },
+  {
+   "species": "Thunnus thynnus",
+   "group": "extra",
+   "file": "thunnus_thynnus_1.jpg",
+   "top5": [
+    "Thunnus thynnus",
+    "Thunnus albacares",
+    "Thunnus alalunga",
+    "Thunnus atlanticus",
+    "Isurus oxyrinchus"
+   ],
+   "top5_prob": [
+    0.5119,
+    0.1766,
+    0.1621,
+    0.1478,
+    0.0012
+   ]
+  },
+  {
+   "species": "Thunnus thynnus",
+   "group": "extra",
+   "file": "thunnus_thynnus_2.jpg",
+   "top5": [
+    "Thunnus thynnus",
+    "Istiophorus platypterus",
+    "Thunnus alalunga",
+    "Thunnus albacares",
+    "Thunnus atlanticus"
+   ],
+   "top5_prob": [
+    0.9814,
+    0.0082,
+    0.0047,
+    0.004,
+    0.0011
+   ]
+  },
+  {
+   "species": "Sepia officinalis",
+   "group": "extra",
+   "file": "sepia_officinalis_0.jpg",
+   "top5": [
+    "Sepia officinalis",
+    "Odontodactylus brevirostris",
+    "Odontodactylus cultrifer",
+    "Sepioteuthis lessoniana",
+    "Odontodactylus latirostris"
+   ],
+   "top5_prob": [
+    0.9225,
+    0.022,
+    0.0148,
+    0.0115,
+    0.0112
+   ]
+  },
+  {
+   "species": "Sepia officinalis",
+   "group": "extra",
+   "file": "sepia_officinalis_1.jpg",
+   "top5": [
+    "Sepia officinalis",
+    "Sepioteuthis sepioidea",
+    "Sepioteuthis lessoniana",
+    "Sepioteuthis australis",
+    "Odontodactylus scyllarus"
+   ],
+   "top5_prob": [
+    0.9621,
+    0.0161,
+    0.0138,
+    0.0079,
+    0.0
+   ]
+  },
+  {
+   "species": "Sepia officinalis",
+   "group": "extra",
+   "file": "sepia_officinalis_2.jpg",
+   "top5": [
+    "Sepia officinalis",
+    "Sepioteuthis australis",
+    "Sepioteuthis sepioidea",
+    "Sepioteuthis lessoniana",
+    "Ostracion solorense"
+   ],
+   "top5_prob": [
+    0.9975,
+    0.0013,
+    0.0006,
+    0.0005,
+    0.0
+   ]
+  },
+  {
+   "species": "Trichonephila clavipes",
+   "group": "extra",
+   "file": "trichonephila_clavipes_0.jpg",
+   "top5": [
+    "Trichonephila clavipes",
+    "Trichonephila clavata",
+    "Trichonephila plumipes",
+    "Trichonephila edulis",
+    "Victoria colombiana"
+   ],
+   "top5_prob": [
+    0.9988,
+    0.0008,
+    0.0003,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "species": "Trichonephila clavipes",
+   "group": "extra",
+   "file": "trichonephila_clavipes_1.jpg",
+   "top5": [
+    "Trichonephila plumipes",
+    "Trichonephila edulis",
+    "Trichonephila clavipes",
+    "Trichonephila clavata",
+    "Psaltoda plaga"
+   ],
+   "top5_prob": [
+    0.9097,
+    0.079,
+    0.0076,
+    0.0037,
+    0.0
+   ]
+  },
+  {
+   "species": "Trichonephila clavipes",
+   "group": "extra",
+   "file": "trichonephila_clavipes_2.jpg",
+   "top5": [
+    "Trichonephila clavipes",
+    "Trichonephila clavata",
+    "Greta oto",
+    "Trichonephila plumipes",
+    "Victoria colombiana"
+   ],
+   "top5_prob": [
+    0.9998,
+    0.0001,
+    0.0001,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "species": "Strongylocentrotus purpuratus",
+   "group": "extra",
+   "file": "strongylocentrotus_purpuratus_0.jpg",
+   "top5": [
+    "Strongylocentrotus purpuratus",
+    "Physalia utriculus",
+    "Myxine limosa",
+    "Mytilus californianus",
+    "Strongylocentrotus droebachiensis"
+   ],
+   "top5_prob": [
+    0.9739,
+    0.0156,
+    0.0041,
+    0.0009,
+    0.0009
+   ]
+  },
+  {
+   "species": "Strongylocentrotus purpuratus",
+   "group": "extra",
+   "file": "strongylocentrotus_purpuratus_1.jpg",
+   "top5": [
+    "Strongylocentrotus purpuratus",
+    "Strongylocentrotus droebachiensis",
+    "Haliotis rufescens",
+    "Strongylocentrotus fragilis",
+    "Mytilus californianus"
+   ],
+   "top5_prob": [
+    0.9984,
+    0.0014,
+    0.0001,
+    0.0001,
+    0.0
+   ]
+  },
+  {
+   "species": "Strongylocentrotus purpuratus",
+   "group": "extra",
+   "file": "strongylocentrotus_purpuratus_2.jpg",
+   "top5": [
+    "Strongylocentrotus purpuratus",
+    "Strongylocentrotus droebachiensis",
+    "Strongylocentrotus fragilis",
+    "Haliotis rufescens",
+    "Mytilus californianus"
+   ],
+   "top5_prob": [
+    0.9983,
+    0.0007,
+    0.0006,
+    0.0003,
+    0.0
+   ]
+  },
+  {
+   "species": "Papilio ulysses",
+   "group": "extra",
+   "file": "papilio_ulysses_0.jpg",
+   "top5": [
+    "Papilio ulysses",
+    "Morpho menelaus",
+    "Papilio paris",
+    "Victoria boliviana",
+    "Alcedo semitorquata"
+   ],
+   "top5_prob": [
+    0.7033,
+    0.2963,
+    0.0003,
+    0.0001,
+    0.0
+   ]
+  },
+  {
+   "species": "Papilio ulysses",
+   "group": "extra",
+   "file": "papilio_ulysses_1.jpg",
+   "top5": [
+    "Papilio ulysses",
+    "Morpho menelaus",
+    "Papilio paris",
+    "Pelodryas caerulea",
+    "Pelodryas gilleni"
+   ],
+   "top5_prob": [
+    0.8902,
+    0.109,
+    0.0007,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "species": "Papilio ulysses",
+   "group": "extra",
+   "file": "papilio_ulysses_2.jpg",
+   "top5": [
+    "Papilio ulysses",
+    "Papilio paris",
+    "Nepenthes alata",
+    "Pelodryas caerulea",
+    "Morpho menelaus"
+   ],
+   "top5_prob": [
+    0.972,
+    0.0163,
+    0.007,
+    0.0012,
+    0.0007
+   ]
+  },
+  {
+   "species": "Hippocampus kuda",
+   "group": "extra",
+   "file": "hippocampus_kuda_0.jpg",
+   "top5": [
+    "Hippocampus hippocampus",
+    "Hippocampus kuda",
+    "Hippocampus abdominalis",
+    "Hippocampus whitei",
+    "Physalia minuta"
+   ],
+   "top5_prob": [
+    0.5157,
+    0.2593,
+    0.1136,
+    0.1061,
+    0.0025
+   ]
+  },
+  {
+   "species": "Hippocampus kuda",
+   "group": "extra",
+   "file": "hippocampus_kuda_1.jpg",
+   "top5": [
+    "Hippocampus kuda",
+    "Hippocampus whitei",
+    "Odontodactylus latirostris",
+    "Hippocampus hippocampus",
+    "Odontodactylus brevirostris"
+   ],
+   "top5_prob": [
+    0.9728,
+    0.0199,
+    0.0024,
+    0.0014,
+    0.0009
+   ]
+  },
+  {
+   "species": "Hippocampus kuda",
+   "group": "extra",
+   "file": "hippocampus_kuda_2.jpg",
+   "top5": [
+    "Hippocampus kuda",
+    "Hippocampus hippocampus",
+    "Hippocampus whitei",
+    "Hippocampus abdominalis",
+    "Ostracion cubicus"
+   ],
+   "top5_prob": [
+    0.8986,
+    0.0688,
+    0.0321,
+    0.0005,
+    0.0
+   ]
+  },
+  {
+   "species": "Dionaea muscipula",
+   "group": "extra",
+   "file": "dionaea_muscipula_0.jpg",
+   "top5": [
+    "Dionaea muscipula",
+    "Sarracenia purpurea",
+    "Nelumbo lutea",
+    "Salvinia minima",
+    "Salvinia auriculata"
+   ],
+   "top5_prob": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "species": "Dionaea muscipula",
+   "group": "extra",
+   "file": "dionaea_muscipula_1.jpg",
+   "top5": [
+    "Dionaea muscipula",
+    "Sarracenia purpurea",
+    "Nepenthes mirabilis",
+    "Nepenthes ampullaria",
+    "Nepenthes gracilis"
+   ],
+   "top5_prob": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "species": "Dionaea muscipula",
+   "group": "extra",
+   "file": "dionaea_muscipula_2.jpg",
+   "top5": [
+    "Dionaea muscipula",
+    "Salvinia minima",
+    "Salvinia molesta",
+    "Salvinia auriculata",
+    "Sarracenia purpurea"
+   ],
+   "top5_prob": [
+    0.9995,
+    0.0002,
+    0.0002,
+    0.0001,
+    0.0001
+   ]
+  },
+  {
+   "species": "Mimosa pudica",
+   "group": "extra",
+   "file": "mimosa_pudica_0.jpg",
+   "top5": [
+    "Mimosa pudica",
+    "Mimosa strigillosa",
+    "Mimosa albida",
+    "Mimosa pigra",
+    "Apis cerana"
+   ],
+   "top5_prob": [
+    0.9832,
+    0.011,
+    0.0034,
+    0.0024,
+    0.0001
+   ]
+  },
+  {
+   "species": "Mimosa pudica",
+   "group": "extra",
+   "file": "mimosa_pudica_1.jpg",
+   "top5": [
+    "Mimosa pudica",
+    "Mimosa strigillosa",
+    "Mimosa pigra",
+    "Mimosa albida",
+    "Apis cerana"
+   ],
+   "top5_prob": [
+    0.9932,
+    0.0049,
+    0.0015,
+    0.0004,
+    0.0
+   ]
+  },
+  {
+   "species": "Mimosa pudica",
+   "group": "extra",
+   "file": "mimosa_pudica_2.jpg",
+   "top5": [
+    "Mimosa pudica",
+    "Mimosa strigillosa",
+    "Mimosa pigra",
+    "Mimosa albida",
+    "Apis cerana"
+   ],
+   "top5_prob": [
+    0.9968,
+    0.0013,
+    0.0011,
+    0.0007,
+    0.0001
+   ]
+  },
+  {
+   "species": "Oryza sativa",
+   "group": "extra",
+   "file": "oryza_sativa_0.jpg",
+   "top5": [
+    "Oryza latifolia",
+    "Oryza sativa",
+    "Oryza rufipogon",
+    "Oryza longistaminata",
+    "Victoria cruziana"
+   ],
+   "top5_prob": [
+    0.3738,
+    0.3604,
+    0.2371,
+    0.0285,
+    0.0001
+   ]
+  },
+  {
+   "species": "Oryza sativa",
+   "group": "extra",
+   "file": "oryza_sativa_1.jpg",
+   "top5": [
+    "Oryza sativa",
+    "Oryza rufipogon",
+    "Oryza latifolia",
+    "Oryza longistaminata",
+    "Victoria cruziana"
+   ],
+   "top5_prob": [
+    0.9368,
+    0.0381,
+    0.0178,
+    0.0073,
+    0.0
+   ]
+  },
+  {
+   "species": "Oryza sativa",
+   "group": "extra",
+   "file": "oryza_sativa_2.jpg",
+   "top5": [
+    "Oryza sativa",
+    "Oryza rufipogon",
+    "Oryza latifolia",
+    "Oryza longistaminata",
+    "Incilius nebulifer"
+   ],
+   "top5_prob": [
+    0.9741,
+    0.0196,
+    0.0048,
+    0.0015,
+    0.0
+   ]
+  },
+  {
+   "species": "Hippopotamus amphibius",
+   "group": "extra",
+   "file": "hippopotamus_amphibius_0.jpg",
+   "top5": [
+    "Hippopotamus amphibius",
+    "Hippopotamus madagascariensis",
+    "Hippopotamus lemerlei",
+    "Hippopotamus gorgops",
+    "Loxodonta cyclotis"
+   ],
+   "top5_prob": [
+    0.6608,
+    0.2883,
+    0.0475,
+    0.0026,
+    0.0005
+   ]
+  },
+  {
+   "species": "Hippopotamus amphibius",
+   "group": "extra",
+   "file": "hippopotamus_amphibius_1.jpg",
+   "top5": [
+    "Hippopotamus amphibius",
+    "Hippopotamus madagascariensis",
+    "Hippopotamus lemerlei",
+    "Hippopotamus gorgops",
+    "Loxodonta africana"
+   ],
+   "top5_prob": [
+    0.9273,
+    0.0606,
+    0.0109,
+    0.0011,
+    0.0001
+   ]
+  },
+  {
+   "species": "Hippopotamus amphibius",
+   "group": "extra",
+   "file": "hippopotamus_amphibius_2.jpg",
+   "top5": [
+    "Hippopotamus amphibius",
+    "Hippopotamus madagascariensis",
+    "Hippopotamus lemerlei",
+    "Hippopotamus gorgops",
+    "Loxodonta cyclotis"
+   ],
+   "top5_prob": [
+    0.777,
+    0.1248,
+    0.094,
+    0.0023,
+    0.0016
+   ]
+  },
+  {
+   "species": "Ursus maritimus",
+   "group": "extra",
+   "file": "ursus_maritimus_0.jpg",
+   "top5": [
+    "Ursus maritimus",
+    "Aptenodytes forsteri",
+    "Camelus bactrianus",
+    "Aptenodytes patagonicus",
+    "Myxine glutinosa"
+   ],
+   "top5_prob": [
+    0.9995,
+    0.0004,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "species": "Ursus maritimus",
+   "group": "extra",
+   "file": "ursus_maritimus_1.jpg",
+   "top5": [
+    "Ursus maritimus",
+    "Aptenodytes forsteri",
+    "Camelus bactrianus",
+    "Aptenodytes patagonicus",
+    "Camelus dromedarius"
+   ],
+   "top5_prob": [
+    0.9999,
+    0.0001,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "species": "Ursus maritimus",
+   "group": "extra",
+   "file": "ursus_maritimus_2.jpg",
+   "top5": [
+    "Ursus maritimus",
+    "Aptenodytes forsteri",
+    "Myxine glutinosa",
+    "Aptenodytes patagonicus",
+    "Isurus oxyrinchus"
+   ],
+   "top5_prob": [
+    0.9978,
+    0.0016,
+    0.0006,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "species": "Sarracenia purpurea",
+   "group": "extra",
+   "file": "sarracenia_purpurea_0.jpg",
+   "top5": [
+    "Sarracenia purpurea",
+    "Dionaea muscipula",
+    "Nepenthes mirabilis",
+    "Nepenthes alata",
+    "Nepenthes ampullaria"
+   ],
+   "top5_prob": [
+    0.9798,
+    0.0198,
+    0.0003,
+    0.0001,
+    0.0
+   ]
+  },
+  {
+   "species": "Sarracenia purpurea",
+   "group": "extra",
+   "file": "sarracenia_purpurea_1.jpg",
+   "top5": [
+    "Sarracenia purpurea",
+    "Dionaea muscipula",
+    "Nepenthes mirabilis",
+    "Nepenthes alata",
+    "Nepenthes ampullaria"
+   ],
+   "top5_prob": [
+    0.9883,
+    0.0113,
+    0.0001,
+    0.0001,
+    0.0001
+   ]
+  },
+  {
+   "species": "Sarracenia purpurea",
+   "group": "extra",
+   "file": "sarracenia_purpurea_2.jpg",
+   "top5": [
+    "Sarracenia purpurea",
+    "Dionaea muscipula",
+    "Salvinia molesta",
+    "Nepenthes alata",
+    "Victoria cruziana"
+   ],
+   "top5_prob": [
+    0.8479,
+    0.1516,
+    0.0001,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "species": "Physalia physalis",
+   "group": "extra",
+   "file": "physalia_physalis_0.jpg",
+   "top5": [
+    "Physalia physalis",
+    "Physalia utriculus",
+    "Physalia megalista",
+    "Physalia minuta",
+    "Myxine limosa"
+   ],
+   "top5_prob": [
+    0.9667,
+    0.022,
+    0.0053,
+    0.0027,
+    0.0018
+   ]
+  },
+  {
+   "species": "Physalia physalis",
+   "group": "extra",
+   "file": "physalia_physalis_1.jpg",
+   "top5": [
+    "Physalia physalis",
+    "Physalia utriculus",
+    "Physalia minuta",
+    "Physalia megalista",
+    "Myxine glutinosa"
+   ],
+   "top5_prob": [
+    0.8464,
+    0.1125,
+    0.02,
+    0.0181,
+    0.0016
+   ]
+  },
+  {
+   "species": "Physalia physalis",
+   "group": "extra",
+   "file": "physalia_physalis_2.jpg",
+   "top5": [
+    "Physalia physalis",
+    "Physalia megalista",
+    "Physalia minuta",
+    "Physalia utriculus",
+    "Alcedo semitorquata"
+   ],
+   "top5_prob": [
+    0.9499,
+    0.026,
+    0.0216,
+    0.0022,
+    0.0
+   ]
+  }
+ ]
+}

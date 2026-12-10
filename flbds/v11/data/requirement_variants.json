@@ -1,0 +1,4491 @@
+{
+ "about": "Build choice-sensitive requirement cards: variants of the base requirement cards that have two compatible design\nmodels, with operating conditions and targets resampled until exactly one of the two can meet the requirement. Thermal top-up: conditions specific to the storage design model resampled with all other values at the base (TOPUP_MODEL=THM_PCM_STORAGE).",
+ "variants": [
+  {
+   "id": "P-THM-01-V01",
+   "base": "P-THM-01",
+   "domain": "thermal",
+   "title": "Passive roof skin for a desert telecom cabinet",
+   "statement": "Keep an outdoor telecom/battery cabinet roof from loading heat into the enclosure under full sun without power: limit heat leaking inward and either reject or buffer the daytime solar load.",
+   "source": "ETSI EN 300 019-1-4 (outdoor equipment climatic class); Raman et al. 2014 Nature",
+   "env": {
+    "solar_irradiance_W_m2": 842.5110058359917,
+    "T_ambient_degC": 33.66490321293196,
+    "T_sky_degC": 26.7722352105732,
+    "T_inner_degC": 29.561933451472324,
+    "h_conv_W_m2K": 11.152285369475536,
+    "max_inner_leakage_W_m2": 30.02398228728351,
+    "required_net_cooling_W_m2": 39.81804451112621,
+    "thickness_max_m": 0.06,
+    "mass_cap_kg_m2": 30.0,
+    "heat_flux_W_m2": 129.15728428975203,
+    "charge_hours": 9.0,
+    "required_energy_J_m2": 3847966.906301727,
+    "superheat_limit_K": 7.72209405998591
+   },
+   "compatible_models": [
+    "THM_PCM_STORAGE",
+    "THM_RADIATIVE_COOLING"
+   ],
+   "feasible_models": [
+    "THM_PCM_STORAGE"
+   ],
+   "infeasible_models": [
+    "THM_RADIATIVE_COOLING"
+   ],
+   "certificate": {
+    "THM_PCM_STORAGE": {
+     "min_margin": 0.18596875572713606,
+     "design": {
+      "thickness_m": 0.032559486585178134,
+      "k_eff_W_mK": 1.8585649169016782,
+      "matrix_volume_fraction": 1.1816490930238731e-06,
+      "matrix_density_kg_m3": 6770.690882831094,
+      "matrix_specific_heat_J_kgK": 540.04384673551,
+      "pcm_density_kg_m3": 750.0335002581472,
+      "pcm_latent_heat_J_kg": 186879.59924152278,
+      "pcm_specific_heat_J_kgK": 1864.773070036123
+     }
+    },
+    "THM_RADIATIVE_COOLING": {
+     "min_margin": -0.2777413189577054,
+     "design": {
+      "surface_emissivity": 0.9799999884702288,
+      "solar_absorptivity": 0.020000000478346797,
+      "substrate_thickness_m": 0.017333491232334197,
+      "substrate_k_W_mK": 0.34715995400931904,
+      "substrate_density_kg_m3": 80.73669375316155
+     }
+    }
+   }
+  },
+  {
+   "id": "P-THM-01-V02",
+   "base": "P-THM-01",
+   "domain": "thermal",
+   "title": "Passive roof skin for a desert telecom cabinet",
+   "statement": "Keep an outdoor telecom/battery cabinet roof from loading heat into the enclosure under full sun without power: limit heat leaking inward and either reject or buffer the daytime solar load.",
+   "source": "ETSI EN 300 019-1-4 (outdoor equipment climatic class); Raman et al. 2014 Nature",
+   "env": {
+    "solar_irradiance_W_m2": 1000.0,
+    "T_ambient_degC": 42.512547381332425,
+    "T_sky_degC": 22.788664862588117,
+    "T_inner_degC": 32.861269624218615,
+    "h_conv_W_m2K": 10.939660926131625,
+    "max_inner_leakage_W_m2": 36.29836543784192,
+    "required_net_cooling_W_m2": 19.281902441292797,
+    "thickness_max_m": 0.03594245914261118,
+    "mass_cap_kg_m2": 30.0,
+    "heat_flux_W_m2": 248.81833087769482,
+    "charge_hours": 8.76448684496501,
+    "required_energy_J_m2": 7771306.73460851,
+    "superheat_limit_K": 6.007058425850787
+   },
+   "compatible_models": [
+    "THM_PCM_STORAGE",
+    "THM_RADIATIVE_COOLING"
+   ],
+   "feasible_models": [
+    "THM_RADIATIVE_COOLING"
+   ],
+   "infeasible_models": [
+    "THM_PCM_STORAGE"
+   ],
+   "certificate": {
+    "THM_PCM_STORAGE": {
+     "min_margin": -0.07673567566226427,
+     "design": {
+      "thickness_m": 0.03870038085143769,
+      "k_eff_W_mK": 1.648683847434314,
+      "matrix_volume_fraction": 3.846370895070339e-05,
+      "matrix_density_kg_m3": 3791.5817676083884,
+      "matrix_specific_heat_J_kgK": 700.5598200531698,
+      "pcm_density_kg_m3": 802.4522700300441,
+      "pcm_latent_heat_J_kg": 231048.07865510797,
+      "pcm_specific_heat_J_kgK": 2222.819754380501
+     }
+    },
+    "THM_RADIATIVE_COOLING": {
+     "min_margin": 0.7770670307161907,
+     "design": {
+      "surface_emissivity": 0.9798519954990527,
+      "solar_absorptivity": 0.020001088815695466,
+      "substrate_thickness_m": 0.008012759140024313,
+      "substrate_k_W_mK": 0.020000739750007154,
+      "substrate_density_kg_m3": 106.60381849066468
+     }
+    }
+   }
+  },
+  {
+   "id": "P-THM-02-V01",
+   "base": "P-THM-02",
+   "domain": "thermal",
+   "title": "Off-grid vaccine store roof panel",
+   "statement": "A solar-direct-drive vaccine store in a hot climate needs a roof panel that keeps its internal heat gain small through the day with no electrical cooling budget for the roof.",
+   "source": "WHO PQS E003 (refrigerators/freezers for vaccine storage) performance specification",
+   "env": {
+    "solar_irradiance_W_m2": 780.2702465317564,
+    "T_ambient_degC": 32.64268379007146,
+    "T_sky_degC": 26.11929082955792,
+    "T_inner_degC": 33.536304664579276,
+    "h_conv_W_m2K": 6.67794920657886,
+    "max_inner_leakage_W_m2": 21.235859302614678,
+    "required_net_cooling_W_m2": 34.215892792623954,
+    "thickness_max_m": 0.04294334073489001,
+    "mass_cap_kg_m2": 30.0,
+    "heat_flux_W_m2": 100.0,
+    "charge_hours": 9.0,
+    "required_energy_J_m2": 3125276.1982490732,
+    "superheat_limit_K": 9.594603250688047
+   },
+   "compatible_models": [
+    "THM_PCM_STORAGE",
+    "THM_RADIATIVE_COOLING"
+   ],
+   "feasible_models": [
+    "THM_PCM_STORAGE"
+   ],
+   "infeasible_models": [
+    "THM_RADIATIVE_COOLING"
+   ],
+   "certificate": {
+    "THM_PCM_STORAGE": {
+     "min_margin": 0.24759415556568895,
+     "design": {
+      "thickness_m": 0.030095544341341797,
+      "k_eff_W_mK": 1.5629036489915105,
+      "matrix_volume_fraction": 2.3945015407977888e-06,
+      "matrix_density_kg_m3": 1879.098697107858,
+      "matrix_specific_heat_J_kgK": 593.4934671597626,
+      "pcm_density_kg_m3": 750.0144775880391,
+      "pcm_latent_heat_J_kg": 172741.2826609593,
+      "pcm_specific_heat_J_kgK": 2498.656479800962
+     }
+    },
+    "THM_RADIATIVE_COOLING": {
+     "min_margin": -0.19334116657940967,
+     "design": {
+      "surface_emissivity": 0.9799999853085783,
+      "solar_absorptivity": 0.02000000077049322,
+      "substrate_thickness_m": 0.008554913345020919,
+      "substrate_k_W_mK": 1.2582482756907587,
+      "substrate_density_kg_m3": 1912.078183864827
+     }
+    }
+   }
+  },
+  {
+   "id": "P-THM-03-V01",
+   "base": "P-THM-03",
+   "domain": "thermal",
+   "title": "Lightweight roof/wall liner for a humid-tropics relief shelter",
+   "statement": "Damp the afternoon heat load through a lightweight shelter envelope in a hot, humid (hazy-sky) climate, with tight mass and thickness limits for transport.",
+   "source": "UNHCR Shelter Design Catalogue (2016); Mehling & Cabeza 2008 (PCM building envelopes)",
+   "env": {
+    "solar_irradiance_W_m2": 1000.0,
+    "T_ambient_degC": 30.0,
+    "T_sky_degC": 24.320205913094576,
+    "T_inner_degC": 25.01803125929328,
+    "h_conv_W_m2K": 7.734034553784044,
+    "max_inner_leakage_W_m2": 59.30624417007666,
+    "required_net_cooling_W_m2": 26.395308929606763,
+    "thickness_max_m": 0.05605749512960257,
+    "mass_cap_kg_m2": 30.0,
+    "heat_flux_W_m2": 188.12947815686843,
+    "charge_hours": 8.3303850884899,
+    "required_energy_J_m2": 5527489.121503064,
+    "superheat_limit_K": 12.052970678130816
+   },
+   "compatible_models": [
+    "THM_PCM_STORAGE",
+    "THM_RADIATIVE_COOLING"
+   ],
+   "feasible_models": [
+    "THM_PCM_STORAGE"
+   ],
+   "infeasible_models": [
+    "THM_RADIATIVE_COOLING"
+   ],
+   "certificate": {
+    "THM_PCM_STORAGE": {
+     "min_margin": 0.0723065892095974,
+     "design": {
+      "thickness_m": 0.03710689543921653,
+      "k_eff_W_mK": 1.2133857729076278,
+      "matrix_volume_fraction": 6.103736340756782e-06,
+      "matrix_density_kg_m3": 3084.8111339159927,
+      "matrix_specific_heat_J_kgK": 871.392025648754,
+      "pcm_density_kg_m3": 750.0027469799913,
+      "pcm_latent_heat_J_kg": 212983.05797455047,
+      "pcm_specific_heat_J_kgK": 2346.3405845891048
+     }
+    },
+    "THM_RADIATIVE_COOLING": {
+     "min_margin": -0.24398027797971764,
+     "design": {
+      "surface_emissivity": 0.9799999945291209,
+      "solar_absorptivity": 0.020000000107712516,
+      "substrate_thickness_m": 0.04050147082263521,
+      "substrate_k_W_mK": 0.14655628608344468,
+      "substrate_density_kg_m3": 72.20120368971773
+     }
+    }
+   }
+  },
+  {
+   "id": "P-THM-03-V02",
+   "base": "P-THM-03",
+   "domain": "thermal",
+   "title": "Lightweight roof/wall liner for a humid-tropics relief shelter",
+   "statement": "Damp the afternoon heat load through a lightweight shelter envelope in a hot, humid (hazy-sky) climate, with tight mass and thickness limits for transport.",
+   "source": "UNHCR Shelter Design Catalogue (2016); Mehling & Cabeza 2008 (PCM building envelopes)",
+   "env": {
+    "solar_irradiance_W_m2": 700.0,
+    "T_ambient_degC": 30.0,
+    "T_sky_degC": 24.727248922500152,
+    "T_inner_degC": 23.316896595486934,
+    "h_conv_W_m2K": 6.456480076929271,
+    "max_inner_leakage_W_m2": 60.0,
+    "required_net_cooling_W_m2": 43.00256062698782,
+    "thickness_max_m": 0.035,
+    "mass_cap_kg_m2": 30.0,
+    "heat_flux_W_m2": 199.85071841878658,
+    "charge_hours": 6.111930322465908,
+    "required_energy_J_m2": 4125177.6886941367,
+    "superheat_limit_K": 12.807104619587596
+   },
+   "compatible_models": [
+    "THM_PCM_STORAGE",
+    "THM_RADIATIVE_COOLING"
+   ],
+   "feasible_models": [
+    "THM_PCM_STORAGE"
+   ],
+   "infeasible_models": [
+    "THM_RADIATIVE_COOLING"
+   ],
+   "certificate": {
+    "THM_PCM_STORAGE": {
+     "min_margin": 0.12319763825925731,
+     "design": {
+      "thickness_m": 0.030688079200236085,
+      "k_eff_W_mK": 1.4242982875057943,
+      "matrix_volume_fraction": 1.1729285169392866e-05,
+      "matrix_density_kg_m3": 5670.686165428506,
+      "matrix_specific_heat_J_kgK": 454.7900056349173,
+      "pcm_density_kg_m3": 783.269705762324,
+      "pcm_latent_heat_J_kg": 192762.934122172,
+      "pcm_specific_heat_J_kgK": 2249.8624103766465
+     }
+    },
+    "THM_RADIATIVE_COOLING": {
+     "min_margin": -0.5038551306387448,
+     "design": {
+      "surface_emissivity": 0.9799999973289985,
+      "solar_absorptivity": 0.020000000028037118,
+      "substrate_thickness_m": 0.023374955047791388,
+      "substrate_k_W_mK": 0.3485973840300968,
+      "substrate_density_kg_m3": 249.59742148197864
+     }
+    }
+   }
+  },
+  {
+   "id": "P-THM-03-V03",
+   "base": "P-THM-03",
+   "domain": "thermal",
+   "title": "Lightweight roof/wall liner for a humid-tropics relief shelter",
+   "statement": "Damp the afternoon heat load through a lightweight shelter envelope in a hot, humid (hazy-sky) climate, with tight mass and thickness limits for transport.",
+   "source": "UNHCR Shelter Design Catalogue (2016); Mehling & Cabeza 2008 (PCM building envelopes)",
+   "env": {
+    "solar_irradiance_W_m2": 1000.0,
+    "T_ambient_degC": 39.55303997167959,
+    "T_sky_degC": 30.0,
+    "T_inner_degC": 23.2304593845209,
+    "h_conv_W_m2K": 7.249325866930584,
+    "max_inner_leakage_W_m2": 50.34594335003636,
+    "required_net_cooling_W_m2": 51.80069120596401,
+    "thickness_max_m": 0.035,
+    "mass_cap_kg_m2": 30.0,
+    "heat_flux_W_m2": 144.1612025409274,
+    "charge_hours": 6.11669231852219,
+    "required_energy_J_m2": 3143017.45998909,
+    "superheat_limit_K": 10.620105033106027
+   },
+   "compatible_models": [
+    "THM_PCM_STORAGE",
+    "THM_RADIATIVE_COOLING"
+   ],
+   "feasible_models": [
+    "THM_PCM_STORAGE"
+   ],
+   "infeasible_models": [
+    "THM_RADIATIVE_COOLING"
+   ],
+   "certificate": {
+    "THM_PCM_STORAGE": {
+     "min_margin": 0.20671008229444032,
+     "design": {
+      "thickness_m": 0.02776514711969459,
+      "k_eff_W_mK": 3.9355744312521233,
+      "matrix_volume_fraction": 9.321779594279045e-06,
+      "matrix_density_kg_m3": 4631.704244527817,
+      "matrix_specific_heat_J_kgK": 901.5526753594481,
+      "pcm_density_kg_m3": 830.6186337417171,
+      "pcm_latent_heat_J_kg": 164458.16489037627,
+      "pcm_specific_heat_J_kgK": 1918.9540557608652
+     }
+    },
+    "THM_RADIATIVE_COOLING": {
+     "min_margin": -0.18894267617015456,
+     "design": {
+      "surface_emissivity": 0.9799999419070171,
+      "solar_absorptivity": 0.020000012633667623,
+      "substrate_thickness_m": 0.006237285635940871,
+      "substrate_k_W_mK": 0.03073614841249,
+      "substrate_density_kg_m3": 30.456642673622603
+     }
+    }
+   }
+  },
+  {
+   "id": "P-THM-03-V04",
+   "base": "P-THM-03",
+   "domain": "thermal",
+   "title": "Lightweight roof/wall liner for a humid-tropics relief shelter",
+   "statement": "Damp the afternoon heat load through a lightweight shelter envelope in a hot, humid (hazy-sky) climate, with tight mass and thickness limits for transport.",
+   "source": "UNHCR Shelter Design Catalogue (2016); Mehling & Cabeza 2008 (PCM building envelopes)",
+   "env": {
+    "solar_irradiance_W_m2": 1000.0,
+    "T_ambient_degC": 30.0,
+    "T_sky_degC": 24.8075824832475,
+    "T_inner_degC": 27.612125039925733,
+    "h_conv_W_m2K": 8.919578919118145,
+    "max_inner_leakage_W_m2": 31.900414403969297,
+    "required_net_cooling_W_m2": 27.400956030452512,
+    "thickness_max_m": 0.035047625705380614,
+    "mass_cap_kg_m2": 30.0,
+    "heat_flux_W_m2": 161.2509762912641,
+    "charge_hours": 8.961665001482224,
+    "required_energy_J_m2": 4908949.521568813,
+    "superheat_limit_K": 8.946430092165238
+   },
+   "compatible_models": [
+    "THM_PCM_STORAGE",
+    "THM_RADIATIVE_COOLING"
+   ],
+   "feasible_models": [
+    "THM_PCM_STORAGE"
+   ],
+   "infeasible_models": [
+    "THM_RADIATIVE_COOLING"
+   ],
+   "certificate": {
+    "THM_PCM_STORAGE": {
+     "min_margin": 0.067964117669425,
+     "design": {
+      "thickness_m": 0.03266564474790616,
+      "k_eff_W_mK": 2.6230508268324138,
+      "matrix_volume_fraction": 7.162364939722332e-06,
+      "matrix_density_kg_m3": 7222.646697535115,
+      "matrix_specific_heat_J_kgK": 384.8439549157978,
+      "pcm_density_kg_m3": 832.8511804012888,
+      "pcm_latent_heat_J_kg": 192705.43308816722,
+      "pcm_specific_heat_J_kgK": 2556.0249440962916
+     }
+    },
+    "THM_RADIATIVE_COOLING": {
+     "min_margin": -0.32126609681807666,
+     "design": {
+      "surface_emissivity": 0.9799999964042204,
+      "solar_absorptivity": 0.02000000016713435,
+      "substrate_thickness_m": 0.00361982446115113,
+      "substrate_k_W_mK": 0.039030263788717816,
+      "substrate_density_kg_m3": 100.75385172223098
+     }
+    }
+   }
+  },
+  {
+   "id": "P-THM-03-V05",
+   "base": "P-THM-03",
+   "domain": "thermal",
+   "title": "Lightweight roof/wall liner for a humid-tropics relief shelter",
+   "statement": "Damp the afternoon heat load through a lightweight shelter envelope in a hot, humid (hazy-sky) climate, with tight mass and thickness limits for transport.",
+   "source": "UNHCR Shelter Design Catalogue (2016); Mehling & Cabeza 2008 (PCM building envelopes)",
+   "env": {
+    "solar_irradiance_W_m2": 704.0210082576414,
+    "T_ambient_degC": 37.12633506850058,
+    "T_sky_degC": 30.0,
+    "T_inner_degC": 29.040292157499767,
+    "h_conv_W_m2K": 8.715755972352724,
+    "max_inner_leakage_W_m2": 39.45962265640937,
+    "required_net_cooling_W_m2": 60.0,
+    "thickness_max_m": 0.05861708583354532,
+    "mass_cap_kg_m2": 30.0,
+    "heat_flux_W_m2": 181.71065617918467,
+    "charge_hours": 5.19222100827105,
+    "required_energy_J_m2": 3100406.7408220284,
+    "superheat_limit_K": 12.923434642300379
+   },
+   "compatible_models": [
+    "THM_PCM_STORAGE",
+    "THM_RADIATIVE_COOLING"
+   ],
+   "feasible_models": [
+    "THM_PCM_STORAGE"
+   ],
+   "infeasible_models": [
+    "THM_RADIATIVE_COOLING"
+   ],
+   "certificate": {
+    "THM_PCM_STORAGE": {
+     "min_margin": 0.24990499470191313,
+     "design": {
+      "thickness_m": 0.030002842371850705,
+      "k_eff_W_mK": 3.191730335161191,
+      "matrix_volume_fraction": 7.153194988007705e-07,
+      "matrix_density_kg_m3": 2877.1237949487504,
+      "matrix_specific_heat_J_kgK": 766.7639446455299,
+      "pcm_density_kg_m3": 750.0088496236251,
+      "pcm_latent_heat_J_kg": 172213.5020799489,
+      "pcm_specific_heat_J_kgK": 2766.62707737534
+     }
+    },
+    "THM_RADIATIVE_COOLING": {
+     "min_margin": -0.4728251685330269,
+     "design": {
+      "surface_emissivity": 0.9799999131903263,
+      "solar_absorptivity": 0.02000000118567101,
+      "substrate_thickness_m": 0.006454193934456117,
+      "substrate_k_W_mK": 0.025377656568431668,
+      "substrate_density_kg_m3": 239.71805350550147
+     }
+    }
+   }
+  },
+  {
+   "id": "P-THM-03-V06",
+   "base": "P-THM-03",
+   "domain": "thermal",
+   "title": "Lightweight roof/wall liner for a humid-tropics relief shelter",
+   "statement": "Damp the afternoon heat load through a lightweight shelter envelope in a hot, humid (hazy-sky) climate, with tight mass and thickness limits for transport.",
+   "source": "UNHCR Shelter Design Catalogue (2016); Mehling & Cabeza 2008 (PCM building envelopes)",
+   "env": {
+    "solar_irradiance_W_m2": 700.0,
+    "T_ambient_degC": 30.0,
+    "T_sky_degC": 24.799438872820858,
+    "T_inner_degC": 22.078640787243152,
+    "h_conv_W_m2K": 9.764757502827598,
+    "max_inner_leakage_W_m2": 51.88332793945768,
+    "required_net_cooling_W_m2": 48.90901491361938,
+    "thickness_max_m": 0.050116449926822924,
+    "mass_cap_kg_m2": 30.0,
+    "heat_flux_W_m2": 176.18208673214832,
+    "charge_hours": 4.249564925174079,
+    "required_energy_J_m2": 2495417.756742996,
+    "superheat_limit_K": 10.318042066216874
+   },
+   "compatible_models": [
+    "THM_PCM_STORAGE",
+    "THM_RADIATIVE_COOLING"
+   ],
+   "feasible_models": [
+    "THM_PCM_STORAGE"
+   ],
+   "infeasible_models": [
+    "THM_RADIATIVE_COOLING"
+   ],
+   "certificate": {
+    "THM_PCM_STORAGE": {
+     "min_margin": 0.3108198921078493,
+     "design": {
+      "thickness_m": 0.027566293792267164,
+      "k_eff_W_mK": 2.9013950213693884,
+      "matrix_volume_fraction": 4.732270340324085e-06,
+      "matrix_density_kg_m3": 3096.043682595775,
+      "matrix_specific_heat_J_kgK": 949.3861858833518,
+      "pcm_density_kg_m3": 750.013670689409,
+      "pcm_latent_heat_J_kg": 158219.15239082457,
+      "pcm_specific_heat_J_kgK": 2952.567958957356
+     }
+    },
+    "THM_RADIATIVE_COOLING": {
+     "min_margin": -0.630469670019312,
+     "design": {
+      "surface_emissivity": 0.9799999984428872,
+      "solar_absorptivity": 0.020000000985221155,
+      "substrate_thickness_m": 0.0014892070868650874,
+      "substrate_k_W_mK": 0.02655575257556489,
+      "substrate_density_kg_m3": 139.92820364119535
+     }
+    }
+   }
+  },
+  {
+   "id": "P-THM-03-V07",
+   "base": "P-THM-03",
+   "domain": "thermal",
+   "title": "Lightweight roof/wall liner for a humid-tropics relief shelter",
+   "statement": "Damp the afternoon heat load through a lightweight shelter envelope in a hot, humid (hazy-sky) climate, with tight mass and thickness limits for transport.",
+   "source": "UNHCR Shelter Design Catalogue (2016); Mehling & Cabeza 2008 (PCM building envelopes)",
+   "env": {
+    "solar_irradiance_W_m2": 1000.0,
+    "T_ambient_degC": 30.0,
+    "T_sky_degC": 23.541440914324816,
+    "T_inner_degC": 31.6876717809667,
+    "h_conv_W_m2K": 12.0,
+    "max_inner_leakage_W_m2": 40.69810980779482,
+    "required_net_cooling_W_m2": 30.350413735667736,
+    "thickness_max_m": 0.04681901019254443,
+    "mass_cap_kg_m2": 30.0,
+    "heat_flux_W_m2": 127.23695960026909,
+    "charge_hours": 6.571829427742232,
+    "required_energy_J_m2": 2992664.2703084503,
+    "superheat_limit_K": 8.680401422849586
+   },
+   "compatible_models": [
+    "THM_PCM_STORAGE",
+    "THM_RADIATIVE_COOLING"
+   ],
+   "feasible_models": [
+    "THM_PCM_STORAGE"
+   ],
+   "infeasible_models": [
+    "THM_RADIATIVE_COOLING"
+   ],
+   "certificate": {
+    "THM_PCM_STORAGE": {
+     "min_margin": 0.2600327053374976,
+     "design": {
+      "thickness_m": 0.02959503779166341,
+      "k_eff_W_mK": 0.8228149244724192,
+      "matrix_volume_fraction": 5.0432978906223e-06,
+      "matrix_density_kg_m3": 2349.6804906977777,
+      "matrix_specific_heat_J_kgK": 921.861228481641,
+      "pcm_density_kg_m3": 750.0113304575268,
+      "pcm_latent_heat_J_kg": 169893.9242199873,
+      "pcm_specific_heat_J_kgK": 2885.724675218831
+     }
+    },
+    "THM_RADIATIVE_COOLING": {
+     "min_margin": -0.23230893314416107,
+     "design": {
+      "surface_emissivity": 0.9799999924525471,
+      "solar_absorptivity": 0.0200000002911848,
+      "substrate_thickness_m": 0.00817687164237389,
+      "substrate_k_W_mK": 0.3824284019414968,
+      "substrate_density_kg_m3": 138.40993759956893
+     }
+    }
+   }
+  },
+  {
+   "id": "P-THM-03-V08",
+   "base": "P-THM-03",
+   "domain": "thermal",
+   "title": "Lightweight roof/wall liner for a humid-tropics relief shelter",
+   "statement": "Damp the afternoon heat load through a lightweight shelter envelope in a hot, humid (hazy-sky) climate, with tight mass and thickness limits for transport.",
+   "source": "UNHCR Shelter Design Catalogue (2016); Mehling & Cabeza 2008 (PCM building envelopes)",
+   "env": {
+    "solar_irradiance_W_m2": 700.0,
+    "T_ambient_degC": 30.0,
+    "T_sky_degC": 23.090010162133645,
+    "T_inner_degC": 33.79133974275773,
+    "h_conv_W_m2K": 12.0,
+    "max_inner_leakage_W_m2": 60.0,
+    "required_net_cooling_W_m2": 37.013220057965185,
+    "thickness_max_m": 0.04690456976506442,
+    "mass_cap_kg_m2": 30.0,
+    "heat_flux_W_m2": 164.49440092988806,
+    "charge_hours": 7.984311495174294,
+    "required_energy_J_m2": 4364652.520970559,
+    "superheat_limit_K": 13.729488448086025
+   },
+   "compatible_models": [
+    "THM_PCM_STORAGE",
+    "THM_RADIATIVE_COOLING"
+   ],
+   "feasible_models": [
+    "THM_PCM_STORAGE"
+   ],
+   "infeasible_models": [
+    "THM_RADIATIVE_COOLING"
+   ],
+   "certificate": {
+    "THM_PCM_STORAGE": {
+     "min_margin": 0.1472701678390997,
+     "design": {
+      "thickness_m": 0.0341037971542952,
+      "k_eff_W_mK": 0.6974642025580301,
+      "matrix_volume_fraction": 4.599791949413401e-05,
+      "matrix_density_kg_m3": 2096.777880822935,
+      "matrix_specific_heat_J_kgK": 547.750420561141,
+      "pcm_density_kg_m3": 750.0184083508497,
+      "pcm_latent_heat_J_kg": 195776.55990912867,
+      "pcm_specific_heat_J_kgK": 1818.1629242101328
+     }
+    },
+    "THM_RADIATIVE_COOLING": {
+     "min_margin": -0.1932721775744236,
+     "design": {
+      "surface_emissivity": 0.9799999750874017,
+      "solar_absorptivity": 0.020000000106721514,
+      "substrate_thickness_m": 0.03558830672332312,
+      "substrate_k_W_mK": 0.28852509361929485,
+      "substrate_density_kg_m3": 19.243543897219155
+     }
+    }
+   }
+  },
+  {
+   "id": "P-THM-03-V09",
+   "base": "P-THM-03",
+   "domain": "thermal",
+   "title": "Lightweight roof/wall liner for a humid-tropics relief shelter",
+   "statement": "Damp the afternoon heat load through a lightweight shelter envelope in a hot, humid (hazy-sky) climate, with tight mass and thickness limits for transport.",
+   "source": "UNHCR Shelter Design Catalogue (2016); Mehling & Cabeza 2008 (PCM building envelopes)",
+   "env": {
+    "solar_irradiance_W_m2": 900.5075063133424,
+    "T_ambient_degC": 30.0,
+    "T_sky_degC": 19.810598132819152,
+    "T_inner_degC": 37.287197842943144,
+    "h_conv_W_m2K": 8.576288500892739,
+    "max_inner_leakage_W_m2": 35.41277927205884,
+    "required_net_cooling_W_m2": 55.93702017502005,
+    "thickness_max_m": 0.04818959419673327,
+    "mass_cap_kg_m2": 30.0,
+    "heat_flux_W_m2": 106.27378789269997,
+    "charge_hours": 4.68818773944055,
+    "required_energy_J_m2": 1623122.7034075612,
+    "superheat_limit_K": 8.329210011383719
+   },
+   "compatible_models": [
+    "THM_PCM_STORAGE",
+    "THM_RADIATIVE_COOLING"
+   ],
+   "feasible_models": [
+    "THM_PCM_STORAGE"
+   ],
+   "infeasible_models": [
+    "THM_RADIATIVE_COOLING"
+   ],
+   "certificate": {
+    "THM_PCM_STORAGE": {
+     "min_margin": 0.42125647964489704,
+     "design": {
+      "thickness_m": 0.023147949474133667,
+      "k_eff_W_mK": 1.0814326503204739,
+      "matrix_volume_fraction": 8.322190402576534e-06,
+      "matrix_density_kg_m3": 2271.518236850471,
+      "matrix_specific_heat_J_kgK": 489.2291317162476,
+      "pcm_density_kg_m3": 750.0453779295985,
+      "pcm_latent_heat_J_kg": 132870.9112576453,
+      "pcm_specific_heat_J_kgK": 2566.7441111196867
+     }
+    },
+    "THM_RADIATIVE_COOLING": {
+     "min_margin": -0.24955273780328485,
+     "design": {
+      "surface_emissivity": 0.979999997245655,
+      "solar_absorptivity": 0.02000000064134735,
+      "substrate_thickness_m": 0.005086057082766518,
+      "substrate_k_W_mK": 1.828563628632337,
+      "substrate_density_kg_m3": 368.59670009149517
+     }
+    }
+   }
+  },
+  {
+   "id": "P-THM-03-V10",
+   "base": "P-THM-03",
+   "domain": "thermal",
+   "title": "Lightweight roof/wall liner for a humid-tropics relief shelter",
+   "statement": "Damp the afternoon heat load through a lightweight shelter envelope in a hot, humid (hazy-sky) climate, with tight mass and thickness limits for transport.",
+   "source": "UNHCR Shelter Design Catalogue (2016); Mehling & Cabeza 2008 (PCM building envelopes)",
+   "env": {
+    "solar_irradiance_W_m2": 852.2504783545592,
+    "T_ambient_degC": 30.0,
+    "T_sky_degC": 19.007801137476044,
+    "T_inner_degC": 32.53134730256562,
+    "h_conv_W_m2K": 12.0,
+    "max_inner_leakage_W_m2": 44.49795452486434,
+    "required_net_cooling_W_m2": 50.58178886001099,
+    "thickness_max_m": 0.047799936024206915,
+    "mass_cap_kg_m2": 30.0,
+    "heat_flux_W_m2": 234.74831799025705,
+    "charge_hours": 6.6980282047216075,
+    "required_energy_J_m2": 5175526.164837712,
+    "superheat_limit_K": 13.51938928579904
+   },
+   "compatible_models": [
+    "THM_PCM_STORAGE",
+    "THM_RADIATIVE_COOLING"
+   ],
+   "feasible_models": [
+    "THM_PCM_STORAGE"
+   ],
+   "infeasible_models": [
+    "THM_RADIATIVE_COOLING"
+   ],
+   "certificate": {
+    "THM_PCM_STORAGE": {
+     "min_margin": 0.09352623306737952,
+     "design": {
+      "thickness_m": 0.036258152443111626,
+      "k_eff_W_mK": 12.964709546395852,
+      "matrix_volume_fraction": 3.639914776687458e-06,
+      "matrix_density_kg_m3": 3571.09336439029,
+      "matrix_specific_heat_J_kgK": 426.985521976084,
+      "pcm_density_kg_m3": 750.0062429601562,
+      "pcm_latent_heat_J_kg": 208122.5896117738,
+      "pcm_specific_heat_J_kgK": 2490.6673423229977
+     }
+    },
+    "THM_RADIATIVE_COOLING": {
+     "min_margin": -0.06268126049235766,
+     "design": {
+      "surface_emissivity": 0.9799999960671948,
+      "solar_absorptivity": 0.02000000024256299,
+      "substrate_thickness_m": 0.0023064772543301155,
+      "substrate_k_W_mK": 0.1031359680005144,
+      "substrate_density_kg_m3": 584.6413984551239
+     }
+    }
+   }
+  },
+  {
+   "id": "P-STR-01-V01",
+   "base": "P-STR-01",
+   "domain": "structures",
+   "title": "Floor panel for a delivery drone payload bay",
+   "statement": "A drone payload-bay floor must carry a parcel point load stiffly while adding as little mass as possible and staying thin.",
+   "source": "ASTM C393 / D7250 sandwich beam flexure; drone airframe practice (CFRP sandwich floors)",
+   "env": {
+    "span_m": 0.3284883710290897,
+    "width_m": 0.13453070834700626,
+    "design_load_N": 263.0407248065361,
+    "stiffness_min_N_m": 240901.47280218056,
+    "areal_mass_cap_kg_m2": 1.772673591509661,
+    "thickness_cap_m": 0.01918675670269537,
+    "face_modulus_Pa": 56682837530.78429,
+    "face_strength_Pa": 446585531.78517413,
+    "face_density_kg_m3": 1453.1085981481665,
+    "min_foil_thickness_m": 0.00044332131501299924,
+    "min_strut_diameter_m": 0.0002064311370164158
+   },
+   "compatible_models": [
+    "STR_LATTICE_TRUSS",
+    "STR_SANDWICH_HONEYCOMB"
+   ],
+   "feasible_models": [
+    "STR_LATTICE_TRUSS"
+   ],
+   "infeasible_models": [
+    "STR_SANDWICH_HONEYCOMB"
+   ],
+   "certificate": {
+    "STR_LATTICE_TRUSS": {
+     "min_margin": 0.2418654475196047,
+     "design": {
+      "face_thickness_m": 0.00033493122537254794,
+      "core_thickness_m": 0.013876103015960055,
+      "core_relative_density": 0.010000906767813246,
+      "strut_length_m": 0.009217054272782119,
+      "nodal_connectivity": 10.70756493989626
+     }
+    },
+    "STR_SANDWICH_HONEYCOMB": {
+     "min_margin": -0.5015149930493948,
+     "design": {
+      "face_thickness_m": 0.00010012117907549505,
+      "core_thickness_m": 0.017124176486849867,
+      "core_relative_density": 0.05162156903007106,
+      "cell_size_m": 0.008561887325310621
+     }
+    }
+   }
+  },
+  {
+   "id": "P-STR-01-V02",
+   "base": "P-STR-01",
+   "domain": "structures",
+   "title": "Floor panel for a delivery drone payload bay",
+   "statement": "A drone payload-bay floor must carry a parcel point load stiffly while adding as little mass as possible and staying thin.",
+   "source": "ASTM C393 / D7250 sandwich beam flexure; drone airframe practice (CFRP sandwich floors)",
+   "env": {
+    "span_m": 0.3445465832640721,
+    "width_m": 0.1922314267666615,
+    "design_load_N": 192.67241360792508,
+    "stiffness_min_N_m": 173883.72373528482,
+    "areal_mass_cap_kg_m2": 2.571331260635115,
+    "thickness_cap_m": 0.012699044484425904,
+    "face_modulus_Pa": 78361663826.11171,
+    "face_strength_Pa": 503226897.383634,
+    "face_density_kg_m3": 1000.0,
+    "min_foil_thickness_m": 0.00047644178406571483,
+    "min_strut_diameter_m": 0.0004148706762457273
+   },
+   "compatible_models": [
+    "STR_LATTICE_TRUSS",
+    "STR_SANDWICH_HONEYCOMB"
+   ],
+   "feasible_models": [
+    "STR_LATTICE_TRUSS"
+   ],
+   "infeasible_models": [
+    "STR_SANDWICH_HONEYCOMB"
+   ],
+   "certificate": {
+    "STR_LATTICE_TRUSS": {
+     "min_margin": 0.3996346690512047,
+     "design": {
+      "face_thickness_m": 0.0006150728482788746,
+      "core_thickness_m": 0.006393920348068082,
+      "core_relative_density": 0.018355804325074943,
+      "strut_length_m": 0.009036837116612906,
+      "nodal_connectivity": 10.33356004548077
+     }
+    },
+    "STR_SANDWICH_HONEYCOMB": {
+     "min_margin": -0.35644312238300896,
+     "design": {
+      "face_thickness_m": 0.00010003099420582501,
+      "core_thickness_m": 0.011522818560962671,
+      "core_relative_density": 0.10646230588035017,
+      "cell_size_m": 0.005760111701209972
+     }
+    }
+   }
+  },
+  {
+   "id": "P-STR-01-V03",
+   "base": "P-STR-01",
+   "domain": "structures",
+   "title": "Floor panel for a delivery drone payload bay",
+   "statement": "A drone payload-bay floor must carry a parcel point load stiffly while adding as little mass as possible and staying thin.",
+   "source": "ASTM C393 / D7250 sandwich beam flexure; drone airframe practice (CFRP sandwich floors)",
+   "env": {
+    "span_m": 0.335390886296155,
+    "width_m": 0.13097425761450243,
+    "design_load_N": 357.0201782289699,
+    "stiffness_min_N_m": 247138.30218126054,
+    "areal_mass_cap_kg_m2": 3.7985304712035983,
+    "thickness_cap_m": 0.02063532905039304,
+    "face_modulus_Pa": 48581603149.03422,
+    "face_strength_Pa": 569756406.5143857,
+    "face_density_kg_m3": 1192.1276433610794,
+    "min_foil_thickness_m": 0.0003704219130239104,
+    "min_strut_diameter_m": 0.00031965306218616717
+   },
+   "compatible_models": [
+    "STR_LATTICE_TRUSS",
+    "STR_SANDWICH_HONEYCOMB"
+   ],
+   "feasible_models": [
+    "STR_LATTICE_TRUSS"
+   ],
+   "infeasible_models": [
+    "STR_SANDWICH_HONEYCOMB"
+   ],
+   "certificate": {
+    "STR_LATTICE_TRUSS": {
+     "min_margin": 0.40907037000041174,
+     "design": {
+      "face_thickness_m": 0.0007808152957118642,
+      "core_thickness_m": 0.010632394793447186,
+      "core_relative_density": 0.01349142394827309,
+      "strut_length_m": 0.011035694012784248,
+      "nodal_connectivity": 10.67268118196488
+     }
+    },
+    "STR_SANDWICH_HONEYCOMB": {
+     "min_margin": -0.064413753770313,
+     "design": {
+      "face_thickness_m": 0.00013721817956175762,
+      "core_thickness_m": 0.020737715556278097,
+      "core_relative_density": 0.06685922580115246,
+      "cell_size_m": 0.01036690577775988
+     }
+    }
+   }
+  },
+  {
+   "id": "P-STR-01-V04",
+   "base": "P-STR-01",
+   "domain": "structures",
+   "title": "Floor panel for a delivery drone payload bay",
+   "statement": "A drone payload-bay floor must carry a parcel point load stiffly while adding as little mass as possible and staying thin.",
+   "source": "ASTM C393 / D7250 sandwich beam flexure; drone airframe practice (CFRP sandwich floors)",
+   "env": {
+    "span_m": 0.4463223789822863,
+    "width_m": 0.26337985268912045,
+    "design_load_N": 417.9069061599453,
+    "stiffness_min_N_m": 159697.90113960663,
+    "areal_mass_cap_kg_m2": 2.3875357553302017,
+    "thickness_cap_m": 0.009497440527149119,
+    "face_modulus_Pa": 75181358278.36166,
+    "face_strength_Pa": 744840452.8798316,
+    "face_density_kg_m3": 1000.0,
+    "min_foil_thickness_m": 0.00023737746224135716,
+    "min_strut_diameter_m": 0.0002977663434429934
+   },
+   "compatible_models": [
+    "STR_LATTICE_TRUSS",
+    "STR_SANDWICH_HONEYCOMB"
+   ],
+   "feasible_models": [
+    "STR_LATTICE_TRUSS"
+   ],
+   "infeasible_models": [
+    "STR_SANDWICH_HONEYCOMB"
+   ],
+   "certificate": {
+    "STR_LATTICE_TRUSS": {
+     "min_margin": 0.19625535039223396,
+     "design": {
+      "face_thickness_m": 0.0008527967048557888,
+      "core_thickness_m": 0.005927923598952487,
+      "core_relative_density": 0.013479957591979768,
+      "strut_length_m": 0.0071825231097175524,
+      "nodal_connectivity": 11.459296104016168
+     }
+    },
+    "STR_SANDWICH_HONEYCOMB": {
+     "min_margin": -0.12857532029371377,
+     "design": {
+      "face_thickness_m": 0.0002383191158907391,
+      "core_thickness_m": 0.010241304936130192,
+      "core_relative_density": 0.08079758481133575,
+      "cell_size_m": 0.005120398703449625
+     }
+    }
+   }
+  },
+  {
+   "id": "P-STR-01-V05",
+   "base": "P-STR-01",
+   "domain": "structures",
+   "title": "Floor panel for a delivery drone payload bay",
+   "statement": "A drone payload-bay floor must carry a parcel point load stiffly while adding as little mass as possible and staying thin.",
+   "source": "ASTM C393 / D7250 sandwich beam flexure; drone airframe practice (CFRP sandwich floors)",
+   "env": {
+    "span_m": 0.4745350032287178,
+    "width_m": 0.29255126306951057,
+    "design_load_N": 232.84020844913226,
+    "stiffness_min_N_m": 276926.0694155012,
+    "areal_mass_cap_kg_m2": 2.3056786769325086,
+    "thickness_cap_m": 0.0153805743457879,
+    "face_modulus_Pa": 49907069227.86019,
+    "face_strength_Pa": 900034084.1047182,
+    "face_density_kg_m3": 1327.3378873389797,
+    "min_foil_thickness_m": 2.529598738388044e-05,
+    "min_strut_diameter_m": 0.001848555805461422
+   },
+   "compatible_models": [
+    "STR_LATTICE_TRUSS",
+    "STR_SANDWICH_HONEYCOMB"
+   ],
+   "feasible_models": [
+    "STR_SANDWICH_HONEYCOMB"
+   ],
+   "infeasible_models": [
+    "STR_LATTICE_TRUSS"
+   ],
+   "certificate": {
+    "STR_LATTICE_TRUSS": {
+     "min_margin": -0.029336131019618242,
+     "design": {
+      "face_thickness_m": 0.0003498695494287418,
+      "core_thickness_m": 0.015128309379936204,
+      "core_relative_density": 0.035762210172264386,
+      "strut_length_m": 0.01999985364134758,
+      "nodal_connectivity": 11.34600764068359
+     }
+    },
+    "STR_SANDWICH_HONEYCOMB": {
+     "min_margin": 0.13109103091273588,
+     "design": {
+      "face_thickness_m": 0.0006390943931709306,
+      "core_thickness_m": 0.012086130212426724,
+      "core_relative_density": 0.009472196944150225,
+      "cell_size_m": 0.006042441695374672
+     }
+    }
+   }
+  },
+  {
+   "id": "P-STR-01-V06",
+   "base": "P-STR-01",
+   "domain": "structures",
+   "title": "Floor panel for a delivery drone payload bay",
+   "statement": "A drone payload-bay floor must carry a parcel point load stiffly while adding as little mass as possible and staying thin.",
+   "source": "ASTM C393 / D7250 sandwich beam flexure; drone airframe practice (CFRP sandwich floors)",
+   "env": {
+    "span_m": 0.5906127289562307,
+    "width_m": 0.2337208735115609,
+    "design_load_N": 353.6990989274342,
+    "stiffness_min_N_m": 145674.1070747662,
+    "areal_mass_cap_kg_m2": 1.7985651337072983,
+    "thickness_cap_m": 0.021691676226846313,
+    "face_modulus_Pa": 41098016930.3381,
+    "face_strength_Pa": 742969253.6525568,
+    "face_density_kg_m3": 1534.0342387439969,
+    "min_foil_thickness_m": 0.000200582027644651,
+    "min_strut_diameter_m": 0.00020138191220384657
+   },
+   "compatible_models": [
+    "STR_LATTICE_TRUSS",
+    "STR_SANDWICH_HONEYCOMB"
+   ],
+   "feasible_models": [
+    "STR_LATTICE_TRUSS"
+   ],
+   "infeasible_models": [
+    "STR_SANDWICH_HONEYCOMB"
+   ],
+   "certificate": {
+    "STR_LATTICE_TRUSS": {
+     "min_margin": 0.06985019801829359,
+     "design": {
+      "face_thickness_m": 0.0003762306067870065,
+      "core_thickness_m": 0.019424047133478374,
+      "core_relative_density": 0.010000179128099626,
+      "strut_length_m": 0.01627841532595165,
+      "nodal_connectivity": 10.260062691530155
+     }
+    },
+    "STR_SANDWICH_HONEYCOMB": {
+     "min_margin": -0.20813248600241196,
+     "design": {
+      "face_thickness_m": 0.00015323469513913815,
+      "core_thickness_m": 0.025899347151839065,
+      "core_relative_density": 0.02453113774145555,
+      "cell_size_m": 0.012949614751471439
+     }
+    }
+   }
+  },
+  {
+   "id": "P-STR-01-V07",
+   "base": "P-STR-01",
+   "domain": "structures",
+   "title": "Floor panel for a delivery drone payload bay",
+   "statement": "A drone payload-bay floor must carry a parcel point load stiffly while adding as little mass as possible and staying thin.",
+   "source": "ASTM C393 / D7250 sandwich beam flexure; drone airframe practice (CFRP sandwich floors)",
+   "env": {
+    "span_m": 0.3726491426191394,
+    "width_m": 0.2735973643527408,
+    "design_load_N": 466.4793435352395,
+    "stiffness_min_N_m": 145086.4163412013,
+    "areal_mass_cap_kg_m2": 2.3633801107166548,
+    "thickness_cap_m": 0.01264506069340951,
+    "face_modulus_Pa": 62723307112.93717,
+    "face_strength_Pa": 653300880.9553138,
+    "face_density_kg_m3": 1265.2916751998098,
+    "min_foil_thickness_m": 2.1610337299525656e-05,
+    "min_strut_diameter_m": 0.0024123790215937967
+   },
+   "compatible_models": [
+    "STR_LATTICE_TRUSS",
+    "STR_SANDWICH_HONEYCOMB"
+   ],
+   "feasible_models": [
+    "STR_SANDWICH_HONEYCOMB"
+   ],
+   "infeasible_models": [
+    "STR_LATTICE_TRUSS"
+   ],
+   "certificate": {
+    "STR_LATTICE_TRUSS": {
+     "min_margin": -0.06623428918640811,
+     "design": {
+      "face_thickness_m": 0.00010013697735244257,
+      "core_thickness_m": 0.013280755915060153,
+      "core_relative_density": 0.06391811457298731,
+      "strut_length_m": 0.018781348149128983,
+      "nodal_connectivity": 11.227507135938925
+     }
+    },
+    "STR_SANDWICH_HONEYCOMB": {
+     "min_margin": 0.37044901965033006,
+     "design": {
+      "face_thickness_m": 0.0004622472336136141,
+      "core_thickness_m": 0.007036215888889806,
+      "core_relative_density": 0.016855155822699083,
+      "cell_size_m": 0.003517080470884002
+     }
+    }
+   }
+  },
+  {
+   "id": "P-STR-01-V08",
+   "base": "P-STR-01",
+   "domain": "structures",
+   "title": "Floor panel for a delivery drone payload bay",
+   "statement": "A drone payload-bay floor must carry a parcel point load stiffly while adding as little mass as possible and staying thin.",
+   "source": "ASTM C393 / D7250 sandwich beam flexure; drone airframe practice (CFRP sandwich floors)",
+   "env": {
+    "span_m": 0.38017986392796915,
+    "width_m": 0.21447028704727675,
+    "design_load_N": 385.14579286978426,
+    "stiffness_min_N_m": 185056.07883884746,
+    "areal_mass_cap_kg_m2": 1.8807197998287952,
+    "thickness_cap_m": 0.02162321408783628,
+    "face_modulus_Pa": 66654299439.11003,
+    "face_strength_Pa": 412302493.8399394,
+    "face_density_kg_m3": 1756.6011967423622,
+    "min_foil_thickness_m": 3.490340784773827e-05,
+    "min_strut_diameter_m": 0.0026173359914069675
+   },
+   "compatible_models": [
+    "STR_LATTICE_TRUSS",
+    "STR_SANDWICH_HONEYCOMB"
+   ],
+   "feasible_models": [
+    "STR_SANDWICH_HONEYCOMB"
+   ],
+   "infeasible_models": [
+    "STR_LATTICE_TRUSS"
+   ],
+   "certificate": {
+    "STR_LATTICE_TRUSS": {
+     "min_margin": -0.19953163589740386,
+     "design": {
+      "face_thickness_m": 0.00011806117402534349,
+      "core_thickness_m": 0.014142744633840076,
+      "core_relative_density": 0.0487568692664963,
+      "strut_length_m": 0.019999455848222634,
+      "nodal_connectivity": 10.79970539366414
+     }
+    },
+    "STR_SANDWICH_HONEYCOMB": {
+     "min_margin": 0.3403319141495749,
+     "design": {
+      "face_thickness_m": 0.00021035805712600147,
+      "core_thickness_m": 0.013843428133004902,
+      "core_relative_density": 0.013520551237912782,
+      "cell_size_m": 0.006921037027624885
+     }
+    }
+   }
+  },
+  {
+   "id": "P-STR-01-V09",
+   "base": "P-STR-01",
+   "domain": "structures",
+   "title": "Floor panel for a delivery drone payload bay",
+   "statement": "A drone payload-bay floor must carry a parcel point load stiffly while adding as little mass as possible and staying thin.",
+   "source": "ASTM C393 / D7250 sandwich beam flexure; drone airframe practice (CFRP sandwich floors)",
+   "env": {
+    "span_m": 0.3068522824434279,
+    "width_m": 0.1451658351786734,
+    "design_load_N": 420.81810786085225,
+    "stiffness_min_N_m": 140603.9126406239,
+    "areal_mass_cap_kg_m2": 1.9991845968972428,
+    "thickness_cap_m": 0.017555391089619447,
+    "face_modulus_Pa": 48870244275.66878,
+    "face_strength_Pa": 458374690.8680547,
+    "face_density_kg_m3": 1089.0147861875726,
+    "min_foil_thickness_m": 0.00020332641511885431,
+    "min_strut_diameter_m": 0.00019723358101241147
+   },
+   "compatible_models": [
+    "STR_LATTICE_TRUSS",
+    "STR_SANDWICH_HONEYCOMB"
+   ],
+   "feasible_models": [
+    "STR_LATTICE_TRUSS"
+   ],
+   "infeasible_models": [
+    "STR_SANDWICH_HONEYCOMB"
+   ],
+   "certificate": {
+    "STR_LATTICE_TRUSS": {
+     "min_margin": 0.4257692112071733,
+     "design": {
+      "face_thickness_m": 0.00041354189993253655,
+      "core_thickness_m": 0.009253727282524155,
+      "core_relative_density": 0.010008594253565612,
+      "strut_length_m": 0.012051587484914927,
+      "nodal_connectivity": 10.45355842748365
+     }
+    },
+    "STR_SANDWICH_HONEYCOMB": {
+     "min_margin": -0.10388346678008828,
+     "design": {
+      "face_thickness_m": 0.0001160366997647149,
+      "core_thickness_m": 0.013582667768149143,
+      "core_relative_density": 0.05367849205934265,
+      "cell_size_m": 0.006788721338405334
+     }
+    }
+   }
+  },
+  {
+   "id": "P-STR-01-V10",
+   "base": "P-STR-01",
+   "domain": "structures",
+   "title": "Floor panel for a delivery drone payload bay",
+   "statement": "A drone payload-bay floor must carry a parcel point load stiffly while adding as little mass as possible and staying thin.",
+   "source": "ASTM C393 / D7250 sandwich beam flexure; drone airframe practice (CFRP sandwich floors)",
+   "env": {
+    "span_m": 0.4066831234873221,
+    "width_m": 0.17350313846580476,
+    "design_load_N": 330.18477614240254,
+    "stiffness_min_N_m": 270347.9525068469,
+    "areal_mass_cap_kg_m2": 1.739566219887709,
+    "thickness_cap_m": 0.014863183718831774,
+    "face_modulus_Pa": 70865227996.36824,
+    "face_strength_Pa": 791157992.9207113,
+    "face_density_kg_m3": 1344.8541975778023,
+    "min_foil_thickness_m": 0.00015944277716533568,
+    "min_strut_diameter_m": 0.00034325518712333293
+   },
+   "compatible_models": [
+    "STR_LATTICE_TRUSS",
+    "STR_SANDWICH_HONEYCOMB"
+   ],
+   "feasible_models": [
+    "STR_LATTICE_TRUSS"
+   ],
+   "infeasible_models": [
+    "STR_SANDWICH_HONEYCOMB"
+   ],
+   "certificate": {
+    "STR_LATTICE_TRUSS": {
+     "min_margin": 0.09124680417673806,
+     "design": {
+      "face_thickness_m": 0.00046281784090734617,
+      "core_thickness_m": 0.012581284267077447,
+      "core_relative_density": 0.010001708043843148,
+      "strut_length_m": 0.01337769994274305,
+      "nodal_connectivity": 11.701284258298632
+     }
+    },
+    "STR_SANDWICH_HONEYCOMB": {
+     "min_margin": -0.14089743025191556,
+     "design": {
+      "face_thickness_m": 0.00019193117552450596,
+      "core_thickness_m": 0.01657350575912827,
+      "core_relative_density": 0.03305992159900701,
+      "cell_size_m": 0.008286741221742314
+     }
+    }
+   }
+  },
+  {
+   "id": "P-STR-01-V11",
+   "base": "P-STR-01",
+   "domain": "structures",
+   "title": "Floor panel for a delivery drone payload bay",
+   "statement": "A drone payload-bay floor must carry a parcel point load stiffly while adding as little mass as possible and staying thin.",
+   "source": "ASTM C393 / D7250 sandwich beam flexure; drone airframe practice (CFRP sandwich floors)",
+   "env": {
+    "span_m": 0.37595869702198825,
+    "width_m": 0.24201213525027693,
+    "design_load_N": 424.6819264700197,
+    "stiffness_min_N_m": 198505.4730656814,
+    "areal_mass_cap_kg_m2": 2.3625816419716577,
+    "thickness_cap_m": 0.018990231171142433,
+    "face_modulus_Pa": 55336424925.80457,
+    "face_strength_Pa": 630747703.593021,
+    "face_density_kg_m3": 1324.2705096426323,
+    "min_foil_thickness_m": 0.0003680715267525753,
+    "min_strut_diameter_m": 0.00036156898894965225
+   },
+   "compatible_models": [
+    "STR_LATTICE_TRUSS",
+    "STR_SANDWICH_HONEYCOMB"
+   ],
+   "feasible_models": [
+    "STR_LATTICE_TRUSS"
+   ],
+   "infeasible_models": [
+    "STR_SANDWICH_HONEYCOMB"
+   ],
+   "certificate": {
+    "STR_LATTICE_TRUSS": {
+     "min_margin": 0.40019525421604124,
+     "design": {
+      "face_thickness_m": 0.00042881348730559903,
+      "core_thickness_m": 0.010532732407792764,
+      "core_relative_density": 0.010004751199691153,
+      "strut_length_m": 0.011583510132674325,
+      "nodal_connectivity": 10.314067132806311
+     }
+    },
+    "STR_SANDWICH_HONEYCOMB": {
+     "min_margin": -0.2930644823423207,
+     "design": {
+      "face_thickness_m": 0.0001002173581545322,
+      "core_thickness_m": 0.01668540318890041,
+      "core_relative_density": 0.062381878833292013,
+      "cell_size_m": 0.008342257083831817
+     }
+    }
+   }
+  },
+  {
+   "id": "P-STR-01-V12",
+   "base": "P-STR-01",
+   "domain": "structures",
+   "title": "Floor panel for a delivery drone payload bay",
+   "statement": "A drone payload-bay floor must carry a parcel point load stiffly while adding as little mass as possible and staying thin.",
+   "source": "ASTM C393 / D7250 sandwich beam flexure; drone airframe practice (CFRP sandwich floors)",
+   "env": {
+    "span_m": 0.29356606611706465,
+    "width_m": 0.1420104960202016,
+    "design_load_N": 262.2838865327677,
+    "stiffness_min_N_m": 305146.8075328505,
+    "areal_mass_cap_kg_m2": 1.8725140391210573,
+    "thickness_cap_m": 0.011093018292822802,
+    "face_modulus_Pa": 60106033512.6262,
+    "face_strength_Pa": 754224064.4375612,
+    "face_density_kg_m3": 1100.6709051011824,
+    "min_foil_thickness_m": 0.0004844290402824236,
+    "min_strut_diameter_m": 0.00038403242655704465
+   },
+   "compatible_models": [
+    "STR_LATTICE_TRUSS",
+    "STR_SANDWICH_HONEYCOMB"
+   ],
+   "feasible_models": [
+    "STR_LATTICE_TRUSS"
+   ],
+   "infeasible_models": [
+    "STR_SANDWICH_HONEYCOMB"
+   ],
+   "certificate": {
+    "STR_LATTICE_TRUSS": {
+     "min_margin": 0.12517646905588137,
+     "design": {
+      "face_thickness_m": 0.000612321612587153,
+      "core_thickness_m": 0.008479790206580637,
+      "core_relative_density": 0.012816982912236902,
+      "strut_length_m": 0.010486854022688428,
+      "nodal_connectivity": 11.92664473902773
+     }
+    },
+    "STR_SANDWICH_HONEYCOMB": {
+     "min_margin": -0.5012419587095007,
+     "design": {
+      "face_thickness_m": 0.00010004881551691364,
+      "core_thickness_m": 0.01576108613780754,
+      "core_relative_density": 0.06131905543664881,
+      "cell_size_m": 0.007880515365247854
+     }
+    }
+   }
+  },
+  {
+   "id": "P-STR-01-V13",
+   "base": "P-STR-01",
+   "domain": "structures",
+   "title": "Floor panel for a delivery drone payload bay",
+   "statement": "A drone payload-bay floor must carry a parcel point load stiffly while adding as little mass as possible and staying thin.",
+   "source": "ASTM C393 / D7250 sandwich beam flexure; drone airframe practice (CFRP sandwich floors)",
+   "env": {
+    "span_m": 0.2665590743920372,
+    "width_m": 0.18379167597016197,
+    "design_load_N": 436.5376142295499,
+    "stiffness_min_N_m": 230968.94606689928,
+    "areal_mass_cap_kg_m2": 2.2139740035128,
+    "thickness_cap_m": 0.016128836983717896,
+    "face_modulus_Pa": 69765757679.22713,
+    "face_strength_Pa": 418857784.4805181,
+    "face_density_kg_m3": 2168.705228603159,
+    "min_foil_thickness_m": 0.00018012356913452233,
+    "min_strut_diameter_m": 0.0003237249049916078
+   },
+   "compatible_models": [
+    "STR_LATTICE_TRUSS",
+    "STR_SANDWICH_HONEYCOMB"
+   ],
+   "feasible_models": [
+    "STR_LATTICE_TRUSS"
+   ],
+   "infeasible_models": [
+    "STR_SANDWICH_HONEYCOMB"
+   ],
+   "certificate": {
+    "STR_LATTICE_TRUSS": {
+     "min_margin": 0.39344628635984247,
+     "design": {
+      "face_thickness_m": 0.0002524777925071324,
+      "core_thickness_m": 0.009278050384156543,
+      "core_relative_density": 0.010001100348324195,
+      "strut_length_m": 0.01088908851560427,
+      "nodal_connectivity": 10.87604698414325
+     }
+    },
+    "STR_SANDWICH_HONEYCOMB": {
+     "min_margin": -0.036434769255542336,
+     "design": {
+      "face_thickness_m": 0.00010002863324205178,
+      "core_thickness_m": 0.014431831192801605,
+      "core_relative_density": 0.04811023598195837,
+      "cell_size_m": 0.007215465021640648
+     }
+    }
+   }
+  },
+  {
+   "id": "P-STR-01-V14",
+   "base": "P-STR-01",
+   "domain": "structures",
+   "title": "Floor panel for a delivery drone payload bay",
+   "statement": "A drone payload-bay floor must carry a parcel point load stiffly while adding as little mass as possible and staying thin.",
+   "source": "ASTM C393 / D7250 sandwich beam flexure; drone airframe practice (CFRP sandwich floors)",
+   "env": {
+    "span_m": 0.5981809994277648,
+    "width_m": 0.23565779464954073,
+    "design_load_N": 302.73373286286346,
+    "stiffness_min_N_m": 138608.22516151107,
+    "areal_mass_cap_kg_m2": 1.6242173710648258,
+    "thickness_cap_m": 0.011526745395611252,
+    "face_modulus_Pa": 95700747759.06398,
+    "face_strength_Pa": 415309721.0595698,
+    "face_density_kg_m3": 1028.6994818981777,
+    "min_foil_thickness_m": 3.858064579811638e-05,
+    "min_strut_diameter_m": 0.0012334523748409353
+   },
+   "compatible_models": [
+    "STR_LATTICE_TRUSS",
+    "STR_SANDWICH_HONEYCOMB"
+   ],
+   "feasible_models": [
+    "STR_SANDWICH_HONEYCOMB"
+   ],
+   "infeasible_models": [
+    "STR_LATTICE_TRUSS"
+   ],
+   "certificate": {
+    "STR_LATTICE_TRUSS": {
+     "min_margin": -0.023958669457723316,
+     "design": {
+      "face_thickness_m": 0.0004265946820490088,
+      "core_thickness_m": 0.010949721514370018,
+      "core_relative_density": 0.026863065558213196,
+      "strut_length_m": 0.015483460629800466,
+      "nodal_connectivity": 11.146712513312426
+     }
+    },
+    "STR_SANDWICH_HONEYCOMB": {
+     "min_margin": 0.04472025002111926,
+     "design": {
+      "face_thickness_m": 0.0005441171742795468,
+      "core_thickness_m": 0.009923032111030638,
+      "core_relative_density": 0.016248306251540987,
+      "cell_size_m": 0.004961254912517748
+     }
+    }
+   }
+  },
+  {
+   "id": "P-STR-01-V15",
+   "base": "P-STR-01",
+   "domain": "structures",
+   "title": "Floor panel for a delivery drone payload bay",
+   "statement": "A drone payload-bay floor must carry a parcel point load stiffly while adding as little mass as possible and staying thin.",
+   "source": "ASTM C393 / D7250 sandwich beam flexure; drone airframe practice (CFRP sandwich floors)",
+   "env": {
+    "span_m": 0.4755171548844455,
+    "width_m": 0.1674806975552224,
+    "design_load_N": 420.82791781287665,
+    "stiffness_min_N_m": 295113.6469809729,
+    "areal_mass_cap_kg_m2": 2.4598746536712195,
+    "thickness_cap_m": 0.021752488000873146,
+    "face_modulus_Pa": 56888812578.72226,
+    "face_strength_Pa": 905454766.1783942,
+    "face_density_kg_m3": 1637.994742539419,
+    "min_foil_thickness_m": 2.2510504262773878e-05,
+    "min_strut_diameter_m": 0.0022043106452054894
+   },
+   "compatible_models": [
+    "STR_LATTICE_TRUSS",
+    "STR_SANDWICH_HONEYCOMB"
+   ],
+   "feasible_models": [
+    "STR_SANDWICH_HONEYCOMB"
+   ],
+   "infeasible_models": [
+    "STR_LATTICE_TRUSS"
+   ],
+   "certificate": {
+    "STR_LATTICE_TRUSS": {
+     "min_margin": -0.17564475568946797,
+     "design": {
+      "face_thickness_m": 0.00030356755893044905,
+      "core_thickness_m": 0.019375280524420255,
+      "core_relative_density": 0.03667854793640204,
+      "strut_length_m": 0.01999989972128394,
+      "nodal_connectivity": 10.544825379964628
+     }
+    },
+    "STR_SANDWICH_HONEYCOMB": {
+     "min_margin": 0.11986857335981653,
+     "design": {
+      "face_thickness_m": 0.0004848785409042496,
+      "core_thickness_m": 0.018175285671762267,
+      "core_relative_density": 0.011836553372370362,
+      "cell_size_m": 0.007960289750790018
+     }
+    }
+   }
+  },
+  {
+   "id": "P-STR-01-V16",
+   "base": "P-STR-01",
+   "domain": "structures",
+   "title": "Floor panel for a delivery drone payload bay",
+   "statement": "A drone payload-bay floor must carry a parcel point load stiffly while adding as little mass as possible and staying thin.",
+   "source": "ASTM C393 / D7250 sandwich beam flexure; drone airframe practice (CFRP sandwich floors)",
+   "env": {
+    "span_m": 0.32756663071703623,
+    "width_m": 0.14661804721350713,
+    "design_load_N": 261.62533172513525,
+    "stiffness_min_N_m": 162365.30740777048,
+    "areal_mass_cap_kg_m2": 2.4637827660036646,
+    "thickness_cap_m": 0.0228387244675331,
+    "face_modulus_Pa": 75748008176.776,
+    "face_strength_Pa": 432469294.1409777,
+    "face_density_kg_m3": 1000.0,
+    "min_foil_thickness_m": 2.102874448107705e-05,
+    "min_strut_diameter_m": 0.0029901540141067857
+   },
+   "compatible_models": [
+    "STR_LATTICE_TRUSS",
+    "STR_SANDWICH_HONEYCOMB"
+   ],
+   "feasible_models": [
+    "STR_SANDWICH_HONEYCOMB"
+   ],
+   "infeasible_models": [
+    "STR_LATTICE_TRUSS"
+   ],
+   "certificate": {
+    "STR_LATTICE_TRUSS": {
+     "min_margin": -0.15868608115610713,
+     "design": {
+      "face_thickness_m": 0.00010017394327430441,
+      "core_thickness_m": 0.01414253280973547,
+      "core_relative_density": 0.07029388672358709,
+      "strut_length_m": 0.019999783243132688,
+      "nodal_connectivity": 11.00367945616065
+     }
+    },
+    "STR_SANDWICH_HONEYCOMB": {
+     "min_margin": 0.5514411350870204,
+     "design": {
+      "face_thickness_m": 0.00036710779071144265,
+      "core_thickness_m": 0.009510211788242585,
+      "core_relative_density": 0.014553720314261725,
+      "cell_size_m": 0.004677805496653741
+     }
+    }
+   }
+  },
+  {
+   "id": "P-STR-01-V17",
+   "base": "P-STR-01",
+   "domain": "structures",
+   "title": "Floor panel for a delivery drone payload bay",
+   "statement": "A drone payload-bay floor must carry a parcel point load stiffly while adding as little mass as possible and staying thin.",
+   "source": "ASTM C393 / D7250 sandwich beam flexure; drone airframe practice (CFRP sandwich floors)",
+   "env": {
+    "span_m": 0.356647188514273,
+    "width_m": 0.1855349812079581,
+    "design_load_N": 218.0908834493081,
+    "stiffness_min_N_m": 135120.48473438693,
+    "areal_mass_cap_kg_m2": 2.5677907153608603,
+    "thickness_cap_m": 0.013703153875126715,
+    "face_modulus_Pa": 59508923696.64387,
+    "face_strength_Pa": 414854975.7814563,
+    "face_density_kg_m3": 1278.9175529132028,
+    "min_foil_thickness_m": 1.5765889145426376e-05,
+    "min_strut_diameter_m": 0.0027836839548346336
+   },
+   "compatible_models": [
+    "STR_LATTICE_TRUSS",
+    "STR_SANDWICH_HONEYCOMB"
+   ],
+   "feasible_models": [
+    "STR_SANDWICH_HONEYCOMB"
+   ],
+   "infeasible_models": [
+    "STR_LATTICE_TRUSS"
+   ],
+   "certificate": {
+    "STR_LATTICE_TRUSS": {
+     "min_margin": -0.10833528762660777,
+     "design": {
+      "face_thickness_m": 0.00010234823310043032,
+      "core_thickness_m": 0.014142511175399004,
+      "core_relative_density": 0.06843613898955804,
+      "strut_length_m": 0.01999983010042285,
+      "nodal_connectivity": 11.068860339362208
+     }
+    },
+    "STR_SANDWICH_HONEYCOMB": {
+     "min_margin": 0.3752042539233459,
+     "design": {
+      "face_thickness_m": 0.0005246616527955616,
+      "core_thickness_m": 0.007512348943421867,
+      "core_relative_density": 0.013030582775171015,
+      "cell_size_m": 0.0034616195504147585
+     }
+    }
+   }
+  },
+  {
+   "id": "P-STR-01-V18",
+   "base": "P-STR-01",
+   "domain": "structures",
+   "title": "Floor panel for a delivery drone payload bay",
+   "statement": "A drone payload-bay floor must carry a parcel point load stiffly while adding as little mass as possible and staying thin.",
+   "source": "ASTM C393 / D7250 sandwich beam flexure; drone airframe practice (CFRP sandwich floors)",
+   "env": {
+    "span_m": 0.25274072499381967,
+    "width_m": 0.26458717110739793,
+    "design_load_N": 200.05929255613282,
+    "stiffness_min_N_m": 180814.96718735516,
+    "areal_mass_cap_kg_m2": 1.577759228526774,
+    "thickness_cap_m": 0.012221340590968015,
+    "face_modulus_Pa": 94172890629.67836,
+    "face_strength_Pa": 654633854.1450506,
+    "face_density_kg_m3": 1168.516850987791,
+    "min_foil_thickness_m": 3.251283751610115e-05,
+    "min_strut_diameter_m": 0.002354047425903461
+   },
+   "compatible_models": [
+    "STR_LATTICE_TRUSS",
+    "STR_SANDWICH_HONEYCOMB"
+   ],
+   "feasible_models": [
+    "STR_SANDWICH_HONEYCOMB"
+   ],
+   "infeasible_models": [
+    "STR_LATTICE_TRUSS"
+   ],
+   "certificate": {
+    "STR_LATTICE_TRUSS": {
+     "min_margin": -0.1692965360906011,
+     "design": {
+      "face_thickness_m": 0.00010008419255377601,
+      "core_thickness_m": 0.0140879530997932,
+      "core_relative_density": 0.042821614298424605,
+      "strut_length_m": 0.01991875304017705,
+      "nodal_connectivity": 11.246815944590624
+     }
+    },
+    "STR_SANDWICH_HONEYCOMB": {
+     "min_margin": 0.4412130611949476,
+     "design": {
+      "face_thickness_m": 0.00016222921339756135,
+      "core_thickness_m": 0.006504653658424841,
+      "core_relative_density": 0.028825293163120397,
+      "cell_size_m": 0.003252137248996269
+     }
+    }
+   }
+  },
+  {
+   "id": "P-STR-02-V01",
+   "base": "P-STR-02",
+   "domain": "structures",
+   "title": "Satellite equipment mounting panel",
+   "statement": "A spacecraft equipment panel must be stiff and strong under launch-equivalent point loads with a strict areal-mass budget.",
+   "source": "ECSS-E-HB-32-24A Buckling of structures handbook; NASA SP-8007; Hexcel HexWeb design guide",
+   "env": {
+    "span_m": 0.8332278115275009,
+    "width_m": 0.7903531372655774,
+    "design_load_N": 2749.953066775038,
+    "stiffness_min_N_m": 486898.8122252034,
+    "areal_mass_cap_kg_m2": 2.5449776452519446,
+    "thickness_cap_m": 0.04334301768901844,
+    "face_modulus_Pa": 79112937000.07056,
+    "face_strength_Pa": 223637844.4118775,
+    "face_density_kg_m3": 2889.8586852482645,
+    "min_foil_thickness_m": 0.0001622186737563696,
+    "min_strut_diameter_m": 0.00042516112839636653
+   },
+   "compatible_models": [
+    "STR_LATTICE_TRUSS",
+    "STR_SANDWICH_HONEYCOMB"
+   ],
+   "feasible_models": [
+    "STR_LATTICE_TRUSS"
+   ],
+   "infeasible_models": [
+    "STR_SANDWICH_HONEYCOMB"
+   ],
+   "certificate": {
+    "STR_LATTICE_TRUSS": {
+     "min_margin": 0.19380271532710708,
+     "design": {
+      "face_thickness_m": 0.0001953698706932281,
+      "core_thickness_m": 0.03455228342902938,
+      "core_relative_density": 0.010000152643882335,
+      "strut_length_m": 0.017246372259647196,
+      "nodal_connectivity": 10.235403359843415
+     }
+    },
+    "STR_SANDWICH_HONEYCOMB": {
+     "min_margin": -0.07269534707486025,
+     "design": {
+      "face_thickness_m": 0.00019330081715234995,
+      "core_thickness_m": 0.03007994993087461,
+      "core_relative_density": 0.020005908030607145,
+      "cell_size_m": 0.015038406792608053
+     }
+    }
+   }
+  },
+  {
+   "id": "P-STR-02-V02",
+   "base": "P-STR-02",
+   "domain": "structures",
+   "title": "Satellite equipment mounting panel",
+   "statement": "A spacecraft equipment panel must be stiff and strong under launch-equivalent point loads with a strict areal-mass budget.",
+   "source": "ECSS-E-HB-32-24A Buckling of structures handbook; NASA SP-8007; Hexcel HexWeb design guide",
+   "env": {
+    "span_m": 0.8587095052589984,
+    "width_m": 0.7118383157435677,
+    "design_load_N": 1358.606681140355,
+    "stiffness_min_N_m": 668225.808669892,
+    "areal_mass_cap_kg_m2": 2.7740005983563587,
+    "thickness_cap_m": 0.04174548583688419,
+    "face_modulus_Pa": 67716984679.92918,
+    "face_strength_Pa": 302131775.3908252,
+    "face_density_kg_m3": 3882.1325032393156,
+    "min_foil_thickness_m": 2.4285384005591152e-05,
+    "min_strut_diameter_m": 0.0015384621706942417
+   },
+   "compatible_models": [
+    "STR_LATTICE_TRUSS",
+    "STR_SANDWICH_HONEYCOMB"
+   ],
+   "feasible_models": [
+    "STR_SANDWICH_HONEYCOMB"
+   ],
+   "infeasible_models": [
+    "STR_LATTICE_TRUSS"
+   ],
+   "certificate": {
+    "STR_LATTICE_TRUSS": {
+     "min_margin": -0.18181147985236573,
+     "design": {
+      "face_thickness_m": 0.0001402921229296652,
+      "core_thickness_m": 0.04658360545161581,
+      "core_relative_density": 0.017599867759845244,
+      "strut_length_m": 0.019999444660827845,
+      "nodal_connectivity": 10.703221904443025
+     }
+    },
+    "STR_SANDWICH_HONEYCOMB": {
+     "min_margin": 0.02056943287004859,
+     "design": {
+      "face_thickness_m": 0.00023725900185782813,
+      "core_thickness_m": 0.040412273587598024,
+      "core_relative_density": 0.008077190122292355,
+      "cell_size_m": 0.01912519180297282
+     }
+    }
+   }
+  },
+  {
+   "id": "P-STR-02-V03",
+   "base": "P-STR-02",
+   "domain": "structures",
+   "title": "Satellite equipment mounting panel",
+   "statement": "A spacecraft equipment panel must be stiff and strong under launch-equivalent point loads with a strict areal-mass budget.",
+   "source": "ECSS-E-HB-32-24A Buckling of structures handbook; NASA SP-8007; Hexcel HexWeb design guide",
+   "env": {
+    "span_m": 0.8223644223446671,
+    "width_m": 0.39755787795053155,
+    "design_load_N": 2754.328628636093,
+    "stiffness_min_N_m": 456025.9864789995,
+    "areal_mass_cap_kg_m2": 3.1040821052969827,
+    "thickness_cap_m": 0.055601803094988286,
+    "face_modulus_Pa": 55492326206.78608,
+    "face_strength_Pa": 330007784.31721437,
+    "face_density_kg_m3": 3585.55467804484,
+    "min_foil_thickness_m": 2.2592785113260987e-05,
+    "min_strut_diameter_m": 0.0022813616776102648
+   },
+   "compatible_models": [
+    "STR_LATTICE_TRUSS",
+    "STR_SANDWICH_HONEYCOMB"
+   ],
+   "feasible_models": [
+    "STR_SANDWICH_HONEYCOMB"
+   ],
+   "infeasible_models": [
+    "STR_LATTICE_TRUSS"
+   ],
+   "certificate": {
+    "STR_LATTICE_TRUSS": {
+     "min_margin": -0.3367879134207692,
+     "design": {
+      "face_thickness_m": 0.0001930078324509289,
+      "core_thickness_m": 0.04072874111115769,
+      "core_relative_density": 0.02543013821874706,
+      "strut_length_m": 0.019999155828047736,
+      "nodal_connectivity": 11.920795880417298
+     }
+    },
+    "STR_SANDWICH_HONEYCOMB": {
+     "min_margin": 0.04830699726736721,
+     "design": {
+      "face_thickness_m": 0.0001864352594121646,
+      "core_thickness_m": 0.052542976252823795,
+      "core_relative_density": 0.011484453684461856,
+      "cell_size_m": 0.008068318106036821
+     }
+    }
+   }
+  },
+  {
+   "id": "P-STR-02-V04",
+   "base": "P-STR-02",
+   "domain": "structures",
+   "title": "Satellite equipment mounting panel",
+   "statement": "A spacecraft equipment panel must be stiff and strong under launch-equivalent point loads with a strict areal-mass budget.",
+   "source": "ECSS-E-HB-32-24A Buckling of structures handbook; NASA SP-8007; Hexcel HexWeb design guide",
+   "env": {
+    "span_m": 1.058264395700784,
+    "width_m": 0.5770268213030753,
+    "design_load_N": 2325.9393268191884,
+    "stiffness_min_N_m": 713341.7479206851,
+    "areal_mass_cap_kg_m2": 5.937341468937527,
+    "thickness_cap_m": 0.03377160486268136,
+    "face_modulus_Pa": 71709403253.66524,
+    "face_strength_Pa": 357115878.20333046,
+    "face_density_kg_m3": 2640.555100610513,
+    "min_foil_thickness_m": 2.009934409340845e-05,
+    "min_strut_diameter_m": 0.001555790773567967
+   },
+   "compatible_models": [
+    "STR_LATTICE_TRUSS",
+    "STR_SANDWICH_HONEYCOMB"
+   ],
+   "feasible_models": [
+    "STR_SANDWICH_HONEYCOMB"
+   ],
+   "infeasible_models": [
+    "STR_LATTICE_TRUSS"
+   ],
+   "certificate": {
+    "STR_LATTICE_TRUSS": {
+     "min_margin": -0.032897628580762624,
+     "design": {
+      "face_thickness_m": 0.0007364958536502804,
+      "core_thickness_m": 0.033409317622104466,
+      "core_relative_density": 0.02514661193092175,
+      "strut_length_m": 0.019999575317549787,
+      "nodal_connectivity": 10.923594232232087
+     }
+    },
+    "STR_SANDWICH_HONEYCOMB": {
+     "min_margin": 0.025864448296172918,
+     "design": {
+      "face_thickness_m": 0.0009179228760501627,
+      "core_thickness_m": 0.031062258733722117,
+      "core_relative_density": 0.011245152273624794,
+      "cell_size_m": 0.008732375802066752
+     }
+    }
+   }
+  },
+  {
+   "id": "P-STR-02-V05",
+   "base": "P-STR-02",
+   "domain": "structures",
+   "title": "Satellite equipment mounting panel",
+   "statement": "A spacecraft equipment panel must be stiff and strong under launch-equivalent point loads with a strict areal-mass budget.",
+   "source": "ECSS-E-HB-32-24A Buckling of structures handbook; NASA SP-8007; Hexcel HexWeb design guide",
+   "env": {
+    "span_m": 1.0044144512436093,
+    "width_m": 0.7986000753802217,
+    "design_load_N": 1390.7475002582453,
+    "stiffness_min_N_m": 709797.397711472,
+    "areal_mass_cap_kg_m2": 5.364937301585783,
+    "thickness_cap_m": 0.05008250179368379,
+    "face_modulus_Pa": 69694490568.5374,
+    "face_strength_Pa": 464750043.28359497,
+    "face_density_kg_m3": 2810.0350357819216,
+    "min_foil_thickness_m": 0.00042387315872892314,
+    "min_strut_diameter_m": 0.00025047134282828946
+   },
+   "compatible_models": [
+    "STR_LATTICE_TRUSS",
+    "STR_SANDWICH_HONEYCOMB"
+   ],
+   "feasible_models": [
+    "STR_LATTICE_TRUSS"
+   ],
+   "infeasible_models": [
+    "STR_SANDWICH_HONEYCOMB"
+   ],
+   "certificate": {
+    "STR_LATTICE_TRUSS": {
+     "min_margin": 0.2522156103357123,
+     "design": {
+      "face_thickness_m": 0.0005410533833283998,
+      "core_thickness_m": 0.03636858003249081,
+      "core_relative_density": 0.01000017869505138,
+      "strut_length_m": 0.013795323150660996,
+      "nodal_connectivity": 11.420871832145789
+     }
+    },
+    "STR_SANDWICH_HONEYCOMB": {
+     "min_margin": -0.035233434294426345,
+     "design": {
+      "face_thickness_m": 0.00020818397025934977,
+      "core_thickness_m": 0.04999700786622325,
+      "core_relative_density": 0.03271725724438243,
+      "cell_size_m": 0.024998345587901726
+     }
+    }
+   }
+  },
+  {
+   "id": "P-STR-02-V06",
+   "base": "P-STR-02",
+   "domain": "structures",
+   "title": "Satellite equipment mounting panel",
+   "statement": "A spacecraft equipment panel must be stiff and strong under launch-equivalent point loads with a strict areal-mass budget.",
+   "source": "ECSS-E-HB-32-24A Buckling of structures handbook; NASA SP-8007; Hexcel HexWeb design guide",
+   "env": {
+    "span_m": 0.7696974063756482,
+    "width_m": 0.39529754078770346,
+    "design_load_N": 1348.303493400383,
+    "stiffness_min_N_m": 420056.7012300148,
+    "areal_mass_cap_kg_m2": 3.6556535898847775,
+    "thickness_cap_m": 0.03009776478490714,
+    "face_modulus_Pa": 97558206649.98347,
+    "face_strength_Pa": 284864325.7312639,
+    "face_density_kg_m3": 3827.110581444663,
+    "min_foil_thickness_m": 3.668894837524981e-05,
+    "min_strut_diameter_m": 0.0026219729731525683
+   },
+   "compatible_models": [
+    "STR_LATTICE_TRUSS",
+    "STR_SANDWICH_HONEYCOMB"
+   ],
+   "feasible_models": [
+    "STR_SANDWICH_HONEYCOMB"
+   ],
+   "infeasible_models": [
+    "STR_LATTICE_TRUSS"
+   ],
+   "certificate": {
+    "STR_LATTICE_TRUSS": {
+     "min_margin": -0.25590566609585885,
+     "design": {
+      "face_thickness_m": 0.00019178963622696894,
+      "core_thickness_m": 0.030119720544473524,
+      "core_relative_density": 0.038835238096185075,
+      "strut_length_m": 0.01999995893311282,
+      "nodal_connectivity": 8.328369931908833
+     }
+    },
+    "STR_SANDWICH_HONEYCOMB": {
+     "min_margin": 0.09095876219534367,
+     "design": {
+      "face_thickness_m": 0.00032679081981756706,
+      "core_thickness_m": 0.026706518118292298,
+      "core_relative_density": 0.011482038613712109,
+      "cell_size_m": 0.007926454760962575
+     }
+    }
+   }
+  },
+  {
+   "id": "P-STR-02-V07",
+   "base": "P-STR-02",
+   "domain": "structures",
+   "title": "Satellite equipment mounting panel",
+   "statement": "A spacecraft equipment panel must be stiff and strong under launch-equivalent point loads with a strict areal-mass budget.",
+   "source": "ECSS-E-HB-32-24A Buckling of structures handbook; NASA SP-8007; Hexcel HexWeb design guide",
+   "env": {
+    "span_m": 0.7711658333000574,
+    "width_m": 0.5378035685218546,
+    "design_load_N": 2550.895280723438,
+    "stiffness_min_N_m": 617626.6953967068,
+    "areal_mass_cap_kg_m2": 3.189591218608488,
+    "thickness_cap_m": 0.05685477487594234,
+    "face_modulus_Pa": 80086534400.36623,
+    "face_strength_Pa": 257251656.2790798,
+    "face_density_kg_m3": 2234.658951260134,
+    "min_foil_thickness_m": 0.000279822534154687,
+    "min_strut_diameter_m": 0.0003114279191818611
+   },
+   "compatible_models": [
+    "STR_LATTICE_TRUSS",
+    "STR_SANDWICH_HONEYCOMB"
+   ],
+   "feasible_models": [
+    "STR_LATTICE_TRUSS"
+   ],
+   "infeasible_models": [
+    "STR_SANDWICH_HONEYCOMB"
+   ],
+   "certificate": {
+    "STR_LATTICE_TRUSS": {
+     "min_margin": 0.31214980865214725,
+     "design": {
+      "face_thickness_m": 0.00026037138957824354,
+      "core_thickness_m": 0.03858656945929873,
+      "core_relative_density": 0.010000165130245634,
+      "strut_length_m": 0.014257345437622602,
+      "nodal_connectivity": 11.45342618565006
+     }
+    },
+    "STR_SANDWICH_HONEYCOMB": {
+     "min_margin": -0.12268788960888,
+     "design": {
+      "face_thickness_m": 0.0002123443162507262,
+      "core_thickness_m": 0.03370772393558924,
+      "core_relative_density": 0.029134130154444646,
+      "cell_size_m": 0.016852857807235687
+     }
+    }
+   }
+  },
+  {
+   "id": "P-STR-02-V08",
+   "base": "P-STR-02",
+   "domain": "structures",
+   "title": "Satellite equipment mounting panel",
+   "statement": "A spacecraft equipment panel must be stiff and strong under launch-equivalent point loads with a strict areal-mass budget.",
+   "source": "ECSS-E-HB-32-24A Buckling of structures handbook; NASA SP-8007; Hexcel HexWeb design guide",
+   "env": {
+    "span_m": 1.1169467088442255,
+    "width_m": 0.45155814145430856,
+    "design_load_N": 2895.4814674301,
+    "stiffness_min_N_m": 389200.47337102477,
+    "areal_mass_cap_kg_m2": 3.9265242075155493,
+    "thickness_cap_m": 0.04287705693001647,
+    "face_modulus_Pa": 83267615176.34933,
+    "face_strength_Pa": 232973931.863209,
+    "face_density_kg_m3": 1786.2299127847848,
+    "min_foil_thickness_m": 2.7014977319466016e-05,
+    "min_strut_diameter_m": 0.0020382968038901435
+   },
+   "compatible_models": [
+    "STR_LATTICE_TRUSS",
+    "STR_SANDWICH_HONEYCOMB"
+   ],
+   "feasible_models": [
+    "STR_SANDWICH_HONEYCOMB"
+   ],
+   "infeasible_models": [
+    "STR_LATTICE_TRUSS"
+   ],
+   "certificate": {
+    "STR_LATTICE_TRUSS": {
+     "min_margin": -0.1563850767821088,
+     "design": {
+      "face_thickness_m": 0.0004311043808982968,
+      "core_thickness_m": 0.03421508116593293,
+      "core_relative_density": 0.03284312787416224,
+      "strut_length_m": 0.01999962519375981,
+      "nodal_connectivity": 10.035370500128474
+     }
+    },
+    "STR_SANDWICH_HONEYCOMB": {
+     "min_margin": 0.15870372564711976,
+     "design": {
+      "face_thickness_m": 0.0005788336034965659,
+      "core_thickness_m": 0.03491464104344607,
+      "core_relative_density": 0.013203945373042963,
+      "cell_size_m": 0.01607913443869019
+     }
+    }
+   }
+  },
+  {
+   "id": "P-STR-02-V09",
+   "base": "P-STR-02",
+   "domain": "structures",
+   "title": "Satellite equipment mounting panel",
+   "statement": "A spacecraft equipment panel must be stiff and strong under launch-equivalent point loads with a strict areal-mass budget.",
+   "source": "ECSS-E-HB-32-24A Buckling of structures handbook; NASA SP-8007; Hexcel HexWeb design guide",
+   "env": {
+    "span_m": 1.3444880606554512,
+    "width_m": 0.5687012523457126,
+    "design_load_N": 2751.8402883535587,
+    "stiffness_min_N_m": 385106.7902173097,
+    "areal_mass_cap_kg_m2": 3.9863528838157025,
+    "thickness_cap_m": 0.06191292970590495,
+    "face_modulus_Pa": 53680807189.063866,
+    "face_strength_Pa": 329873535.6552987,
+    "face_density_kg_m3": 2780.6924798179703,
+    "min_foil_thickness_m": 0.00019899675976853653,
+    "min_strut_diameter_m": 0.00024290282090520622
+   },
+   "compatible_models": [
+    "STR_LATTICE_TRUSS",
+    "STR_SANDWICH_HONEYCOMB"
+   ],
+   "feasible_models": [
+    "STR_LATTICE_TRUSS"
+   ],
+   "infeasible_models": [
+    "STR_SANDWICH_HONEYCOMB"
+   ],
+   "certificate": {
+    "STR_LATTICE_TRUSS": {
+     "min_margin": 0.0442715882150301,
+     "design": {
+      "face_thickness_m": 0.00040485582689504286,
+      "core_thickness_m": 0.05836223432298893,
+      "core_relative_density": 0.010000161697442247,
+      "strut_length_m": 0.01506104030926245,
+      "nodal_connectivity": 10.705266388638904
+     }
+    },
+    "STR_SANDWICH_HONEYCOMB": {
+     "min_margin": -0.06250799677015471,
+     "design": {
+      "face_thickness_m": 0.0003198595638321214,
+      "core_thickness_m": 0.06141878140856166,
+      "core_relative_density": 0.014924877352585068,
+      "cell_size_m": 0.02499990624640593
+     }
+    }
+   }
+  },
+  {
+   "id": "P-STR-02-V10",
+   "base": "P-STR-02",
+   "domain": "structures",
+   "title": "Satellite equipment mounting panel",
+   "statement": "A spacecraft equipment panel must be stiff and strong under launch-equivalent point loads with a strict areal-mass budget.",
+   "source": "ECSS-E-HB-32-24A Buckling of structures handbook; NASA SP-8007; Hexcel HexWeb design guide",
+   "env": {
+    "span_m": 0.6570164296077455,
+    "width_m": 0.6122065203564491,
+    "design_load_N": 1427.8232034273071,
+    "stiffness_min_N_m": 319195.5504858827,
+    "areal_mass_cap_kg_m2": 4.081692489416177,
+    "thickness_cap_m": 0.05990700694932212,
+    "face_modulus_Pa": 92869971743.49542,
+    "face_strength_Pa": 451683933.359596,
+    "face_density_kg_m3": 3605.15967726559,
+    "min_foil_thickness_m": 0.00033732354323335207,
+    "min_strut_diameter_m": 0.000387978878895562
+   },
+   "compatible_models": [
+    "STR_LATTICE_TRUSS",
+    "STR_SANDWICH_HONEYCOMB"
+   ],
+   "feasible_models": [
+    "STR_LATTICE_TRUSS"
+   ],
+   "infeasible_models": [
+    "STR_SANDWICH_HONEYCOMB"
+   ],
+   "certificate": {
+    "STR_LATTICE_TRUSS": {
+     "min_margin": 0.5537769744329589,
+     "design": {
+      "face_thickness_m": 0.00015476502367702238,
+      "core_thickness_m": 0.026420556411572878,
+      "core_relative_density": 0.010000156929356525,
+      "strut_length_m": 0.014091433418320087,
+      "nodal_connectivity": 11.946436059071296
+     }
+    },
+    "STR_SANDWICH_HONEYCOMB": {
+     "min_margin": -0.06433502129673514,
+     "design": {
+      "face_thickness_m": 0.00013308083415152703,
+      "core_thickness_m": 0.02158750655043769,
+      "core_relative_density": 0.058493015590199406,
+      "cell_size_m": 0.0107917782220969
+     }
+    }
+   }
+  },
+  {
+   "id": "P-STR-02-V11",
+   "base": "P-STR-02",
+   "domain": "structures",
+   "title": "Satellite equipment mounting panel",
+   "statement": "A spacecraft equipment panel must be stiff and strong under launch-equivalent point loads with a strict areal-mass budget.",
+   "source": "ECSS-E-HB-32-24A Buckling of structures handbook; NASA SP-8007; Hexcel HexWeb design guide",
+   "env": {
+    "span_m": 0.9148092090901219,
+    "width_m": 0.6122672298406818,
+    "design_load_N": 2596.072130087636,
+    "stiffness_min_N_m": 480463.43038657063,
+    "areal_mass_cap_kg_m2": 3.4298733363893494,
+    "thickness_cap_m": 0.04910883783146201,
+    "face_modulus_Pa": 58315295252.68344,
+    "face_strength_Pa": 441515342.79007125,
+    "face_density_kg_m3": 3148.2205947129523,
+    "min_foil_thickness_m": 0.00022835196681022718,
+    "min_strut_diameter_m": 0.0004438957983144406
+   },
+   "compatible_models": [
+    "STR_LATTICE_TRUSS",
+    "STR_SANDWICH_HONEYCOMB"
+   ],
+   "feasible_models": [
+    "STR_LATTICE_TRUSS"
+   ],
+   "infeasible_models": [
+    "STR_SANDWICH_HONEYCOMB"
+   ],
+   "certificate": {
+    "STR_LATTICE_TRUSS": {
+     "min_margin": 0.1379917674688567,
+     "design": {
+      "face_thickness_m": 0.0002925311515872532,
+      "core_thickness_m": 0.04174693515898337,
+      "core_relative_density": 0.010000100171786395,
+      "strut_length_m": 0.012314813787019551,
+      "nodal_connectivity": 10.4852505791692
+     }
+    },
+    "STR_SANDWICH_HONEYCOMB": {
+     "min_margin": -0.10515713801284383,
+     "design": {
+      "face_thickness_m": 0.0002539284787679315,
+      "core_thickness_m": 0.03895247786838583,
+      "core_relative_density": 0.020988273718209077,
+      "cell_size_m": 0.019474425038222897
+     }
+    }
+   }
+  },
+  {
+   "id": "P-STR-02-V12",
+   "base": "P-STR-02",
+   "domain": "structures",
+   "title": "Satellite equipment mounting panel",
+   "statement": "A spacecraft equipment panel must be stiff and strong under launch-equivalent point loads with a strict areal-mass budget.",
+   "source": "ECSS-E-HB-32-24A Buckling of structures handbook; NASA SP-8007; Hexcel HexWeb design guide",
+   "env": {
+    "span_m": 0.6876885426763768,
+    "width_m": 0.4591007763309094,
+    "design_load_N": 2824.7266032242865,
+    "stiffness_min_N_m": 439796.0177572312,
+    "areal_mass_cap_kg_m2": 3.434569707189111,
+    "thickness_cap_m": 0.03392416003602698,
+    "face_modulus_Pa": 57040209650.853455,
+    "face_strength_Pa": 375970683.11128515,
+    "face_density_kg_m3": 2730.074579534771,
+    "min_foil_thickness_m": 0.00021253870823229368,
+    "min_strut_diameter_m": 0.00023428385765720484
+   },
+   "compatible_models": [
+    "STR_LATTICE_TRUSS",
+    "STR_SANDWICH_HONEYCOMB"
+   ],
+   "feasible_models": [
+    "STR_LATTICE_TRUSS"
+   ],
+   "infeasible_models": [
+    "STR_SANDWICH_HONEYCOMB"
+   ],
+   "certificate": {
+    "STR_LATTICE_TRUSS": {
+     "min_margin": 0.1776565978398545,
+     "design": {
+      "face_thickness_m": 0.0003846153020699638,
+      "core_thickness_m": 0.027128052973169253,
+      "core_relative_density": 0.010000222369520598,
+      "strut_length_m": 0.01837553940793678,
+      "nodal_connectivity": 10.219882935566348
+     }
+    },
+    "STR_SANDWICH_HONEYCOMB": {
+     "min_margin": -0.0337811808840701,
+     "design": {
+      "face_thickness_m": 0.00024700339688920215,
+      "core_thickness_m": 0.029811784189164192,
+      "core_relative_density": 0.02755994878660098,
+      "cell_size_m": 0.01490396244563169
+     }
+    }
+   }
+  },
+  {
+   "id": "P-STR-02-V13",
+   "base": "P-STR-02",
+   "domain": "structures",
+   "title": "Satellite equipment mounting panel",
+   "statement": "A spacecraft equipment panel must be stiff and strong under launch-equivalent point loads with a strict areal-mass budget.",
+   "source": "ECSS-E-HB-32-24A Buckling of structures handbook; NASA SP-8007; Hexcel HexWeb design guide",
+   "env": {
+    "span_m": 0.8843781742497643,
+    "width_m": 0.49690985050185216,
+    "design_load_N": 2832.2789183113123,
+    "stiffness_min_N_m": 637064.7182703626,
+    "areal_mass_cap_kg_m2": 3.424771954949735,
+    "thickness_cap_m": 0.06335986499175662,
+    "face_modulus_Pa": 51789615368.31531,
+    "face_strength_Pa": 255984420.27851933,
+    "face_density_kg_m3": 2577.7503708711724,
+    "min_foil_thickness_m": 3.56363034174419e-05,
+    "min_strut_diameter_m": 0.0012246198832725993
+   },
+   "compatible_models": [
+    "STR_LATTICE_TRUSS",
+    "STR_SANDWICH_HONEYCOMB"
+   ],
+   "feasible_models": [
+    "STR_SANDWICH_HONEYCOMB"
+   ],
+   "infeasible_models": [
+    "STR_LATTICE_TRUSS"
+   ],
+   "certificate": {
+    "STR_LATTICE_TRUSS": {
+     "min_margin": -0.028531661246767055,
+     "design": {
+      "face_thickness_m": 0.00022933605568211144,
+      "core_thickness_m": 0.055751309238874905,
+      "core_relative_density": 0.015720859428873336,
+      "strut_length_m": 0.019999773124036804,
+      "nodal_connectivity": 10.655592737076779
+     }
+    },
+    "STR_SANDWICH_HONEYCOMB": {
+     "min_margin": 0.12260090888670543,
+     "design": {
+      "face_thickness_m": 0.00027280883669347496,
+      "core_thickness_m": 0.05504626884588704,
+      "core_relative_density": 0.010835020980471061,
+      "cell_size_m": 0.01480913844127375
+     }
+    }
+   }
+  },
+  {
+   "id": "P-STR-02-V14",
+   "base": "P-STR-02",
+   "domain": "structures",
+   "title": "Satellite equipment mounting panel",
+   "statement": "A spacecraft equipment panel must be stiff and strong under launch-equivalent point loads with a strict areal-mass budget.",
+   "source": "ECSS-E-HB-32-24A Buckling of structures handbook; NASA SP-8007; Hexcel HexWeb design guide",
+   "env": {
+    "span_m": 0.7219664860820959,
+    "width_m": 0.399988163021278,
+    "design_load_N": 2387.2526561560558,
+    "stiffness_min_N_m": 316436.6862857205,
+    "areal_mass_cap_kg_m2": 2.606223587512594,
+    "thickness_cap_m": 0.05934350668843236,
+    "face_modulus_Pa": 60000943426.391365,
+    "face_strength_Pa": 240763370.6347629,
+    "face_density_kg_m3": 2638.4522664802626,
+    "min_foil_thickness_m": 0.00033330830395331303,
+    "min_strut_diameter_m": 0.0002130289768249756
+   },
+   "compatible_models": [
+    "STR_LATTICE_TRUSS",
+    "STR_SANDWICH_HONEYCOMB"
+   ],
+   "feasible_models": [
+    "STR_LATTICE_TRUSS"
+   ],
+   "infeasible_models": [
+    "STR_SANDWICH_HONEYCOMB"
+   ],
+   "certificate": {
+    "STR_LATTICE_TRUSS": {
+     "min_margin": 0.26293856833985213,
+     "design": {
+      "face_thickness_m": 0.00014418193220872596,
+      "core_thickness_m": 0.04344987971387075,
+      "core_relative_density": 0.010000006970318767,
+      "strut_length_m": 0.015686915469766347,
+      "nodal_connectivity": 10.463142164405621
+     }
+    },
+    "STR_SANDWICH_HONEYCOMB": {
+     "min_margin": -0.3325250529269966,
+     "design": {
+      "face_thickness_m": 0.0002059822981859223,
+      "core_thickness_m": 0.025859078911460685,
+      "core_relative_density": 0.03442066773669029,
+      "cell_size_m": 0.012926823165785696
+     }
+    }
+   }
+  },
+  {
+   "id": "P-STR-02-V15",
+   "base": "P-STR-02",
+   "domain": "structures",
+   "title": "Satellite equipment mounting panel",
+   "statement": "A spacecraft equipment panel must be stiff and strong under launch-equivalent point loads with a strict areal-mass budget.",
+   "source": "ECSS-E-HB-32-24A Buckling of structures handbook; NASA SP-8007; Hexcel HexWeb design guide",
+   "env": {
+    "span_m": 0.7818944818525562,
+    "width_m": 0.405643466498511,
+    "design_load_N": 2940.030655441696,
+    "stiffness_min_N_m": 451465.0411142382,
+    "areal_mass_cap_kg_m2": 5.724832635925478,
+    "thickness_cap_m": 0.0404115820559848,
+    "face_modulus_Pa": 55862885917.37405,
+    "face_strength_Pa": 435016279.1805316,
+    "face_density_kg_m3": 2852.955363750734,
+    "min_foil_thickness_m": 0.00042019337745464276,
+    "min_strut_diameter_m": 0.00023179516290066954
+   },
+   "compatible_models": [
+    "STR_LATTICE_TRUSS",
+    "STR_SANDWICH_HONEYCOMB"
+   ],
+   "feasible_models": [
+    "STR_LATTICE_TRUSS"
+   ],
+   "infeasible_models": [
+    "STR_SANDWICH_HONEYCOMB"
+   ],
+   "certificate": {
+    "STR_LATTICE_TRUSS": {
+     "min_margin": 0.24665814212518333,
+     "design": {
+      "face_thickness_m": 0.0006191523211555314,
+      "core_thickness_m": 0.029205431663405133,
+      "core_relative_density": 0.01000066724867876,
+      "strut_length_m": 0.008961912657079837,
+      "nodal_connectivity": 10.878817133467289
+     }
+    },
+    "STR_SANDWICH_HONEYCOMB": {
+     "min_margin": -0.043115947971469996,
+     "design": {
+      "face_thickness_m": 0.00029103829021869936,
+      "core_thickness_m": 0.036015699744361904,
+      "core_relative_density": 0.0446620530949894,
+      "cell_size_m": 0.018005278028719228
+     }
+    }
+   }
+  },
+  {
+   "id": "P-STR-02-V16",
+   "base": "P-STR-02",
+   "domain": "structures",
+   "title": "Satellite equipment mounting panel",
+   "statement": "A spacecraft equipment panel must be stiff and strong under launch-equivalent point loads with a strict areal-mass budget.",
+   "source": "ECSS-E-HB-32-24A Buckling of structures handbook; NASA SP-8007; Hexcel HexWeb design guide",
+   "env": {
+    "span_m": 0.8666043058428108,
+    "width_m": 0.7358668238850838,
+    "design_load_N": 1763.9305984011462,
+    "stiffness_min_N_m": 350763.2182520228,
+    "areal_mass_cap_kg_m2": 2.944935732856803,
+    "thickness_cap_m": 0.038341611907504534,
+    "face_modulus_Pa": 100389637369.8519,
+    "face_strength_Pa": 463494725.3017198,
+    "face_density_kg_m3": 3592.0050767122857,
+    "min_foil_thickness_m": 1.6495000074770682e-05,
+    "min_strut_diameter_m": 0.0016333161725073948
+   },
+   "compatible_models": [
+    "STR_LATTICE_TRUSS",
+    "STR_SANDWICH_HONEYCOMB"
+   ],
+   "feasible_models": [
+    "STR_SANDWICH_HONEYCOMB"
+   ],
+   "infeasible_models": [
+    "STR_LATTICE_TRUSS"
+   ],
+   "certificate": {
+    "STR_LATTICE_TRUSS": {
+     "min_margin": -0.05335433142856602,
+     "design": {
+      "face_thickness_m": 0.0001455098935207441,
+      "core_thickness_m": 0.029008769727965428,
+      "core_relative_density": 0.026553693605344326,
+      "strut_length_m": 0.0199998933505006,
+      "nodal_connectivity": 10.643084474951248
+     }
+    },
+    "STR_SANDWICH_HONEYCOMB": {
+     "min_margin": 0.24276719747436712,
+     "design": {
+      "face_thickness_m": 0.00019894246217834878,
+      "core_thickness_m": 0.02863562313796414,
+      "core_relative_density": 0.01043471093356494,
+      "cell_size_m": 0.00816567587410776
+     }
+    }
+   }
+  },
+  {
+   "id": "P-STR-02-V17",
+   "base": "P-STR-02",
+   "domain": "structures",
+   "title": "Satellite equipment mounting panel",
+   "statement": "A spacecraft equipment panel must be stiff and strong under launch-equivalent point loads with a strict areal-mass budget.",
+   "source": "ECSS-E-HB-32-24A Buckling of structures handbook; NASA SP-8007; Hexcel HexWeb design guide",
+   "env": {
+    "span_m": 0.9594179319417295,
+    "width_m": 0.5404766329987636,
+    "design_load_N": 3149.8208019091594,
+    "stiffness_min_N_m": 371492.62859062676,
+    "areal_mass_cap_kg_m2": 2.9302834443996653,
+    "thickness_cap_m": 0.040556198490752766,
+    "face_modulus_Pa": 49344308217.26345,
+    "face_strength_Pa": 435999770.3750905,
+    "face_density_kg_m3": 1989.5879251986585,
+    "min_foil_thickness_m": 0.00047607999593796835,
+    "min_strut_diameter_m": 0.0002531963843737608
+   },
+   "compatible_models": [
+    "STR_LATTICE_TRUSS",
+    "STR_SANDWICH_HONEYCOMB"
+   ],
+   "feasible_models": [
+    "STR_LATTICE_TRUSS"
+   ],
+   "infeasible_models": [
+    "STR_SANDWICH_HONEYCOMB"
+   ],
+   "certificate": {
+    "STR_LATTICE_TRUSS": {
+     "min_margin": 0.08130210325294214,
+     "design": {
+      "face_thickness_m": 0.00043230914080543645,
+      "core_thickness_m": 0.0363942759718999,
+      "core_relative_density": 0.010000118513632618,
+      "strut_length_m": 0.013117906269434553,
+      "nodal_connectivity": 10.919559444068927
+     }
+    },
+    "STR_SANDWICH_HONEYCOMB": {
+     "min_margin": -0.39732558548822,
+     "design": {
+      "face_thickness_m": 0.0002555479423433828,
+      "core_thickness_m": 0.0346497223403954,
+      "core_relative_density": 0.03314155924587483,
+      "cell_size_m": 0.017314890387868466
+     }
+    }
+   }
+  },
+  {
+   "id": "P-STR-02-V18",
+   "base": "P-STR-02",
+   "domain": "structures",
+   "title": "Satellite equipment mounting panel",
+   "statement": "A spacecraft equipment panel must be stiff and strong under launch-equivalent point loads with a strict areal-mass budget.",
+   "source": "ECSS-E-HB-32-24A Buckling of structures handbook; NASA SP-8007; Hexcel HexWeb design guide",
+   "env": {
+    "span_m": 0.6609381252242638,
+    "width_m": 0.7425917141817177,
+    "design_load_N": 1561.0801317091584,
+    "stiffness_min_N_m": 386573.9515802485,
+    "areal_mass_cap_kg_m2": 2.647349317775031,
+    "thickness_cap_m": 0.031069758994246056,
+    "face_modulus_Pa": 56238334060.36031,
+    "face_strength_Pa": 352400531.0635331,
+    "face_density_kg_m3": 2729.4332195958164,
+    "min_foil_thickness_m": 2.218494836135103e-05,
+    "min_strut_diameter_m": 0.001956893963648487
+   },
+   "compatible_models": [
+    "STR_LATTICE_TRUSS",
+    "STR_SANDWICH_HONEYCOMB"
+   ],
+   "feasible_models": [
+    "STR_SANDWICH_HONEYCOMB"
+   ],
+   "infeasible_models": [
+    "STR_LATTICE_TRUSS"
+   ],
+   "certificate": {
+    "STR_LATTICE_TRUSS": {
+     "min_margin": -0.12239941425259451,
+     "design": {
+      "face_thickness_m": 0.00017840738185571936,
+      "core_thickness_m": 0.02485594024398947,
+      "core_relative_density": 0.030094941676518466,
+      "strut_length_m": 0.01999877188866512,
+      "nodal_connectivity": 8.729417334280376
+     }
+    },
+    "STR_SANDWICH_HONEYCOMB": {
+     "min_margin": 0.22897841673125294,
+     "design": {
+      "face_thickness_m": 0.00025161217477845746,
+      "core_thickness_m": 0.023452221758848524,
+      "core_relative_density": 0.010622521020329243,
+      "cell_size_m": 0.006251880451484724
+     }
+    }
+   }
+  },
+  {
+   "id": "P-STR-02-V19",
+   "base": "P-STR-02",
+   "domain": "structures",
+   "title": "Satellite equipment mounting panel",
+   "statement": "A spacecraft equipment panel must be stiff and strong under launch-equivalent point loads with a strict areal-mass budget.",
+   "source": "ECSS-E-HB-32-24A Buckling of structures handbook; NASA SP-8007; Hexcel HexWeb design guide",
+   "env": {
+    "span_m": 0.6874507942324057,
+    "width_m": 0.3804041958938859,
+    "design_load_N": 2251.177658279459,
+    "stiffness_min_N_m": 360072.05292686186,
+    "areal_mass_cap_kg_m2": 2.9856043901949674,
+    "thickness_cap_m": 0.0444205829431282,
+    "face_modulus_Pa": 108477024034.74939,
+    "face_strength_Pa": 422099997.35138196,
+    "face_density_kg_m3": 2678.1557988146465,
+    "min_foil_thickness_m": 1.5957419590069852e-05,
+    "min_strut_diameter_m": 0.0022471484656766795
+   },
+   "compatible_models": [
+    "STR_LATTICE_TRUSS",
+    "STR_SANDWICH_HONEYCOMB"
+   ],
+   "feasible_models": [
+    "STR_SANDWICH_HONEYCOMB"
+   ],
+   "infeasible_models": [
+    "STR_LATTICE_TRUSS"
+   ],
+   "certificate": {
+    "STR_LATTICE_TRUSS": {
+     "min_margin": -0.15552376439749704,
+     "design": {
+      "face_thickness_m": 0.00021687497021791798,
+      "core_thickness_m": 0.02142518196186577,
+      "core_relative_density": 0.03999986695071488,
+      "strut_length_m": 0.019999648415047415,
+      "nodal_connectivity": 10.1271409371011
+     }
+    },
+    "STR_SANDWICH_HONEYCOMB": {
+     "min_margin": 0.30790077389316256,
+     "design": {
+      "face_thickness_m": 0.00017179493322759615,
+      "core_thickness_m": 0.03039986121169842,
+      "core_relative_density": 0.014068050535124714,
+      "cell_size_m": 0.006536724941774583
+     }
+    }
+   }
+  },
+  {
+   "id": "P-STR-02-V20",
+   "base": "P-STR-02",
+   "domain": "structures",
+   "title": "Satellite equipment mounting panel",
+   "statement": "A spacecraft equipment panel must be stiff and strong under launch-equivalent point loads with a strict areal-mass budget.",
+   "source": "ECSS-E-HB-32-24A Buckling of structures handbook; NASA SP-8007; Hexcel HexWeb design guide",
+   "env": {
+    "span_m": 1.2298172896295443,
+    "width_m": 0.5816132867626607,
+    "design_load_N": 2189.3600079129333,
+    "stiffness_min_N_m": 407159.25290829735,
+    "areal_mass_cap_kg_m2": 5.040833796075046,
+    "thickness_cap_m": 0.04976374385794216,
+    "face_modulus_Pa": 52130380677.57903,
+    "face_strength_Pa": 304072980.1000691,
+    "face_density_kg_m3": 2044.853361788788,
+    "min_foil_thickness_m": 1.7610508771301014e-05,
+    "min_strut_diameter_m": 0.0017013811186766634
+   },
+   "compatible_models": [
+    "STR_LATTICE_TRUSS",
+    "STR_SANDWICH_HONEYCOMB"
+   ],
+   "feasible_models": [
+    "STR_SANDWICH_HONEYCOMB"
+   ],
+   "infeasible_models": [
+    "STR_LATTICE_TRUSS"
+   ],
+   "certificate": {
+    "STR_LATTICE_TRUSS": {
+     "min_margin": -0.062089740352249914,
+     "design": {
+      "face_thickness_m": 0.00044003248573256884,
+      "core_thickness_m": 0.047065075937495184,
+      "core_relative_density": 0.02828339860325505,
+      "strut_length_m": 0.019999978720911044,
+      "nodal_connectivity": 11.031152998405766
+     }
+    },
+    "STR_SANDWICH_HONEYCOMB": {
+     "min_margin": 0.1622023528398452,
+     "design": {
+      "face_thickness_m": 0.0007547625439400056,
+      "core_thickness_m": 0.040182419854792054,
+      "core_relative_density": 0.010553004065332128,
+      "cell_size_m": 0.014889925175781969
+     }
+    }
+   }
+  },
+  {
+   "id": "P-STR-03-V01",
+   "base": "P-STR-03",
+   "domain": "structures",
+   "title": "Aircraft cabin floor panel",
+   "statement": "A passenger-cabin floor panel must survive concentrated heel loads and meet deflection limits at minimum weight within a ~10 mm build height.",
+   "source": "Airbus AITM / Boeing BMS 4-20 floor panel specs (heel load, flexure); ASTM C393",
+   "env": {
+    "span_m": 0.3854395489015702,
+    "width_m": 0.31793638625772497,
+    "design_load_N": 5650.721272432576,
+    "stiffness_min_N_m": 448260.5867579583,
+    "areal_mass_cap_kg_m2": 3.1306294114594033,
+    "thickness_cap_m": 0.01431600884640143,
+    "face_modulus_Pa": 55595808835.24374,
+    "face_strength_Pa": 407192754.58173376,
+    "face_density_kg_m3": 1231.7525992435346,
+    "min_foil_thickness_m": 0.00026633796408426723,
+    "min_strut_diameter_m": 0.00025250283044683553
+   },
+   "compatible_models": [
+    "STR_LATTICE_TRUSS",
+    "STR_SANDWICH_HONEYCOMB"
+   ],
+   "feasible_models": [
+    "STR_LATTICE_TRUSS"
+   ],
+   "infeasible_models": [
+    "STR_SANDWICH_HONEYCOMB"
+   ],
+   "certificate": {
+    "STR_LATTICE_TRUSS": {
+     "min_margin": 0.23456308828861763,
+     "design": {
+      "face_thickness_m": 0.0008327507974188108,
+      "core_thickness_m": 0.009292500004584718,
+      "core_relative_density": 0.013897038735369335,
+      "strut_length_m": 0.011915264375146565,
+      "nodal_connectivity": 11.5356651836438
+     }
+    },
+    "STR_SANDWICH_HONEYCOMB": {
+     "min_margin": -0.06265681291121593,
+     "design": {
+      "face_thickness_m": 0.0002638891509282958,
+      "core_thickness_m": 0.014682102307875483,
+      "core_relative_density": 0.06802607634880348,
+      "cell_size_m": 0.007340760525243229
+     }
+    }
+   }
+  },
+  {
+   "id": "P-STR-03-V02",
+   "base": "P-STR-03",
+   "domain": "structures",
+   "title": "Aircraft cabin floor panel",
+   "statement": "A passenger-cabin floor panel must survive concentrated heel loads and meet deflection limits at minimum weight within a ~10 mm build height.",
+   "source": "Airbus AITM / Boeing BMS 4-20 floor panel specs (heel load, flexure); ASTM C393",
+   "env": {
+    "span_m": 0.5447740726303354,
+    "width_m": 0.3428904158736473,
+    "design_load_N": 4180.028857478571,
+    "stiffness_min_N_m": 252255.67937119343,
+    "areal_mass_cap_kg_m2": 3.720500825841245,
+    "thickness_cap_m": 0.019718571799358795,
+    "face_modulus_Pa": 85997295891.03365,
+    "face_strength_Pa": 946614987.7319272,
+    "face_density_kg_m3": 2222.6166205367626,
+    "min_foil_thickness_m": 0.00042588684687589726,
+    "min_strut_diameter_m": 0.00022791037020700994
+   },
+   "compatible_models": [
+    "STR_LATTICE_TRUSS",
+    "STR_SANDWICH_HONEYCOMB"
+   ],
+   "feasible_models": [
+    "STR_LATTICE_TRUSS"
+   ],
+   "infeasible_models": [
+    "STR_SANDWICH_HONEYCOMB"
+   ],
+   "certificate": {
+    "STR_LATTICE_TRUSS": {
+     "min_margin": 0.31289299970799145,
+     "design": {
+      "face_thickness_m": 0.0004996505836885343,
+      "core_thickness_m": 0.012549454940748285,
+      "core_relative_density": 0.010007254305483868,
+      "strut_length_m": 0.010082437033104467,
+      "nodal_connectivity": 10.36929569897739
+     }
+    },
+    "STR_SANDWICH_HONEYCOMB": {
+     "min_margin": -0.20346438022101446,
+     "design": {
+      "face_thickness_m": 0.00018893050343923179,
+      "core_thickness_m": 0.015472127508071143,
+      "core_relative_density": 0.08770674834726871,
+      "cell_size_m": 0.007735642921998142
+     }
+    }
+   }
+  },
+  {
+   "id": "P-STR-03-V03",
+   "base": "P-STR-03",
+   "domain": "structures",
+   "title": "Aircraft cabin floor panel",
+   "statement": "A passenger-cabin floor panel must survive concentrated heel loads and meet deflection limits at minimum weight within a ~10 mm build height.",
+   "source": "Airbus AITM / Boeing BMS 4-20 floor panel specs (heel load, flexure); ASTM C393",
+   "env": {
+    "span_m": 0.43195412533542044,
+    "width_m": 0.29025215377924757,
+    "design_load_N": 4150.337123141745,
+    "stiffness_min_N_m": 549087.1944510378,
+    "areal_mass_cap_kg_m2": 2.6548509283648167,
+    "thickness_cap_m": 0.0165594657074293,
+    "face_modulus_Pa": 52428271686.78693,
+    "face_strength_Pa": 796139774.9770184,
+    "face_density_kg_m3": 1467.2924816812158,
+    "min_foil_thickness_m": 0.00039158930121394134,
+    "min_strut_diameter_m": 0.00020298780814861965
+   },
+   "compatible_models": [
+    "STR_LATTICE_TRUSS",
+    "STR_SANDWICH_HONEYCOMB"
+   ],
+   "feasible_models": [
+    "STR_LATTICE_TRUSS"
+   ],
+   "infeasible_models": [
+    "STR_SANDWICH_HONEYCOMB"
+   ],
+   "certificate": {
+    "STR_LATTICE_TRUSS": {
+     "min_margin": 0.06929633736553761,
+     "design": {
+      "face_thickness_m": 0.0007055012962865106,
+      "core_thickness_m": 0.01400091136222742,
+      "core_relative_density": 0.010714090204720758,
+      "strut_length_m": 0.011785396387629252,
+      "nodal_connectivity": 10.022446276118519
+     }
+    },
+    "STR_SANDWICH_HONEYCOMB": {
+     "min_margin": -0.32011562667595594,
+     "design": {
+      "face_thickness_m": 0.00022121155928233672,
+      "core_thickness_m": 0.019194412941947774,
+      "core_relative_density": 0.05549229192691854,
+      "cell_size_m": 0.00959540279961274
+     }
+    }
+   }
+  },
+  {
+   "id": "P-STR-03-V04",
+   "base": "P-STR-03",
+   "domain": "structures",
+   "title": "Aircraft cabin floor panel",
+   "statement": "A passenger-cabin floor panel must survive concentrated heel loads and meet deflection limits at minimum weight within a ~10 mm build height.",
+   "source": "Airbus AITM / Boeing BMS 4-20 floor panel specs (heel load, flexure); ASTM C393",
+   "env": {
+    "span_m": 0.5198790344482561,
+    "width_m": 0.3461837590660262,
+    "design_load_N": 2852.224397664533,
+    "stiffness_min_N_m": 442801.6958314525,
+    "areal_mass_cap_kg_m2": 3.138503095254847,
+    "thickness_cap_m": 0.016904451180109827,
+    "face_modulus_Pa": 75588535565.6896,
+    "face_strength_Pa": 447236168.7533345,
+    "face_density_kg_m3": 2426.2835026830253,
+    "min_foil_thickness_m": 0.0003891782267402597,
+    "min_strut_diameter_m": 0.0002667366327773099
+   },
+   "compatible_models": [
+    "STR_LATTICE_TRUSS",
+    "STR_SANDWICH_HONEYCOMB"
+   ],
+   "feasible_models": [
+    "STR_LATTICE_TRUSS"
+   ],
+   "infeasible_models": [
+    "STR_SANDWICH_HONEYCOMB"
+   ],
+   "certificate": {
+    "STR_LATTICE_TRUSS": {
+     "min_margin": 0.06738040604772208,
+     "design": {
+      "face_thickness_m": 0.0005219913243918706,
+      "core_thickness_m": 0.014721439746796391,
+      "core_relative_density": 0.010024509176767662,
+      "strut_length_m": 0.012813598463154337,
+      "nodal_connectivity": 11.434119875517869
+     }
+    },
+    "STR_SANDWICH_HONEYCOMB": {
+     "min_margin": -0.2614243999449727,
+     "design": {
+      "face_thickness_m": 0.00018082817720709046,
+      "core_thickness_m": 0.020021986611220576,
+      "core_relative_density": 0.05742595201197308,
+      "cell_size_m": 0.010010719274905855
+     }
+    }
+   }
+  },
+  {
+   "id": "P-STR-03-V05",
+   "base": "P-STR-03",
+   "domain": "structures",
+   "title": "Aircraft cabin floor panel",
+   "statement": "A passenger-cabin floor panel must survive concentrated heel loads and meet deflection limits at minimum weight within a ~10 mm build height.",
+   "source": "Airbus AITM / Boeing BMS 4-20 floor panel specs (heel load, flexure); ASTM C393",
+   "env": {
+    "span_m": 0.6434375860274641,
+    "width_m": 0.25931956680732526,
+    "design_load_N": 3675.7838746799225,
+    "stiffness_min_N_m": 275872.5381549087,
+    "areal_mass_cap_kg_m2": 3.715687168226499,
+    "thickness_cap_m": 0.01699454891111328,
+    "face_modulus_Pa": 56236364372.864006,
+    "face_strength_Pa": 824297695.5906049,
+    "face_density_kg_m3": 1348.365490857221,
+    "min_foil_thickness_m": 0.0004064793792394009,
+    "min_strut_diameter_m": 0.0002675359696139947
+   },
+   "compatible_models": [
+    "STR_LATTICE_TRUSS",
+    "STR_SANDWICH_HONEYCOMB"
+   ],
+   "feasible_models": [
+    "STR_LATTICE_TRUSS"
+   ],
+   "infeasible_models": [
+    "STR_SANDWICH_HONEYCOMB"
+   ],
+   "certificate": {
+    "STR_LATTICE_TRUSS": {
+     "min_margin": 0.06006196869151444,
+     "design": {
+      "face_thickness_m": 0.0011342467424521653,
+      "core_thickness_m": 0.013705329361583253,
+      "core_relative_density": 0.01185275358581582,
+      "strut_length_m": 0.018299993755761565,
+      "nodal_connectivity": 10.908462121333201
+     }
+    },
+    "STR_SANDWICH_HONEYCOMB": {
+     "min_margin": -0.2149689970824292,
+     "design": {
+      "face_thickness_m": 0.00040546036426906474,
+      "core_thickness_m": 0.019836193023701775,
+      "core_relative_density": 0.06435190461090014,
+      "cell_size_m": 0.009917561101740087
+     }
+    }
+   }
+  },
+  {
+   "id": "P-STR-03-V06",
+   "base": "P-STR-03",
+   "domain": "structures",
+   "title": "Aircraft cabin floor panel",
+   "statement": "A passenger-cabin floor panel must survive concentrated heel loads and meet deflection limits at minimum weight within a ~10 mm build height.",
+   "source": "Airbus AITM / Boeing BMS 4-20 floor panel specs (heel load, flexure); ASTM C393",
+   "env": {
+    "span_m": 0.3500322030501662,
+    "width_m": 0.2921045302334476,
+    "design_load_N": 3151.709796806273,
+    "stiffness_min_N_m": 425780.3538468785,
+    "areal_mass_cap_kg_m2": 2.612698081920016,
+    "thickness_cap_m": 0.012531032722261056,
+    "face_modulus_Pa": 37694525333.68619,
+    "face_strength_Pa": 922115509.598292,
+    "face_density_kg_m3": 1731.4756547901454,
+    "min_foil_thickness_m": 1.7964869174942915e-05,
+    "min_strut_diameter_m": 0.00249015815154495
+   },
+   "compatible_models": [
+    "STR_LATTICE_TRUSS",
+    "STR_SANDWICH_HONEYCOMB"
+   ],
+   "feasible_models": [
+    "STR_SANDWICH_HONEYCOMB"
+   ],
+   "infeasible_models": [
+    "STR_LATTICE_TRUSS"
+   ],
+   "certificate": {
+    "STR_LATTICE_TRUSS": {
+     "min_margin": -0.14664104182104404,
+     "design": {
+      "face_thickness_m": 0.0003031074916107479,
+      "core_thickness_m": 0.013762381432525514,
+      "core_relative_density": 0.05296316928823688,
+      "strut_length_m": 0.019462944648931186,
+      "nodal_connectivity": 10.379394845468969
+     }
+    },
+    "STR_SANDWICH_HONEYCOMB": {
+     "min_margin": 0.028066478158335906,
+     "design": {
+      "face_thickness_m": 0.0005454695874146534,
+      "core_thickness_m": 0.011088389367247658,
+      "core_relative_density": 0.021887672446482504,
+      "cell_size_m": 0.00304482425534565
+     }
+    }
+   }
+  },
+  {
+   "id": "P-STR-03-V07",
+   "base": "P-STR-03",
+   "domain": "structures",
+   "title": "Aircraft cabin floor panel",
+   "statement": "A passenger-cabin floor panel must survive concentrated heel loads and meet deflection limits at minimum weight within a ~10 mm build height.",
+   "source": "Airbus AITM / Boeing BMS 4-20 floor panel specs (heel load, flexure); ASTM C393",
+   "env": {
+    "span_m": 0.42582853275944504,
+    "width_m": 0.4764664805344235,
+    "design_load_N": 4276.62070703104,
+    "stiffness_min_N_m": 497624.1404672356,
+    "areal_mass_cap_kg_m2": 2.6406820250963894,
+    "thickness_cap_m": 0.014223580336826356,
+    "face_modulus_Pa": 48731059124.94692,
+    "face_strength_Pa": 806152700.4329493,
+    "face_density_kg_m3": 1427.611178471171,
+    "min_foil_thickness_m": 1.7211611713369132e-05,
+    "min_strut_diameter_m": 0.0021110284023754156
+   },
+   "compatible_models": [
+    "STR_LATTICE_TRUSS",
+    "STR_SANDWICH_HONEYCOMB"
+   ],
+   "feasible_models": [
+    "STR_SANDWICH_HONEYCOMB"
+   ],
+   "infeasible_models": [
+    "STR_LATTICE_TRUSS"
+   ],
+   "certificate": {
+    "STR_LATTICE_TRUSS": {
+     "min_margin": -0.030650868762777124,
+     "design": {
+      "face_thickness_m": 0.0003315797997824559,
+      "core_thickness_m": 0.013994791540919963,
+      "core_relative_density": 0.047499382517303936,
+      "strut_length_m": 0.019790772895573808,
+      "nodal_connectivity": 11.359851445048717
+     }
+    },
+    "STR_SANDWICH_HONEYCOMB": {
+     "min_margin": 0.1301312631449608,
+     "design": {
+      "face_thickness_m": 0.0005819892194898835,
+      "core_thickness_m": 0.011208669422171549,
+      "core_relative_density": 0.021150202301014373,
+      "cell_size_m": 0.00260783238438718
+     }
+    }
+   }
+  },
+  {
+   "id": "P-THM-01-V03",
+   "base": "P-THM-01",
+   "domain": "thermal",
+   "title": "Passive roof skin for a desert telecom cabinet",
+   "statement": "Keep an outdoor telecom/battery cabinet roof from loading heat into the enclosure under full sun without power: limit heat leaking inward and either reject or buffer the daytime solar load.",
+   "source": "ETSI EN 300 019-1-4 (outdoor equipment climatic class); Raman et al. 2014 Nature",
+   "env": {
+    "solar_irradiance_W_m2": 900.0,
+    "T_ambient_degC": 42.0,
+    "T_sky_degC": 20.0,
+    "T_inner_degC": 32.0,
+    "h_conv_W_m2K": 8.0,
+    "max_inner_leakage_W_m2": 40.0,
+    "required_net_cooling_W_m2": 20.0,
+    "thickness_max_m": 0.05,
+    "mass_cap_kg_m2": 20.0,
+    "heat_flux_W_m2": 218.2800241251304,
+    "charge_hours": 8.403612826844869,
+    "required_energy_J_m2": 6579963.233351636,
+    "superheat_limit_K": 10.6889360424771
+   },
+   "compatible_models": [
+    "THM_PCM_STORAGE",
+    "THM_RADIATIVE_COOLING"
+   ],
+   "feasible_models": [
+    "THM_RADIATIVE_COOLING"
+   ],
+   "infeasible_models": [
+    "THM_PCM_STORAGE"
+   ],
+   "certificate": {
+    "THM_PCM_STORAGE": {
+     "min_margin": -0.12188699109546831,
+     "design": {
+      "thickness_m": 0.029908361829138193,
+      "k_eff_W_mK": 1.6815195476213498,
+      "matrix_volume_fraction": 8.908027534282325e-07,
+      "matrix_density_kg_m3": 8654.243405915999,
+      "matrix_specific_heat_J_kgK": 762.7499582274011,
+      "pcm_density_kg_m3": 750.0445050629512,
+      "pcm_latent_heat_J_kg": 257569.968931944,
+      "pcm_specific_heat_J_kgK": 1778.9863132433675
+     }
+    },
+    "THM_RADIATIVE_COOLING": {
+     "min_margin": 0.8772050781065985,
+     "design": {
+      "surface_emissivity": 0.9799943674599005,
+      "solar_absorptivity": 0.020000904695637204,
+      "substrate_thickness_m": 0.006139071351911539,
+      "substrate_k_W_mK": 0.02000181082530543,
+      "substrate_density_kg_m3": 107.55659887295809
+     }
+    }
+   }
+  },
+  {
+   "id": "P-THM-01-V04",
+   "base": "P-THM-01",
+   "domain": "thermal",
+   "title": "Passive roof skin for a desert telecom cabinet",
+   "statement": "Keep an outdoor telecom/battery cabinet roof from loading heat into the enclosure under full sun without power: limit heat leaking inward and either reject or buffer the daytime solar load.",
+   "source": "ETSI EN 300 019-1-4 (outdoor equipment climatic class); Raman et al. 2014 Nature",
+   "env": {
+    "solar_irradiance_W_m2": 900.0,
+    "T_ambient_degC": 42.0,
+    "T_sky_degC": 20.0,
+    "T_inner_degC": 32.0,
+    "h_conv_W_m2K": 8.0,
+    "max_inner_leakage_W_m2": 40.0,
+    "required_net_cooling_W_m2": 20.0,
+    "thickness_max_m": 0.05,
+    "mass_cap_kg_m2": 20.0,
+    "heat_flux_W_m2": 236.7026788822731,
+    "charge_hours": 7.3888289690166955,
+    "required_energy_J_m2": 6213435.883455539,
+    "superheat_limit_K": 7.60837877186492
+   },
+   "compatible_models": [
+    "THM_PCM_STORAGE",
+    "THM_RADIATIVE_COOLING"
+   ],
+   "feasible_models": [
+    "THM_RADIATIVE_COOLING"
+   ],
+   "infeasible_models": [
+    "THM_PCM_STORAGE"
+   ],
+   "certificate": {
+    "THM_PCM_STORAGE": {
+     "min_margin": -0.10229704977407446,
+     "design": {
+      "thickness_m": 0.029387998264362815,
+      "k_eff_W_mK": 5.150236605687233,
+      "matrix_volume_fraction": 1.6066783132595575e-05,
+      "matrix_density_kg_m3": 6917.706490180205,
+      "matrix_specific_heat_J_kgK": 437.4957421654403,
+      "pcm_density_kg_m3": 750.0228598357514,
+      "pcm_latent_heat_J_kg": 253079.68881463638,
+      "pcm_specific_heat_J_kgK": 2438.4860647834385
+     }
+    },
+    "THM_RADIATIVE_COOLING": {
+     "min_margin": 0.8772050781065985,
+     "design": {
+      "surface_emissivity": 0.9799943674599005,
+      "solar_absorptivity": 0.020000904695637204,
+      "substrate_thickness_m": 0.006139071351911539,
+      "substrate_k_W_mK": 0.02000181082530543,
+      "substrate_density_kg_m3": 107.55659887295809
+     }
+    }
+   }
+  },
+  {
+   "id": "P-THM-01-V05",
+   "base": "P-THM-01",
+   "domain": "thermal",
+   "title": "Passive roof skin for a desert telecom cabinet",
+   "statement": "Keep an outdoor telecom/battery cabinet roof from loading heat into the enclosure under full sun without power: limit heat leaking inward and either reject or buffer the daytime solar load.",
+   "source": "ETSI EN 300 019-1-4 (outdoor equipment climatic class); Raman et al. 2014 Nature",
+   "env": {
+    "solar_irradiance_W_m2": 900.0,
+    "T_ambient_degC": 42.0,
+    "T_sky_degC": 20.0,
+    "T_inner_degC": 32.0,
+    "h_conv_W_m2K": 8.0,
+    "max_inner_leakage_W_m2": 40.0,
+    "required_net_cooling_W_m2": 20.0,
+    "thickness_max_m": 0.05,
+    "mass_cap_kg_m2": 20.0,
+    "heat_flux_W_m2": 249.9252608787052,
+    "charge_hours": 8.554702691800806,
+    "required_energy_J_m2": 7639379.778085715,
+    "superheat_limit_K": 9.488883469929448
+   },
+   "compatible_models": [
+    "THM_PCM_STORAGE",
+    "THM_RADIATIVE_COOLING"
+   ],
+   "feasible_models": [
+    "THM_RADIATIVE_COOLING"
+   ],
+   "infeasible_models": [
+    "THM_PCM_STORAGE"
+   ],
+   "certificate": {
+    "THM_PCM_STORAGE": {
+     "min_margin": -0.19004040107585213,
+     "design": {
+      "thickness_m": 0.031209505776294066,
+      "k_eff_W_mK": 1.2978480481179178,
+      "matrix_volume_fraction": 8.043529821932792e-06,
+      "matrix_density_kg_m3": 4306.605408064632,
+      "matrix_specific_heat_J_kgK": 765.38517225187,
+      "pcm_density_kg_m3": 762.5855571228897,
+      "pcm_latent_heat_J_kg": 259996.0588411065,
+      "pcm_specific_heat_J_kgK": 2023.4309112920469
+     }
+    },
+    "THM_RADIATIVE_COOLING": {
+     "min_margin": 0.8772050781065985,
+     "design": {
+      "surface_emissivity": 0.9799943674599005,
+      "solar_absorptivity": 0.020000904695637204,
+      "substrate_thickness_m": 0.006139071351911539,
+      "substrate_k_W_mK": 0.02000181082530543,
+      "substrate_density_kg_m3": 107.55659887295809
+     }
+    }
+   }
+  },
+  {
+   "id": "P-THM-01-V06",
+   "base": "P-THM-01",
+   "domain": "thermal",
+   "title": "Passive roof skin for a desert telecom cabinet",
+   "statement": "Keep an outdoor telecom/battery cabinet roof from loading heat into the enclosure under full sun without power: limit heat leaking inward and either reject or buffer the daytime solar load.",
+   "source": "ETSI EN 300 019-1-4 (outdoor equipment climatic class); Raman et al. 2014 Nature",
+   "env": {
+    "solar_irradiance_W_m2": 900.0,
+    "T_ambient_degC": 42.0,
+    "T_sky_degC": 20.0,
+    "T_inner_degC": 32.0,
+    "h_conv_W_m2K": 8.0,
+    "max_inner_leakage_W_m2": 40.0,
+    "required_net_cooling_W_m2": 20.0,
+    "thickness_max_m": 0.05,
+    "mass_cap_kg_m2": 20.0,
+    "heat_flux_W_m2": 239.92785923912155,
+    "charge_hours": 8.200252822014749,
+    "required_energy_J_m2": 6775839.872302912,
+    "superheat_limit_K": 14.790390385306669
+   },
+   "compatible_models": [
+    "THM_PCM_STORAGE",
+    "THM_RADIATIVE_COOLING"
+   ],
+   "feasible_models": [
+    "THM_RADIATIVE_COOLING"
+   ],
+   "infeasible_models": [
+    "THM_PCM_STORAGE"
+   ],
+   "certificate": {
+    "THM_PCM_STORAGE": {
+     "min_margin": -0.13196236796480748,
+     "design": {
+      "thickness_m": 0.030179320248707134,
+      "k_eff_W_mK": 2.231739994972085,
+      "matrix_volume_fraction": 9.677575849503793e-06,
+      "matrix_density_kg_m3": 3576.274814886385,
+      "matrix_specific_heat_J_kgK": 501.36362320018236,
+      "pcm_density_kg_m3": 750.1302799877778,
+      "pcm_latent_heat_J_kg": 259820.5366720951,
+      "pcm_specific_heat_J_kgK": 1720.2958610797164
+     }
+    },
+    "THM_RADIATIVE_COOLING": {
+     "min_margin": 0.8772050781065985,
+     "design": {
+      "surface_emissivity": 0.9799943674599005,
+      "solar_absorptivity": 0.020000904695637204,
+      "substrate_thickness_m": 0.006139071351911539,
+      "substrate_k_W_mK": 0.02000181082530543,
+      "substrate_density_kg_m3": 107.55659887295809
+     }
+    }
+   }
+  },
+  {
+   "id": "P-THM-01-V07",
+   "base": "P-THM-01",
+   "domain": "thermal",
+   "title": "Passive roof skin for a desert telecom cabinet",
+   "statement": "Keep an outdoor telecom/battery cabinet roof from loading heat into the enclosure under full sun without power: limit heat leaking inward and either reject or buffer the daytime solar load.",
+   "source": "ETSI EN 300 019-1-4 (outdoor equipment climatic class); Raman et al. 2014 Nature",
+   "env": {
+    "solar_irradiance_W_m2": 900.0,
+    "T_ambient_degC": 42.0,
+    "T_sky_degC": 20.0,
+    "T_inner_degC": 32.0,
+    "h_conv_W_m2K": 8.0,
+    "max_inner_leakage_W_m2": 40.0,
+    "required_net_cooling_W_m2": 20.0,
+    "thickness_max_m": 0.05,
+    "mass_cap_kg_m2": 20.0,
+    "heat_flux_W_m2": 181.1742737342983,
+    "charge_hours": 8.614420308611535,
+    "required_energy_J_m2": 5442735.033533724,
+    "superheat_limit_K": 12.598610627666838
+   },
+   "compatible_models": [
+    "THM_PCM_STORAGE",
+    "THM_RADIATIVE_COOLING"
+   ],
+   "feasible_models": [
+    "THM_RADIATIVE_COOLING"
+   ],
+   "infeasible_models": [
+    "THM_PCM_STORAGE"
+   ],
+   "certificate": {
+    "THM_PCM_STORAGE": {
+     "min_margin": -0.05717524546033795,
+     "design": {
+      "thickness_m": 0.028189880080431755,
+      "k_eff_W_mK": 0.5292555171284437,
+      "matrix_volume_fraction": 5.579656728266213e-06,
+      "matrix_density_kg_m3": 1740.0090127047456,
+      "matrix_specific_heat_J_kgK": 687.6468083866969,
+      "pcm_density_kg_m3": 750.0075182607725,
+      "pcm_latent_heat_J_kg": 242725.00319786687,
+      "pcm_specific_heat_J_kgK": 2745.8054435679505
+     }
+    },
+    "THM_RADIATIVE_COOLING": {
+     "min_margin": 0.8772050781065985,
+     "design": {
+      "surface_emissivity": 0.9799943674599005,
+      "solar_absorptivity": 0.020000904695637204,
+      "substrate_thickness_m": 0.006139071351911539,
+      "substrate_k_W_mK": 0.02000181082530543,
+      "substrate_density_kg_m3": 107.55659887295809
+     }
+    }
+   }
+  },
+  {
+   "id": "P-THM-01-V08",
+   "base": "P-THM-01",
+   "domain": "thermal",
+   "title": "Passive roof skin for a desert telecom cabinet",
+   "statement": "Keep an outdoor telecom/battery cabinet roof from loading heat into the enclosure under full sun without power: limit heat leaking inward and either reject or buffer the daytime solar load.",
+   "source": "ETSI EN 300 019-1-4 (outdoor equipment climatic class); Raman et al. 2014 Nature",
+   "env": {
+    "solar_irradiance_W_m2": 900.0,
+    "T_ambient_degC": 42.0,
+    "T_sky_degC": 20.0,
+    "T_inner_degC": 32.0,
+    "h_conv_W_m2K": 8.0,
+    "max_inner_leakage_W_m2": 40.0,
+    "required_net_cooling_W_m2": 20.0,
+    "thickness_max_m": 0.05,
+    "mass_cap_kg_m2": 20.0,
+    "heat_flux_W_m2": 182.74194876962497,
+    "charge_hours": 8.796515388365522,
+    "required_energy_J_m2": 5566101.850906089,
+    "superheat_limit_K": 14.352951335137236
+   },
+   "compatible_models": [
+    "THM_PCM_STORAGE",
+    "THM_RADIATIVE_COOLING"
+   ],
+   "feasible_models": [
+    "THM_RADIATIVE_COOLING"
+   ],
+   "infeasible_models": [
+    "THM_PCM_STORAGE"
+   ],
+   "certificate": {
+    "THM_PCM_STORAGE": {
+     "min_margin": -0.06476023081236901,
+     "design": {
+      "thickness_m": 0.028391645476905175,
+      "k_eff_W_mK": 0.6927980168317851,
+      "matrix_volume_fraction": 1.7295033025055417e-06,
+      "matrix_density_kg_m3": 7308.398598562388,
+      "matrix_specific_heat_J_kgK": 618.0650737967208,
+      "pcm_density_kg_m3": 750.0006772609298,
+      "pcm_latent_heat_J_kg": 244468.3532914657,
+      "pcm_specific_heat_J_kgK": 1849.1185275838473
+     }
+    },
+    "THM_RADIATIVE_COOLING": {
+     "min_margin": 0.8772050781065985,
+     "design": {
+      "surface_emissivity": 0.9799943674599005,
+      "solar_absorptivity": 0.020000904695637204,
+      "substrate_thickness_m": 0.006139071351911539,
+      "substrate_k_W_mK": 0.02000181082530543,
+      "substrate_density_kg_m3": 107.55659887295809
+     }
+    }
+   }
+  },
+  {
+   "id": "P-THM-01-V09",
+   "base": "P-THM-01",
+   "domain": "thermal",
+   "title": "Passive roof skin for a desert telecom cabinet",
+   "statement": "Keep an outdoor telecom/battery cabinet roof from loading heat into the enclosure under full sun without power: limit heat leaking inward and either reject or buffer the daytime solar load.",
+   "source": "ETSI EN 300 019-1-4 (outdoor equipment climatic class); Raman et al. 2014 Nature",
+   "env": {
+    "solar_irradiance_W_m2": 900.0,
+    "T_ambient_degC": 42.0,
+    "T_sky_degC": 20.0,
+    "T_inner_degC": 32.0,
+    "h_conv_W_m2K": 8.0,
+    "max_inner_leakage_W_m2": 40.0,
+    "required_net_cooling_W_m2": 20.0,
+    "thickness_max_m": 0.05,
+    "mass_cap_kg_m2": 20.0,
+    "heat_flux_W_m2": 244.66206163009852,
+    "charge_hours": 6.631047991521752,
+    "required_energy_J_m2": 5705915.151632982,
+    "superheat_limit_K": 14.572296466606096
+   },
+   "compatible_models": [
+    "THM_PCM_STORAGE",
+    "THM_RADIATIVE_COOLING"
+   ],
+   "feasible_models": [
+    "THM_RADIATIVE_COOLING"
+   ],
+   "infeasible_models": [
+    "THM_PCM_STORAGE"
+   ],
+   "certificate": {
+    "THM_PCM_STORAGE": {
+     "min_margin": -0.07323417230547839,
+     "design": {
+      "thickness_m": 0.028617411438063144,
+      "k_eff_W_mK": 1.317672255455917,
+      "matrix_volume_fraction": 3.835793217255023e-06,
+      "matrix_density_kg_m3": 8875.937795683534,
+      "matrix_specific_heat_J_kgK": 873.8696681636345,
+      "pcm_density_kg_m3": 750.0256096657137,
+      "pcm_latent_heat_J_kg": 246396.5695570765,
+      "pcm_specific_heat_J_kgK": 2547.012698514026
+     }
+    },
+    "THM_RADIATIVE_COOLING": {
+     "min_margin": 0.8772050781065985,
+     "design": {
+      "surface_emissivity": 0.9799943674599005,
+      "solar_absorptivity": 0.020000904695637204,
+      "substrate_thickness_m": 0.006139071351911539,
+      "substrate_k_W_mK": 0.02000181082530543,
+      "substrate_density_kg_m3": 107.55659887295809
+     }
+    }
+   }
+  },
+  {
+   "id": "P-THM-01-V10",
+   "base": "P-THM-01",
+   "domain": "thermal",
+   "title": "Passive roof skin for a desert telecom cabinet",
+   "statement": "Keep an outdoor telecom/battery cabinet roof from loading heat into the enclosure under full sun without power: limit heat leaking inward and either reject or buffer the daytime solar load.",
+   "source": "ETSI EN 300 019-1-4 (outdoor equipment climatic class); Raman et al. 2014 Nature",
+   "env": {
+    "solar_irradiance_W_m2": 900.0,
+    "T_ambient_degC": 42.0,
+    "T_sky_degC": 20.0,
+    "T_inner_degC": 32.0,
+    "h_conv_W_m2K": 8.0,
+    "max_inner_leakage_W_m2": 40.0,
+    "required_net_cooling_W_m2": 20.0,
+    "thickness_max_m": 0.05,
+    "mass_cap_kg_m2": 20.0,
+    "heat_flux_W_m2": 235.87741695792664,
+    "charge_hours": 8.298440424197848,
+    "required_energy_J_m2": 6850606.174479169,
+    "superheat_limit_K": 11.242431274179959
+   },
+   "compatible_models": [
+    "THM_PCM_STORAGE",
+    "THM_RADIATIVE_COOLING"
+   ],
+   "feasible_models": [
+    "THM_RADIATIVE_COOLING"
+   ],
+   "infeasible_models": [
+    "THM_PCM_STORAGE"
+   ],
+   "certificate": {
+    "THM_PCM_STORAGE": {
+     "min_margin": -0.13701643536527416,
+     "design": {
+      "thickness_m": 0.03026479380894786,
+      "k_eff_W_mK": 0.924876233484884,
+      "matrix_volume_fraction": 1.7845896634749445e-05,
+      "matrix_density_kg_m3": 1621.6022903604014,
+      "matrix_specific_heat_J_kgK": 439.5192304853422,
+      "pcm_density_kg_m3": 751.3634103296083,
+      "pcm_latent_heat_J_kg": 259999.06310223468,
+      "pcm_specific_heat_J_kgK": 2164.436729396056
+     }
+    },
+    "THM_RADIATIVE_COOLING": {
+     "min_margin": 0.8772050781065985,
+     "design": {
+      "surface_emissivity": 0.9799943674599005,
+      "solar_absorptivity": 0.020000904695637204,
+      "substrate_thickness_m": 0.006139071351911539,
+      "substrate_k_W_mK": 0.02000181082530543,
+      "substrate_density_kg_m3": 107.55659887295809
+     }
+    }
+   }
+  },
+  {
+   "id": "P-THM-02-V02",
+   "base": "P-THM-02",
+   "domain": "thermal",
+   "title": "Off-grid vaccine store roof panel",
+   "statement": "A solar-direct-drive vaccine store in a hot climate needs a roof panel that keeps its internal heat gain small through the day with no electrical cooling budget for the roof.",
+   "source": "WHO PQS E003 (refrigerators/freezers for vaccine storage) performance specification",
+   "env": {
+    "solar_irradiance_W_m2": 1000.0,
+    "T_ambient_degC": 38.0,
+    "T_sky_degC": 13.0,
+    "T_inner_degC": 30.0,
+    "h_conv_W_m2K": 6.0,
+    "max_inner_leakage_W_m2": 25.0,
+    "required_net_cooling_W_m2": 30.0,
+    "thickness_max_m": 0.06,
+    "mass_cap_kg_m2": 10.0,
+    "heat_flux_W_m2": 161.12768193576107,
+    "charge_hours": 7.906933276057147,
+    "required_energy_J_m2": 4397548.088363999,
+    "superheat_limit_K": 12.204142654267041
+   },
+   "compatible_models": [
+    "THM_PCM_STORAGE",
+    "THM_RADIATIVE_COOLING"
+   ],
+   "feasible_models": [
+    "THM_RADIATIVE_COOLING"
+   ],
+   "infeasible_models": [
+    "THM_PCM_STORAGE"
+   ],
+   "certificate": {
+    "THM_PCM_STORAGE": {
+     "min_margin": -0.25696894532256165,
+     "design": {
+      "thickness_m": 0.015780286205235385,
+      "k_eff_W_mK": 0.31095474728859984,
+      "matrix_volume_fraction": 2.3677574228675447e-05,
+      "matrix_density_kg_m3": 3481.601854169322,
+      "matrix_specific_heat_J_kgK": 593.0511539266158,
+      "pcm_density_kg_m3": 796.4509489132839,
+      "pcm_latent_heat_J_kg": 259988.3788635032,
+      "pcm_specific_heat_J_kgK": 1432.9798274497803
+     }
+    },
+    "THM_RADIATIVE_COOLING": {
+     "min_margin": 0.9833333333328468,
+     "design": {
+      "surface_emissivity": 0.9397714557972127,
+      "solar_absorptivity": 0.02816957033907446,
+      "substrate_thickness_m": 0.001000000000029192,
+      "substrate_k_W_mK": 1.7495181338776196,
+      "substrate_density_kg_m3": 19.390536991729473
+     }
+    }
+   }
+  },
+  {
+   "id": "P-THM-02-V03",
+   "base": "P-THM-02",
+   "domain": "thermal",
+   "title": "Off-grid vaccine store roof panel",
+   "statement": "A solar-direct-drive vaccine store in a hot climate needs a roof panel that keeps its internal heat gain small through the day with no electrical cooling budget for the roof.",
+   "source": "WHO PQS E003 (refrigerators/freezers for vaccine storage) performance specification",
+   "env": {
+    "solar_irradiance_W_m2": 1000.0,
+    "T_ambient_degC": 38.0,
+    "T_sky_degC": 13.0,
+    "T_inner_degC": 30.0,
+    "h_conv_W_m2K": 6.0,
+    "max_inner_leakage_W_m2": 25.0,
+    "required_net_cooling_W_m2": 30.0,
+    "thickness_max_m": 0.06,
+    "mass_cap_kg_m2": 10.0,
+    "heat_flux_W_m2": 166.72579955322186,
+    "charge_hours": 6.208009051651018,
+    "required_energy_J_m2": 3658113.5456968066,
+    "superheat_limit_K": 14.361653823369949
+   },
+   "compatible_models": [
+    "THM_PCM_STORAGE",
+    "THM_RADIATIVE_COOLING"
+   ],
+   "feasible_models": [
+    "THM_RADIATIVE_COOLING"
+   ],
+   "infeasible_models": [
+    "THM_PCM_STORAGE"
+   ],
+   "certificate": {
+    "THM_PCM_STORAGE": {
+     "min_margin": -0.16911462631983518,
+     "design": {
+      "thickness_m": 0.015169999919739535,
+      "k_eff_W_mK": 0.5528921119101964,
+      "matrix_volume_fraction": 2.9548007406843266e-06,
+      "matrix_density_kg_m3": 2758.0623701305594,
+      "matrix_specific_heat_J_kgK": 433.7867739860071,
+      "pcm_density_kg_m3": 770.6695610749836,
+      "pcm_latent_heat_J_kg": 259995.66650222818,
+      "pcm_specific_heat_J_kgK": 2802.9437361608852
+     }
+    },
+    "THM_RADIATIVE_COOLING": {
+     "min_margin": 0.9833333333328468,
+     "design": {
+      "surface_emissivity": 0.9397714557972127,
+      "solar_absorptivity": 0.02816957033907446,
+      "substrate_thickness_m": 0.001000000000029192,
+      "substrate_k_W_mK": 1.7495181338776196,
+      "substrate_density_kg_m3": 19.390536991729473
+     }
+    }
+   }
+  },
+  {
+   "id": "P-THM-02-V04",
+   "base": "P-THM-02",
+   "domain": "thermal",
+   "title": "Off-grid vaccine store roof panel",
+   "statement": "A solar-direct-drive vaccine store in a hot climate needs a roof panel that keeps its internal heat gain small through the day with no electrical cooling budget for the roof.",
+   "source": "WHO PQS E003 (refrigerators/freezers for vaccine storage) performance specification",
+   "env": {
+    "solar_irradiance_W_m2": 1000.0,
+    "T_ambient_degC": 38.0,
+    "T_sky_degC": 13.0,
+    "T_inner_degC": 30.0,
+    "h_conv_W_m2K": 6.0,
+    "max_inner_leakage_W_m2": 25.0,
+    "required_net_cooling_W_m2": 30.0,
+    "thickness_max_m": 0.06,
+    "mass_cap_kg_m2": 10.0,
+    "heat_flux_W_m2": 179.45356556826871,
+    "charge_hours": 8.068213426610585,
+    "required_energy_J_m2": 4896823.915520634,
+    "superheat_limit_K": 13.25302496155505
+   },
+   "compatible_models": [
+    "THM_PCM_STORAGE",
+    "THM_RADIATIVE_COOLING"
+   ],
+   "feasible_models": [
+    "THM_RADIATIVE_COOLING"
+   ],
+   "infeasible_models": [
+    "THM_PCM_STORAGE"
+   ],
+   "certificate": {
+    "THM_PCM_STORAGE": {
+     "min_margin": -0.30650528209470596,
+     "design": {
+      "thickness_m": 0.01518365628906156,
+      "k_eff_W_mK": 1.1957917635221125,
+      "matrix_volume_fraction": 2.0276228715648824e-05,
+      "matrix_density_kg_m3": 2325.45266112625,
+      "matrix_specific_heat_J_kgK": 722.5354225182502,
+      "pcm_density_kg_m3": 860.3691693095499,
+      "pcm_latent_heat_J_kg": 259959.23337705468,
+      "pcm_specific_heat_J_kgK": 2052.464365650113
+     }
+    },
+    "THM_RADIATIVE_COOLING": {
+     "min_margin": 0.9833333333328468,
+     "design": {
+      "surface_emissivity": 0.9397714557972127,
+      "solar_absorptivity": 0.02816957033907446,
+      "substrate_thickness_m": 0.001000000000029192,
+      "substrate_k_W_mK": 1.7495181338776196,
+      "substrate_density_kg_m3": 19.390536991729473
+     }
+    }
+   }
+  },
+  {
+   "id": "P-THM-02-V05",
+   "base": "P-THM-02",
+   "domain": "thermal",
+   "title": "Off-grid vaccine store roof panel",
+   "statement": "A solar-direct-drive vaccine store in a hot climate needs a roof panel that keeps its internal heat gain small through the day with no electrical cooling budget for the roof.",
+   "source": "WHO PQS E003 (refrigerators/freezers for vaccine storage) performance specification",
+   "env": {
+    "solar_irradiance_W_m2": 1000.0,
+    "T_ambient_degC": 38.0,
+    "T_sky_degC": 13.0,
+    "T_inner_degC": 30.0,
+    "h_conv_W_m2K": 6.0,
+    "max_inner_leakage_W_m2": 25.0,
+    "required_net_cooling_W_m2": 30.0,
+    "thickness_max_m": 0.06,
+    "mass_cap_kg_m2": 10.0,
+    "heat_flux_W_m2": 187.63049324319357,
+    "charge_hours": 7.513525771089068,
+    "required_energy_J_m2": 4953579.945786947,
+    "superheat_limit_K": 7.359615069749089
+   },
+   "compatible_models": [
+    "THM_PCM_STORAGE",
+    "THM_RADIATIVE_COOLING"
+   ],
+   "feasible_models": [
+    "THM_RADIATIVE_COOLING"
+   ],
+   "infeasible_models": [
+    "THM_PCM_STORAGE"
+   ],
+   "certificate": {
+    "THM_PCM_STORAGE": {
+     "min_margin": -0.31166336247263754,
+     "design": {
+      "thickness_m": 0.01619643011454881,
+      "k_eff_W_mK": 1.529567604570927,
+      "matrix_volume_fraction": 3.317577676759109e-06,
+      "matrix_density_kg_m3": 4657.463021766287,
+      "matrix_specific_heat_J_kgK": 688.6800757762285,
+      "pcm_density_kg_m3": 809.7453933610767,
+      "pcm_latent_heat_J_kg": 259988.24706292295,
+      "pcm_specific_heat_J_kgK": 2473.7983112000798
+     }
+    },
+    "THM_RADIATIVE_COOLING": {
+     "min_margin": 0.9833333333328468,
+     "design": {
+      "surface_emissivity": 0.9397714557972127,
+      "solar_absorptivity": 0.02816957033907446,
+      "substrate_thickness_m": 0.001000000000029192,
+      "substrate_k_W_mK": 1.7495181338776196,
+      "substrate_density_kg_m3": 19.390536991729473
+     }
+    }
+   }
+  },
+  {
+   "id": "P-THM-02-V06",
+   "base": "P-THM-02",
+   "domain": "thermal",
+   "title": "Off-grid vaccine store roof panel",
+   "statement": "A solar-direct-drive vaccine store in a hot climate needs a roof panel that keeps its internal heat gain small through the day with no electrical cooling budget for the roof.",
+   "source": "WHO PQS E003 (refrigerators/freezers for vaccine storage) performance specification",
+   "env": {
+    "solar_irradiance_W_m2": 1000.0,
+    "T_ambient_degC": 38.0,
+    "T_sky_degC": 13.0,
+    "T_inner_degC": 30.0,
+    "h_conv_W_m2K": 6.0,
+    "max_inner_leakage_W_m2": 25.0,
+    "required_net_cooling_W_m2": 30.0,
+    "thickness_max_m": 0.06,
+    "mass_cap_kg_m2": 10.0,
+    "heat_flux_W_m2": 135.37107946986796,
+    "charge_hours": 6.200668984222912,
+    "required_energy_J_m2": 2970790.3292076914,
+    "superheat_limit_K": 9.956094827800568
+   },
+   "compatible_models": [
+    "THM_PCM_STORAGE",
+    "THM_RADIATIVE_COOLING"
+   ],
+   "feasible_models": [
+    "THM_RADIATIVE_COOLING"
+   ],
+   "infeasible_models": [
+    "THM_PCM_STORAGE"
+   ],
+   "certificate": {
+    "THM_PCM_STORAGE": {
+     "min_margin": -0.08696294103885638,
+     "design": {
+      "thickness_m": 0.014492424644578127,
+      "k_eff_W_mK": 1.995802645219583,
+      "matrix_volume_fraction": 4.511032056664366e-06,
+      "matrix_density_kg_m3": 1654.8624831988466,
+      "matrix_specific_heat_J_kgK": 448.2237388789595,
+      "pcm_density_kg_m3": 750.0021343419363,
+      "pcm_latent_heat_J_kg": 249565.9810503358,
+      "pcm_specific_heat_J_kgK": 2144.9897676674964
+     }
+    },
+    "THM_RADIATIVE_COOLING": {
+     "min_margin": 0.9833333333328468,
+     "design": {
+      "surface_emissivity": 0.9397714557972127,
+      "solar_absorptivity": 0.02816957033907446,
+      "substrate_thickness_m": 0.001000000000029192,
+      "substrate_k_W_mK": 1.7495181338776196,
+      "substrate_density_kg_m3": 19.390536991729473
+     }
+    }
+   }
+  },
+  {
+   "id": "P-THM-02-V07",
+   "base": "P-THM-02",
+   "domain": "thermal",
+   "title": "Off-grid vaccine store roof panel",
+   "statement": "A solar-direct-drive vaccine store in a hot climate needs a roof panel that keeps its internal heat gain small through the day with no electrical cooling budget for the roof.",
+   "source": "WHO PQS E003 (refrigerators/freezers for vaccine storage) performance specification",
+   "env": {
+    "solar_irradiance_W_m2": 1000.0,
+    "T_ambient_degC": 38.0,
+    "T_sky_degC": 13.0,
+    "T_inner_degC": 30.0,
+    "h_conv_W_m2K": 6.0,
+    "max_inner_leakage_W_m2": 25.0,
+    "required_net_cooling_W_m2": 30.0,
+    "thickness_max_m": 0.06,
+    "mass_cap_kg_m2": 10.0,
+    "heat_flux_W_m2": 172.8140461362087,
+    "charge_hours": 8.354178163638128,
+    "required_energy_J_m2": 4748632.676809185,
+    "superheat_limit_K": 8.209981959252795
+   },
+   "compatible_models": [
+    "THM_PCM_STORAGE",
+    "THM_RADIATIVE_COOLING"
+   ],
+   "feasible_models": [
+    "THM_RADIATIVE_COOLING"
+   ],
+   "infeasible_models": [
+    "THM_PCM_STORAGE"
+   ],
+   "certificate": {
+    "THM_PCM_STORAGE": {
+     "min_margin": -0.2924179881573993,
+     "design": {
+      "thickness_m": 0.01622740807845202,
+      "k_eff_W_mK": 0.6199587049781833,
+      "matrix_volume_fraction": 3.122128718341388e-06,
+      "matrix_density_kg_m3": 4283.067996760103,
+      "matrix_specific_heat_J_kgK": 929.3326973023674,
+      "pcm_density_kg_m3": 796.4106248608656,
+      "pcm_latent_heat_J_kg": 259992.31639189113,
+      "pcm_specific_heat_J_kgK": 2064.230575981777
+     }
+    },
+    "THM_RADIATIVE_COOLING": {
+     "min_margin": 0.9833333333328468,
+     "design": {
+      "surface_emissivity": 0.9397714557972127,
+      "solar_absorptivity": 0.02816957033907446,
+      "substrate_thickness_m": 0.001000000000029192,
+      "substrate_k_W_mK": 1.7495181338776196,
+      "substrate_density_kg_m3": 19.390536991729473
+     }
+    }
+   }
+  },
+  {
+   "id": "P-THM-02-V08",
+   "base": "P-THM-02",
+   "domain": "thermal",
+   "title": "Off-grid vaccine store roof panel",
+   "statement": "A solar-direct-drive vaccine store in a hot climate needs a roof panel that keeps its internal heat gain small through the day with no electrical cooling budget for the roof.",
+   "source": "WHO PQS E003 (refrigerators/freezers for vaccine storage) performance specification",
+   "env": {
+    "solar_irradiance_W_m2": 1000.0,
+    "T_ambient_degC": 38.0,
+    "T_sky_degC": 13.0,
+    "T_inner_degC": 30.0,
+    "h_conv_W_m2K": 6.0,
+    "max_inner_leakage_W_m2": 25.0,
+    "required_net_cooling_W_m2": 30.0,
+    "thickness_max_m": 0.06,
+    "mass_cap_kg_m2": 10.0,
+    "heat_flux_W_m2": 212.73034215168337,
+    "charge_hours": 5.147655796686486,
+    "required_energy_J_m2": 3848953.039908966,
+    "superheat_limit_K": 14.654965221754233
+   },
+   "compatible_models": [
+    "THM_PCM_STORAGE",
+    "THM_RADIATIVE_COOLING"
+   ],
+   "feasible_models": [
+    "THM_RADIATIVE_COOLING"
+   ],
+   "infeasible_models": [
+    "THM_PCM_STORAGE"
+   ],
+   "certificate": {
+    "THM_PCM_STORAGE": {
+     "min_margin": -0.19374300420380586,
+     "design": {
+      "thickness_m": 0.015288802748807541,
+      "k_eff_W_mK": 2.069363772962181,
+      "matrix_volume_fraction": 3.0445653188215794e-06,
+      "matrix_density_kg_m3": 2453.353807596349,
+      "matrix_specific_heat_J_kgK": 774.4846632516187,
+      "pcm_density_kg_m3": 780.7485527665106,
+      "pcm_latent_heat_J_kg": 259975.7053561524,
+      "pcm_specific_heat_J_kgK": 2091.170213631942
+     }
+    },
+    "THM_RADIATIVE_COOLING": {
+     "min_margin": 0.9833333333328468,
+     "design": {
+      "surface_emissivity": 0.9397714557972127,
+      "solar_absorptivity": 0.02816957033907446,
+      "substrate_thickness_m": 0.001000000000029192,
+      "substrate_k_W_mK": 1.7495181338776196,
+      "substrate_density_kg_m3": 19.390536991729473
+     }
+    }
+   }
+  },
+  {
+   "id": "P-THM-02-V09",
+   "base": "P-THM-02",
+   "domain": "thermal",
+   "title": "Off-grid vaccine store roof panel",
+   "statement": "A solar-direct-drive vaccine store in a hot climate needs a roof panel that keeps its internal heat gain small through the day with no electrical cooling budget for the roof.",
+   "source": "WHO PQS E003 (refrigerators/freezers for vaccine storage) performance specification",
+   "env": {
+    "solar_irradiance_W_m2": 1000.0,
+    "T_ambient_degC": 38.0,
+    "T_sky_degC": 13.0,
+    "T_inner_degC": 30.0,
+    "h_conv_W_m2K": 6.0,
+    "max_inner_leakage_W_m2": 25.0,
+    "required_net_cooling_W_m2": 30.0,
+    "thickness_max_m": 0.06,
+    "mass_cap_kg_m2": 10.0,
+    "heat_flux_W_m2": 161.0858063486196,
+    "charge_hours": 8.096484777262981,
+    "required_energy_J_m2": 4256565.416900694,
+    "superheat_limit_K": 13.327553366449079
+   },
+   "compatible_models": [
+    "THM_PCM_STORAGE",
+    "THM_RADIATIVE_COOLING"
+   ],
+   "feasible_models": [
+    "THM_RADIATIVE_COOLING"
+   ],
+   "infeasible_models": [
+    "THM_PCM_STORAGE"
+   ],
+   "certificate": {
+    "THM_PCM_STORAGE": {
+     "min_margin": -0.2416585750246533,
+     "design": {
+      "thickness_m": 0.01516701924244734,
+      "k_eff_W_mK": 0.6434960035171224,
+      "matrix_volume_fraction": 1.7796993974794616e-05,
+      "matrix_density_kg_m3": 1657.687948747189,
+      "matrix_specific_heat_J_kgK": 626.2274940041548,
+      "pcm_density_kg_m3": 818.6420199199852,
+      "pcm_latent_heat_J_kg": 259980.37864778316,
+      "pcm_specific_heat_J_kgK": 2776.2711650333904
+     }
+    },
+    "THM_RADIATIVE_COOLING": {
+     "min_margin": 0.9833333333328468,
+     "design": {
+      "surface_emissivity": 0.9397714557972127,
+      "solar_absorptivity": 0.02816957033907446,
+      "substrate_thickness_m": 0.001000000000029192,
+      "substrate_k_W_mK": 1.7495181338776196,
+      "substrate_density_kg_m3": 19.390536991729473
+     }
+    }
+   }
+  },
+  {
+   "id": "P-THM-03-V11",
+   "base": "P-THM-03",
+   "domain": "thermal",
+   "title": "Lightweight roof/wall liner for a humid-tropics relief shelter",
+   "statement": "Damp the afternoon heat load through a lightweight shelter envelope in a hot, humid (hazy-sky) climate, with tight mass and thickness limits for transport.",
+   "source": "UNHCR Shelter Design Catalogue (2016); Mehling & Cabeza 2008 (PCM building envelopes)",
+   "env": {
+    "solar_irradiance_W_m2": 750.0,
+    "T_ambient_degC": 34.0,
+    "T_sky_degC": 26.0,
+    "T_inner_degC": 30.0,
+    "h_conv_W_m2K": 10.0,
+    "max_inner_leakage_W_m2": 50.0,
+    "required_net_cooling_W_m2": 40.0,
+    "thickness_max_m": 0.04,
+    "mass_cap_kg_m2": 30.0,
+    "heat_flux_W_m2": 109.71367730998801,
+    "charge_hours": 6.675098730520568,
+    "required_energy_J_m2": 2390301.0061505414,
+    "superheat_limit_K": 6.089360959144145
+   },
+   "compatible_models": [
+    "THM_PCM_STORAGE",
+    "THM_RADIATIVE_COOLING"
+   ],
+   "feasible_models": [
+    "THM_PCM_STORAGE"
+   ],
+   "infeasible_models": [
+    "THM_RADIATIVE_COOLING"
+   ],
+   "certificate": {
+    "THM_PCM_STORAGE": {
+     "min_margin": 0.3225034355820239,
+     "design": {
+      "thickness_m": 0.02709780312154583,
+      "k_eff_W_mK": 0.758868000725925,
+      "matrix_volume_fraction": 4.944696823694361e-06,
+      "matrix_density_kg_m3": 3111.0402357496187,
+      "matrix_specific_heat_J_kgK": 415.9919958416041,
+      "pcm_density_kg_m3": 750.0084679990919,
+      "pcm_latent_heat_J_kg": 155551.45491092876,
+      "pcm_specific_heat_J_kgK": 2328.389113241353
+     }
+    },
+    "THM_RADIATIVE_COOLING": {
+     "min_margin": -0.10901724787230904,
+     "design": {
+      "surface_emissivity": 0.9799999733176323,
+      "solar_absorptivity": 0.02000000024304378,
+      "substrate_thickness_m": 0.019598397438999868,
+      "substrate_k_W_mK": 1.8566341359656267,
+      "substrate_density_kg_m3": 49.49002454948939
+     }
+    }
+   }
+  },
+  {
+   "id": "P-THM-03-V12",
+   "base": "P-THM-03",
+   "domain": "thermal",
+   "title": "Lightweight roof/wall liner for a humid-tropics relief shelter",
+   "statement": "Damp the afternoon heat load through a lightweight shelter envelope in a hot, humid (hazy-sky) climate, with tight mass and thickness limits for transport.",
+   "source": "UNHCR Shelter Design Catalogue (2016); Mehling & Cabeza 2008 (PCM building envelopes)",
+   "env": {
+    "solar_irradiance_W_m2": 750.0,
+    "T_ambient_degC": 34.0,
+    "T_sky_degC": 26.0,
+    "T_inner_degC": 30.0,
+    "h_conv_W_m2K": 10.0,
+    "max_inner_leakage_W_m2": 50.0,
+    "required_net_cooling_W_m2": 40.0,
+    "thickness_max_m": 0.04,
+    "mass_cap_kg_m2": 30.0,
+    "heat_flux_W_m2": 190.97770939394093,
+    "charge_hours": 5.226095128814697,
+    "required_energy_J_m2": 3379127.2522710213,
+    "superheat_limit_K": 12.946738884564557
+   },
+   "compatible_models": [
+    "THM_PCM_STORAGE",
+    "THM_RADIATIVE_COOLING"
+   ],
+   "feasible_models": [
+    "THM_PCM_STORAGE"
+   ],
+   "infeasible_models": [
+    "THM_RADIATIVE_COOLING"
+   ],
+   "certificate": {
+    "THM_PCM_STORAGE": {
+     "min_margin": 0.22481017951806012,
+     "design": {
+      "thickness_m": 0.031005491649506684,
+      "k_eff_W_mK": 3.082318030781659,
+      "matrix_volume_fraction": 8.004826955071432e-06,
+      "matrix_density_kg_m3": 3292.8711178132353,
+      "matrix_specific_heat_J_kgK": 848.3664054500773,
+      "pcm_density_kg_m3": 750.0286423139097,
+      "pcm_latent_heat_J_kg": 177975.54829920104,
+      "pcm_specific_heat_J_kgK": 2084.843329054187
+     }
+    },
+    "THM_RADIATIVE_COOLING": {
+     "min_margin": -0.10901724787230904,
+     "design": {
+      "surface_emissivity": 0.9799999733176323,
+      "solar_absorptivity": 0.02000000024304378,
+      "substrate_thickness_m": 0.019598397438999868,
+      "substrate_k_W_mK": 1.8566341359656267,
+      "substrate_density_kg_m3": 49.49002454948939
+     }
+    }
+   }
+  },
+  {
+   "id": "P-THM-03-V13",
+   "base": "P-THM-03",
+   "domain": "thermal",
+   "title": "Lightweight roof/wall liner for a humid-tropics relief shelter",
+   "statement": "Damp the afternoon heat load through a lightweight shelter envelope in a hot, humid (hazy-sky) climate, with tight mass and thickness limits for transport.",
+   "source": "UNHCR Shelter Design Catalogue (2016); Mehling & Cabeza 2008 (PCM building envelopes)",
+   "env": {
+    "solar_irradiance_W_m2": 750.0,
+    "T_ambient_degC": 34.0,
+    "T_sky_degC": 26.0,
+    "T_inner_degC": 30.0,
+    "h_conv_W_m2K": 10.0,
+    "max_inner_leakage_W_m2": 50.0,
+    "required_net_cooling_W_m2": 40.0,
+    "thickness_max_m": 0.04,
+    "mass_cap_kg_m2": 30.0,
+    "heat_flux_W_m2": 175.84118476303806,
+    "charge_hours": 6.508383614791807,
+    "required_energy_J_m2": 3714992.384996522,
+    "superheat_limit_K": 10.2306093189521
+   },
+   "compatible_models": [
+    "THM_PCM_STORAGE",
+    "THM_RADIATIVE_COOLING"
+   ],
+   "feasible_models": [
+    "THM_PCM_STORAGE"
+   ],
+   "infeasible_models": [
+    "THM_RADIATIVE_COOLING"
+   ],
+   "certificate": {
+    "THM_PCM_STORAGE": {
+     "min_margin": 0.1965953727539472,
+     "design": {
+      "thickness_m": 0.032133543809230884,
+      "k_eff_W_mK": 1.810615753100755,
+      "matrix_volume_fraction": 5.793972673140412e-07,
+      "matrix_density_kg_m3": 2327.9027156253655,
+      "matrix_specific_heat_J_kgK": 518.0133963119682,
+      "pcm_density_kg_m3": 750.0458298038764,
+      "pcm_latent_heat_J_kg": 184450.43131290443,
+      "pcm_specific_heat_J_kgK": 2576.6218096516454
+     }
+    },
+    "THM_RADIATIVE_COOLING": {
+     "min_margin": -0.10901724787230904,
+     "design": {
+      "surface_emissivity": 0.9799999733176323,
+      "solar_absorptivity": 0.02000000024304378,
+      "substrate_thickness_m": 0.019598397438999868,
+      "substrate_k_W_mK": 1.8566341359656267,
+      "substrate_density_kg_m3": 49.49002454948939
+     }
+    }
+   }
+  },
+  {
+   "id": "P-THM-03-V14",
+   "base": "P-THM-03",
+   "domain": "thermal",
+   "title": "Lightweight roof/wall liner for a humid-tropics relief shelter",
+   "statement": "Damp the afternoon heat load through a lightweight shelter envelope in a hot, humid (hazy-sky) climate, with tight mass and thickness limits for transport.",
+   "source": "UNHCR Shelter Design Catalogue (2016); Mehling & Cabeza 2008 (PCM building envelopes)",
+   "env": {
+    "solar_irradiance_W_m2": 750.0,
+    "T_ambient_degC": 34.0,
+    "T_sky_degC": 26.0,
+    "T_inner_degC": 30.0,
+    "h_conv_W_m2K": 10.0,
+    "max_inner_leakage_W_m2": 50.0,
+    "required_net_cooling_W_m2": 40.0,
+    "thickness_max_m": 0.04,
+    "mass_cap_kg_m2": 30.0,
+    "heat_flux_W_m2": 110.60052831457266,
+    "charge_hours": 6.845552765059113,
+    "required_energy_J_m2": 2549190.44615808,
+    "superheat_limit_K": 6.6476327980675265
+   },
+   "compatible_models": [
+    "THM_PCM_STORAGE",
+    "THM_RADIATIVE_COOLING"
+   ],
+   "feasible_models": [
+    "THM_PCM_STORAGE"
+   ],
+   "infeasible_models": [
+    "THM_RADIATIVE_COOLING"
+   ],
+   "certificate": {
+    "THM_PCM_STORAGE": {
+     "min_margin": 0.30501302510668926,
+     "design": {
+      "thickness_m": 0.027798900316912265,
+      "k_eff_W_mK": 1.3211488336824568,
+      "matrix_volume_fraction": 1.555440406841857e-06,
+      "matrix_density_kg_m3": 6776.9754920895075,
+      "matrix_specific_heat_J_kgK": 732.4211120083191,
+      "pcm_density_kg_m3": 750.0062378647457,
+      "pcm_latent_heat_J_kg": 159562.46539226285,
+      "pcm_specific_heat_J_kgK": 1708.824745096124
+     }
+    },
+    "THM_RADIATIVE_COOLING": {
+     "min_margin": -0.10901724787230904,
+     "design": {
+      "surface_emissivity": 0.9799999733176323,
+      "solar_absorptivity": 0.02000000024304378,
+      "substrate_thickness_m": 0.019598397438999868,
+      "substrate_k_W_mK": 1.8566341359656267,
+      "substrate_density_kg_m3": 49.49002454948939
+     }
+    }
+   }
+  },
+  {
+   "id": "P-THM-03-V15",
+   "base": "P-THM-03",
+   "domain": "thermal",
+   "title": "Lightweight roof/wall liner for a humid-tropics relief shelter",
+   "statement": "Damp the afternoon heat load through a lightweight shelter envelope in a hot, humid (hazy-sky) climate, with tight mass and thickness limits for transport.",
+   "source": "UNHCR Shelter Design Catalogue (2016); Mehling & Cabeza 2008 (PCM building envelopes)",
+   "env": {
+    "solar_irradiance_W_m2": 750.0,
+    "T_ambient_degC": 34.0,
+    "T_sky_degC": 26.0,
+    "T_inner_degC": 30.0,
+    "h_conv_W_m2K": 10.0,
+    "max_inner_leakage_W_m2": 50.0,
+    "required_net_cooling_W_m2": 40.0,
+    "thickness_max_m": 0.04,
+    "mass_cap_kg_m2": 30.0,
+    "heat_flux_W_m2": 181.55781181295094,
+    "charge_hours": 8.24394107338459,
+    "required_energy_J_m2": 5219695.150203503,
+    "superheat_limit_K": 6.856358879094915
+   },
+   "compatible_models": [
+    "THM_PCM_STORAGE",
+    "THM_RADIATIVE_COOLING"
+   ],
+   "feasible_models": [
+    "THM_PCM_STORAGE"
+   ],
+   "infeasible_models": [
+    "THM_RADIATIVE_COOLING"
+   ],
+   "certificate": {
+    "THM_PCM_STORAGE": {
+     "min_margin": 0.09080782987435088,
+     "design": {
+      "thickness_m": 0.03636683412038799,
+      "k_eff_W_mK": 1.4340350327472298,
+      "matrix_volume_fraction": 5.084532129995267e-07,
+      "matrix_density_kg_m3": 2258.3204605682795,
+      "matrix_specific_heat_J_kgK": 593.8841375577608,
+      "pcm_density_kg_m3": 750.0030943611714,
+      "pcm_latent_heat_J_kg": 208749.6609983883,
+      "pcm_specific_heat_J_kgK": 2856.0762614021205
+     }
+    },
+    "THM_RADIATIVE_COOLING": {
+     "min_margin": -0.10901724787230904,
+     "design": {
+      "surface_emissivity": 0.9799999733176323,
+      "solar_absorptivity": 0.02000000024304378,
+      "substrate_thickness_m": 0.019598397438999868,
+      "substrate_k_W_mK": 1.8566341359656267,
+      "substrate_density_kg_m3": 49.49002454948939
+     }
+    }
+   }
+  },
+  {
+   "id": "P-THM-03-V16",
+   "base": "P-THM-03",
+   "domain": "thermal",
+   "title": "Lightweight roof/wall liner for a humid-tropics relief shelter",
+   "statement": "Damp the afternoon heat load through a lightweight shelter envelope in a hot, humid (hazy-sky) climate, with tight mass and thickness limits for transport.",
+   "source": "UNHCR Shelter Design Catalogue (2016); Mehling & Cabeza 2008 (PCM building envelopes)",
+   "env": {
+    "solar_irradiance_W_m2": 750.0,
+    "T_ambient_degC": 34.0,
+    "T_sky_degC": 26.0,
+    "T_inner_degC": 30.0,
+    "h_conv_W_m2K": 10.0,
+    "max_inner_leakage_W_m2": 50.0,
+    "required_net_cooling_W_m2": 40.0,
+    "thickness_max_m": 0.04,
+    "mass_cap_kg_m2": 30.0,
+    "heat_flux_W_m2": 243.95248140813987,
+    "charge_hours": 5.114788844053254,
+    "required_energy_J_m2": 4410033.413619202,
+    "superheat_limit_K": 8.931067940876183
+   },
+   "compatible_models": [
+    "THM_PCM_STORAGE",
+    "THM_RADIATIVE_COOLING"
+   ],
+   "feasible_models": [
+    "THM_PCM_STORAGE"
+   ],
+   "infeasible_models": [
+    "THM_RADIATIVE_COOLING"
+   ],
+   "certificate": {
+    "THM_PCM_STORAGE": {
+     "min_margin": 0.14407368246234958,
+     "design": {
+      "thickness_m": 0.034235325778246124,
+      "k_eff_W_mK": 1.174311019455202,
+      "matrix_volume_fraction": 2.7899131294611967e-05,
+      "matrix_density_kg_m3": 1904.2851024263116,
+      "matrix_specific_heat_J_kgK": 984.5410068821827,
+      "pcm_density_kg_m3": 750.0056286521481,
+      "pcm_latent_heat_J_kg": 196517.74252184317,
+      "pcm_specific_heat_J_kgK": 2167.1914450635386
+     }
+    },
+    "THM_RADIATIVE_COOLING": {
+     "min_margin": -0.10901724787230904,
+     "design": {
+      "surface_emissivity": 0.9799999733176323,
+      "solar_absorptivity": 0.02000000024304378,
+      "substrate_thickness_m": 0.019598397438999868,
+      "substrate_k_W_mK": 1.8566341359656267,
+      "substrate_density_kg_m3": 49.49002454948939
+     }
+    }
+   }
+  },
+  {
+   "id": "P-THM-03-V17",
+   "base": "P-THM-03",
+   "domain": "thermal",
+   "title": "Lightweight roof/wall liner for a humid-tropics relief shelter",
+   "statement": "Damp the afternoon heat load through a lightweight shelter envelope in a hot, humid (hazy-sky) climate, with tight mass and thickness limits for transport.",
+   "source": "UNHCR Shelter Design Catalogue (2016); Mehling & Cabeza 2008 (PCM building envelopes)",
+   "env": {
+    "solar_irradiance_W_m2": 750.0,
+    "T_ambient_degC": 34.0,
+    "T_sky_degC": 26.0,
+    "T_inner_degC": 30.0,
+    "h_conv_W_m2K": 10.0,
+    "max_inner_leakage_W_m2": 50.0,
+    "required_net_cooling_W_m2": 40.0,
+    "thickness_max_m": 0.04,
+    "mass_cap_kg_m2": 30.0,
+    "heat_flux_W_m2": 124.41989239096061,
+    "charge_hours": 4.302474791171781,
+    "required_energy_J_m2": 1776946.6418576024,
+    "superheat_limit_K": 14.288691420878838
+   },
+   "compatible_models": [
+    "THM_PCM_STORAGE",
+    "THM_RADIATIVE_COOLING"
+   ],
+   "feasible_models": [
+    "THM_PCM_STORAGE"
+   ],
+   "infeasible_models": [
+    "THM_RADIATIVE_COOLING"
+   ],
+   "certificate": {
+    "THM_PCM_STORAGE": {
+     "min_margin": 0.39917836621193264,
+     "design": {
+      "thickness_m": 0.024031124224031516,
+      "k_eff_W_mK": 7.607102867299379,
+      "matrix_volume_fraction": 4.841610581352018e-06,
+      "matrix_density_kg_m3": 3063.0769550219366,
+      "matrix_specific_heat_J_kgK": 417.2246305435147,
+      "pcm_density_kg_m3": 750.0181498478815,
+      "pcm_latent_heat_J_kg": 137944.28412407142,
+      "pcm_specific_heat_J_kgK": 2372.2198681053733
+     }
+    },
+    "THM_RADIATIVE_COOLING": {
+     "min_margin": -0.10901724787230904,
+     "design": {
+      "surface_emissivity": 0.9799999733176323,
+      "solar_absorptivity": 0.02000000024304378,
+      "substrate_thickness_m": 0.019598397438999868,
+      "substrate_k_W_mK": 1.8566341359656267,
+      "substrate_density_kg_m3": 49.49002454948939
+     }
+    }
+   }
+  },
+  {
+   "id": "P-THM-03-V18",
+   "base": "P-THM-03",
+   "domain": "thermal",
+   "title": "Lightweight roof/wall liner for a humid-tropics relief shelter",
+   "statement": "Damp the afternoon heat load through a lightweight shelter envelope in a hot, humid (hazy-sky) climate, with tight mass and thickness limits for transport.",
+   "source": "UNHCR Shelter Design Catalogue (2016); Mehling & Cabeza 2008 (PCM building envelopes)",
+   "env": {
+    "solar_irradiance_W_m2": 750.0,
+    "T_ambient_degC": 34.0,
+    "T_sky_degC": 26.0,
+    "T_inner_degC": 30.0,
+    "h_conv_W_m2K": 10.0,
+    "max_inner_leakage_W_m2": 50.0,
+    "required_net_cooling_W_m2": 40.0,
+    "thickness_max_m": 0.04,
+    "mass_cap_kg_m2": 30.0,
+    "heat_flux_W_m2": 141.64137443733037,
+    "charge_hours": 4.847332327854671,
+    "required_energy_J_m2": 2267961.7372893216,
+    "superheat_limit_K": 13.3399728574385
+   },
+   "compatible_models": [
+    "THM_PCM_STORAGE",
+    "THM_RADIATIVE_COOLING"
+   ],
+   "feasible_models": [
+    "THM_PCM_STORAGE"
+   ],
+   "infeasible_models": [
+    "THM_RADIATIVE_COOLING"
+   ],
+   "certificate": {
+    "THM_PCM_STORAGE": {
+     "min_margin": 0.3365653514828553,
+     "design": {
+      "thickness_m": 0.02653623397709831,
+      "k_eff_W_mK": 2.1307590840911366,
+      "matrix_volume_fraction": 1.3468976220343265e-06,
+      "matrix_density_kg_m3": 5058.198695865994,
+      "matrix_specific_heat_J_kgK": 877.8545965171907,
+      "pcm_density_kg_m3": 750.0222586046473,
+      "pcm_latent_heat_J_kg": 152304.6162375146,
+      "pcm_specific_heat_J_kgK": 2667.653115133481
+     }
+    },
+    "THM_RADIATIVE_COOLING": {
+     "min_margin": -0.10901724787230904,
+     "design": {
+      "surface_emissivity": 0.9799999733176323,
+      "solar_absorptivity": 0.02000000024304378,
+      "substrate_thickness_m": 0.019598397438999868,
+      "substrate_k_W_mK": 1.8566341359656267,
+      "substrate_density_kg_m3": 49.49002454948939
+     }
+    }
+   }
+  }
+ ]
+}

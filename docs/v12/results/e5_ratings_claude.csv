@@ -1,0 +1,61 @@
+n,title,closest_known,novelty_0_6,feasibility_0_2,fit_0_2,confidence,guess_known_solution_control,seen_title_before,reason
+1,Micro-Channel Film,"riblet films (e.g. 3M, AeroSHARK)",0,2,2,h,0,0,Known and flown.
+2,Reflective Insulation Layer,radiant-barrier reflective liners,0,2,2,h,0,0,Standard.
+3,Magnetic Field Induced Droplet Repulsion,none,3,0,0,h,0,0,Water is not magnetic; no repulsion.
+4,Radiative Cooling Trabecular Panel,radiative-cooling roof coatings,1,2,1,h,0,0,Known; weak under a humid hazy sky.
+5,Capillary Adhesion Pads,capillary (wet) adhesion pads,1,2,0,h,0,0,Uses a liquid film; the requirement asks for dry pads.
+6,Pressure-Driven Oxygen Diffusion,bubbleless hollow-fibre membrane aeration / MABR,0,2,2,h,0,0,Standard bubbleless aeration.
+7,Fibrous Composite with Bio-inspired Alignment,helicoidal (Bouligand) composites,0,2,1,h,0,0,"Known; mainly improves impact, not stiffness per mass."
+8,Biomimetic Gills with Microporous Channels,hydrophobic microporous membranes (artificial gills),0,1,1,h,0,0,Microporous membranes flood at depth.
+9,Hierarchical Porous Structure Coating,inverse-opal / photonic-crystal silica coatings,0,2,2,h,0,0,Known structural-colour route.
+10,Twisted Reflective Layering,cholesteric / multilayer IR reflectors,1,1,1,m,0,0,Mixes up Brewster angle and chiral reflection; one handedness caps reflection near 50%.
+11,Thermal Insulation with Vacuum Insulation Panels (VIPs),vacuum-insulation-panel roofs with reflective skins,0,2,2,h,0,0,Standard.
+12,Magnetic Adhesion,magnetic end-effectors,1,2,0,h,0,0,Painted composite surfaces are not ferromagnetic.
+13,Magnetic Microspheres in Soft Polymer,none,3,0,0,h,0,0,Glass is not magnetic; no attraction.
+14,Microchannel Heat Exchanger with Baffles,microchannel exchangers with flow disruptors,0,2,1,h,0,0,Known; baffles conflict with the low pressure-drop limit.
+15,Biomimetic Chiral Nematic Liquid Crystal,cholesteric (chiral nematic) colour coatings,0,2,2,h,0,0,Known and commercial.
+16,Hydrophobic Nanofiber Mesh,electrospun hydrophobic nanofibre membranes,0,2,2,m,0,0,30 nm pores give an entry pressure of a few MPa; plausible.
+17,Self-Aligning Microgrooves,riblet films,1,1,1,m,0,0,"Riblets act in turbulent flow, not by 'promoting laminar flow'; self-alignment unproven."
+18,Lattice Structure with Gradient Density,functionally graded lattices,0,2,2,h,0,0,Known.
+19,Electroactive Polymer Surface,active wall-turbulence control skins,1,1,0,h,0,0,"Active, but the requirement is passive."
+20,Plasmonic Nanostructure Film,plasmonic colour printing,0,2,1,h,0,0,Known; plasmonic reflection is less saturated than required.
+21,Electroactive Polymer Actuators,active electroactive skins,1,1,0,h,0,0,"Active, but the requirement is passive."
+22,Micro-Capillary Adhesive Pads,capillary adhesion pads,1,1,0,h,0,0,Liquid evaporates or contaminates in vacuum; residue.
+23,Cactus-inspired Fog Collector,cactus-spine fog collectors,0,2,1,h,0,0,Known; spines are fragile at village scale and wind rating.
+24,Blue Liquid Crystal Coating,cholesteric colour coatings,1,0,1,h,0,0,Birefringence alone gives colour only between polarisers.
+25,Optimized Control Strategy for Roughened Wind Turbine Blades,controller retuning for blade roughness (published),0,2,0,h,1,0,Does not reduce skin friction.
+26,Electro-osmotic Membrane Aerator,none for this mechanism,3,0,1,h,0,0,"Electro-osmosis moves liquid, not dissolved O2 across a gas membrane."
+27,Piezoelectric Vibration Gripper,ultrasonic (near-field acoustic) non-contact grippers,1,0,1,m,0,1,Vibration lowers friction; the claimed friction adhesion is wrong.
+28,Vibration-Induced Self-Cleaning,vibration / ultrasonic droplet removal on PV glass,0,2,1,h,0,0,Known; costs power.
+29,Heat Recovery from Data Centre to Warm Make-up Water,plate heat exchanger for heat recovery,0,2,2,h,1,0,Generic statement of a standard exchanger.
+30,Portable Fog Water Harvester,sorbent atmospheric water harvesters (e.g. MOF devices),0,2,1,h,1,0,"Known; for fog, a sorbent is unnecessary and batch yield is small."
+31,Piezoelectric Nanomembrane,none,3,0,0,h,0,0,Opening pores would let water in; mechanism is wrong.
+32,Corrugated Core Floor,corrugated-core sandwich panels,0,2,2,h,0,0,Standard.
+33,Thermal Gradient Collector,cooled-surface / refrigeration water harvesters,1,1,1,m,0,0,Needs power; the 'warm surface makes droplets coalesce' step is wrong.
+34,Thermal Expansion Gripper,edge-clamping and thermal grippers,1,2,1,m,0,1,"Clamping works, but release is not by peeling."
+35,Condensing Cone Array,cactus-spine / conical fog collectors,1,2,1,h,0,0,"Known geometry; fog capture is impaction, not condensation."
+36,Micro-Pillar Array,superhydrophobic micro-pillar glass,0,1,1,h,0,0,Abrasion and transparency are unsolved for PV glass.
+37,Biomimetic Needle Floor,pin/needle-reinforced sandwich cores,1,1,1,m,0,0,Free-standing cones on one face add little bending stiffness unless they tie both faces.
+38,Oscillating Plate Heat Exchanger,vibration-enhanced heat transfer / oscillating baffles,1,1,1,m,0,0,Moving sealed plates with an actuator: a major practical problem.
+39,Self-Organizing Nano-Whiskers,compliant hairy / flocked surfaces,2,1,1,l,0,0,Unproven drag benefit; durability.
+40,Electrostatically Charged Surface,electrodynamic dust shields,1,0,0,m,0,0,A charged surface attracts droplets by polarisation; it does not repel them.
+41,Thermal Insulation with Ventilation Channels,ventilated roofs,0,2,2,h,0,0,"Standard (natural, not forced, convection)."
+42,Rain-shedding Surface for Antenna Radome,hydrophobic radome coatings,0,2,2,h,0,0,Commercial.
+43,Thermo-Electric Cooling Panels,solar thermoelectric cooling,0,2,0,h,0,0,"Works, but too heavy and power-hungry for the limits."
+44,Piezoelectric Fog Collector,electrostatic and triboelectric/wind-powered fog collectors,2,1,1,m,0,0,Piezo charge is too small and intermittent to hold a collecting field.
+45,Plasma-Enhanced Nanostructured Film,nanostructured hydrophobic films,1,0,1,m,0,0,Hydrophobicity does nothing in air; nano-roughness does not thin the boundary layer.
+46,Shape Memory Alloy Reinforcement,SMA hybrid composites (embedded SMA wires),1,1,1,h,0,0,Known idea; dense SMA wire adds mass for little stiffness.
+47,Woven Fiberglass Mesh with Hydrophilic Coating,coated mesh fog collectors,0,2,2,h,0,0,Standard.
+48,Magnetic Field-Induced Slip Layer,none,3,0,0,h,0,0,Water is only weakly diamagnetic; no useful slip.
+49,Electrothermal Microgripper,electrothermal MEMS microgrippers,0,2,0,h,1,0,"Nano-object scale, not wafers."
+50,Pulsating Heat Pipe Heat Exchanger,pulsating heat pipe heat exchangers (Akachi),1,2,2,m,0,0,Known device class; workable.
+51,Passive Oxygen Exchange Membrane for Underwater Sensors,dense / mixed-matrix gas-permeable membranes,0,2,2,h,1,0,Standard.
+52,Superhydrophobic Coating with Nanopillars,superhydrophobic / air-layer hull coatings,0,1,1,h,0,0,Air layer collapses at service speed; durability unsolved.
+53,Truss Reinforced Composite,micro-lattice / truss-core panels,1,2,2,h,0,0,Known.
+54,Magnetic Responsive Photonic Nanochains for Saturated Green Security Film,magnetically assembled photonic nanochains,0,2,1,h,1,0,Known (published); a gel matrix is a poor banknote film.
+55,Fog Water Collector for Mountain Village,large fog collector nets,0,2,2,h,1,0,Standard.
+56,Honeycomb Core Sandwich Panel,honeycomb sandwich panels,0,2,2,h,0,0,Standard.
+57,Bio-Inspired Microchannel Heat Exchanger,leaf-vein / fractal microchannel heat sinks,0,2,2,h,0,0,Widely published.
+58,Chiral Liquid Crystal Film,cholesteric security films,0,2,2,h,0,0,Used on banknotes.
+59,Capillary Force Gripping Pads,capillary adhesion pads,0,1,0,h,0,0,Same as above.
+60,Hull Form Optimization for Resistance Reduction,"hull-form optimisation (NURBS, evolutionary)",0,2,0,h,1,0,Not a surface treatment.

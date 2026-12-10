@@ -1,0 +1,126 @@
+# Revision notes for paper.html (6 December 2026)
+
+The first draft was revised against two checklists:
+
+- how bio-inspired design (BID) papers are written up, from `research_notes/BID evaluation methods/00_synthesis.md` §4;
+- the writing rules given for this project.
+
+## Checked against how BID papers are written
+
+| Convention in BID and design journals | In the paper |
+|---|---|
+| Introduction and gap; background on how ideas are evaluated | §1 and §2, with Table 1 comparing the closest AI systems |
+| Research questions and hypotheses stated before the method | Table 3 (RQ1–RQ5). The hypothesis was added in revision: a far organism should beat no source, the nature sentence and the same principle without biology. |
+| Conditions and controls, including no-example, engineered-example and "think about nature" arms | E4 and E5 sources. The matched-distance control (far principle) is named as the arm earlier studies lacked. |
+| Metric definitions: Shah's measures, SAPPhIRE novelty, Linsey's feasibility tree | Table 2 and §4. Linsey's scale is cited to her thesis [22]; Vandevenne et al. [9] report its reliability. |
+| Inter-rater reliability | Rater–rater κ of 0.76 reported as the reference. Judge κ is given next to it, as BlenderLLM does. |
+| Results one subsection per question | §5.1–§5.5, plus §5.6 for the close reading |
+| A main table of conditions × measures | Tables 4 and 5 |
+| A single ablation table | Table 4 (who sets the numbers, who chooses) |
+| An example table with flags (BioSpark style) | Table 7 |
+| A failure taxonomy | End of §5.6 (four kinds) |
+| Limitations and threats to validity | §7 |
+| Pre-registration (rare in BID) | Pass marks written before scoring, stated in §4 |
+
+**Cuts made to reach 6 pages:**
+
+- the funnel figure, whose counts are now in the text of §5.6;
+- the pilot's judged practicality and novelty comparison;
+- a repeated point in the discussion.
+
+## Checked against the writing rules
+
+- **Terms.**
+  - "Requirement card" and "solution card" are used as named.
+  - Every defined term (Table 2) keeps one meaning throughout.
+  - In revision, "novel" for our own outcome became "new" (defined in Table 2). "Novelty" is kept only for the measure used in the literature.
+  - "Blueprint" was removed because it was not defined; "engineering analogue" became "engineered analogue" everywhere.
+  - SAPPhIRE's seven elements are now listed where "concept" is defined.
+- **No mechanism details.** The paper names design models and checks without their equations or prompts; those are in the experiments file and the repository.
+- **Key diagrams only.**
+  - Figure 1 shows the two paths.
+  - The funnel figure was cut because Table 7 and the text carry it.
+- **Readable without this project's history.** Earlier names (Mode A/B, physics card, NOBIO) do not appear. Rates are given with their run counts or denominators where space allows (Tables 4–6 give them in captions or cells).
+- **Length:** 6 pages including references.
+
+## Corrections made while writing
+
+- **The "fewer than 1% with more than 95% confidence" estimate** in `../experiments.md` (E5-R2 and E5-R3) and `../novel_concepts_reading.md` was a judgement made in conversation, not a computed bound.
+  - The paper reports the computed bound instead: 0 of 50 random generated concepts gives a one-sided 95% upper bound of 5.8%.
+  - It also reports the targeted screens (0 of 57, 0 of 39) as evidence, without a bound, because they are not random samples.
+- **Citations.** Uncited references [15] and [18] are now cited: [15] for the nature instruction and [18] for counting split votes as undecided. References [22] (Linsey's thesis) and [23] (BlenderLLM) were added.
+
+## Third-party review (8 December 2026)
+
+An independent reviewer agent, with no access to this conversation, reviewed the paper and every supporting file (`third_party_review.md`). It scored the work 5.5/10 overall, and B+ to A− as a project report. Every MUST-FIX item was checked against the data before it was changed.
+
+**Fixed in the paper (all 11 MUST-FIX):**
+- **M1.** "None checks whether an idea works" became "few check". Luu et al. 2025 (lab tests) is cited and added to Table 1.
+- **M2.** [14] and [16] are no longer cited for LLM memorisation. That claim now rests on our own E2 pilot.
+- **M3.** The planned optimiser-versus-feedback test (+11 points, Holm p = 0.37) is reported, with run counts and the note that the variants favour the optimiser.
+- **M4.** §5.2 uses base-card numbers (+35/+11/+35; −9/+6/+16), the paper's declared unit.
+- **M5.** The main result is scoped:
+  - "new" means a new physical effect;
+  - the 5.8% bound applies to the AI rater's judgement;
+  - the five application-level gaps are reported.
+- **M6.** The AI rater is disclosed in the abstract and §4: its version was not recorded, it is not independent of the study, it had prior exposure to judge-passed titles, and κ 0.76 is between two copies of one model.
+- **M7.**
+  - The title no longer says "Physics-Checked".
+  - Figure 1b draws the concept checks as language-model judges and says neither passed.
+  - Table 1's row for this work is qualified.
+- **M8.**
+  - The first reading is labelled unblinded and from memory.
+  - "Seven shape-memory-alloy grips" became four, plus one magnetic-shape-memory gripper.
+- **M9.** The source comparisons are labelled descriptive, and RQ4's biology question is stated as open.
+- **M10.** The validation sets are 275 unique ratings, not 335.
+- **M11.** The undefined "wrong organism" control was removed.
+
+**SHOULD-FIX items done:**
+- the missing related work (5 papers plus Jansson & Smith);
+- the Keshwani and Fu citations softened;
+- the style failure (AUC) shown;
+- same-family judge disclosed;
+- §5.3 compares matched arms;
+- E3/E4 limitations added;
+- the audit's reference described;
+- the morpho example dated;
+- "the system optimises every model" corrected;
+- E1 caveats added;
+- terms: physically valid, engineered analogue, rater, one nature sentence;
+- Table 6 denominators;
+- "failed 8 and left 3 undecided";
+- discussion hedged and conclusion scoped;
+- reference details completed;
+- E1's fourth identifier added to Table 3.
+
+**Also fixed:**
+- `paper/experiments.md`: E3 base-card numbers and the planned test; the E4 nature sentence; the prior-art counts; the J inference; the E5 and C1 scoping.
+- `reading_list.md`: the SAPPhIRE levels; the roles of [14]–[16] and [20]; the new references.
+- `../experiments.md`: "six" became "seven" unaudited design models.
+
+**Still open:**
+- **Human ratings.** A small packet for 2–3 human raters is ready in `../human_review/`.
+- **A licence file.** This is the author's decision.
+- **Model revisions and vLLM version.** They were not recorded; see `../REPRODUCE.md`.
+- **The per-concept prior-art file.** It is not committed because it holds third-party abstracts.
+- **The morpho example.** It has not been rerun with the corrected reflector equations.
+
+## Corrections after the six-agent review (9 December 2026)
+
+Six read-only agents reviewed measurement, generation, the design path, statistics, code and positioning. These corrections were made to the paper; the theme and conclusions are unchanged.
+
+- **Intervals over 6 base cards:** the methods now say t-intervals are used for the 6 base cards (percentile bootstrap was too narrow). The 32B optimiser-versus-feedback interval is now −29 to +50 (was −15 to +37 in `experiments.md`).
+- **v10 feedback result:** the 48 cards are 12 from each of 4 families, so Holm p = 3×10⁻⁵ is stated as valid for these four families only.
+- **Optimiser losses on storage and radiative cooling:** the paper now says all 49 optimiser failures passed its own checks but broke limits only the final calculation applied (storage density; panel leakage); later design models add them, but v10 was not rerun.
+- **Physics-model faults disclosed:** the radiative-cooling scorer ignores net cooling; heat-exchanger area and U are not tied to geometry; the axial-conduction correction jumps at equal flow rates. The heat-exchanger gain is called provisional; Limitations updated.
+- **Pass-mark verdicts:** physics κ 0.54 (CI 0.36–0.70) and style AUC 0.67 (CI 0.62–0.72) are marked inconclusive (amber) rather than failed; the physics check still fails its stability mark, so "no measure passed all its marks" stands.
+- **Related work:** AskNatureGPT (Chen et al., J. Eng. Des. 2026) added to Section 2 and Table 1 as [31].
+- **Length:** body font 9.7 → 9.5 pt and references 7.4 → 7.2 pt, and three passages shortened, to stay at 6 pages.
+
+Not changed (need new runs): rerunning v10 with matched screens, fixing the three physics faults, and the photo-centred directions listed in the suggestions document.
+
+## Self-contained terms (9 December 2026)
+
+- Table 2 is now a full glossary (32 terms in six groups), so the paper can be read without the repository. Added: bio-inspired design, base card and variant, compatible design model, language model and open-weight, optimiser, physics feedback, generator, rater instance, nature sentence, known and far organism, far principle, known use, innovation, automatic measure (physics check, novelty check), pass mark, development and held-out sets, restated known solution, dated invention, repeat, design fixation. Statistical terms (points, sign-flip test, Holm, planned/exploratory, CI, Clopper–Pearson, κ, AUC) are defined in Section 4.
+- One name per idea throughout: "repeat" replaces "seed"; "variant" replaces "choice-sensitive card"; "known use" replaces "known transfer"; "restated known solution" replaces "known solution (control)"; "physics check" replaces "physics judge"; "feasible" replaces "works/workable"; "requirement card" replaces "brief"; "design model" replaces "design family"; "rater instance" replaces "second Claude instance/AI agent"; "rebuilt" replaces "new" when describing checks, so "new" keeps only its defined meaning.
+- Keywords line added under the abstract. Still 6 pages (margins 12/15 mm, body 9.3 pt).

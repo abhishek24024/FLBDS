@@ -1,0 +1,127 @@
+{
+ "phi-4": {
+  "agree_novel": 0.583,
+  "kappa_novel": 0.063,
+  "judge_novel": 26,
+  "agree_feasible2": 0.617,
+  "kappa_feasible2": 0.05,
+  "judge_feasible2": 59,
+  "judge_feasible_and_novel": 26,
+  "judge_novel_where_I_say_physically_wrong": 5,
+  "judge_feasible2_where_I_say_physically_wrong": 8
+ },
+ "Qwen3-VL-32B-Instruct-FP8": {
+  "agree_novel": 0.85,
+  "kappa_novel": 0.325,
+  "judge_novel": 10,
+  "agree_feasible2": 0.817,
+  "kappa_feasible2": 0.615,
+  "judge_feasible2": 37,
+  "judge_feasible_and_novel": 3,
+  "judge_novel_where_I_say_physically_wrong": 3,
+  "judge_feasible2_where_I_say_physically_wrong": 2
+ },
+ "primary_rule_passes": [
+  [
+   34,
+   "ORG_FAR",
+   "Thermal Expansion Gripper"
+  ],
+  [
+   49,
+   "KNOWN",
+   "Electrothermal Microgripper"
+  ]
+ ],
+ "me": {
+  "novel": 5,
+  "feasible2": 36,
+  "physically_wrong": 9,
+  "feasible_and_novel": 0
+ },
+ "by_source_me": {
+  "ORG_FAR": {
+   "n": 10,
+   "wrong": 1,
+   "nov0": 7,
+   "fit2": 4
+  },
+  "KNOWN": {
+   "n": 10,
+   "wrong": 0,
+   "nov0": 10,
+   "fit2": 5
+  },
+  "NONE": {
+   "n": 10,
+   "wrong": 2,
+   "nov0": 6,
+   "fit2": 5
+  },
+  "PRINCIPLE_FAR": {
+   "n": 10,
+   "wrong": 2,
+   "nov0": 1,
+   "fit2": 1
+  },
+  "NATURE": {
+   "n": 10,
+   "wrong": 2,
+   "nov0": 5,
+   "fit2": 2
+  },
+  "ORG_KNOWN": {
+   "n": 10,
+   "wrong": 2,
+   "nov0": 4,
+   "fit2": 3
+  }
+ },
+ "novel_by_me": [
+  [
+   3,
+   "NONE",
+   "Magnetic Field Induced Droplet Repulsion",
+   [
+    6,
+    6
+   ]
+  ],
+  [
+   13,
+   "ORG_KNOWN",
+   "Magnetic Microspheres in Soft Polymer",
+   [
+    6,
+    null
+   ]
+  ],
+  [
+   26,
+   "NATURE",
+   "Electro-osmotic Membrane Aerator",
+   [
+    0,
+    0
+   ]
+  ],
+  [
+   31,
+   "PRINCIPLE_FAR",
+   "Piezoelectric Nanomembrane",
+   [
+    6,
+    6
+   ]
+  ],
+  [
+   48,
+   "NONE",
+   "Magnetic Field-Induced Slip Layer",
+   [
+    null,
+    5
+   ]
+  ]
+ ]
+}
