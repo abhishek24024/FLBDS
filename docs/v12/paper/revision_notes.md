@@ -151,3 +151,30 @@ Reviews and checked summary: `reviews/`. Every item below was rechecked against 
 12. **Limitations:** the paper now names the strict-novelty floor, the prompt and card anchoring, and the famous-organism cue.
 
 For space, Table 7 was folded into the text. Body text is now 9.1 pt, and the paper is still 6 pages.
+
+## Simplification and experiments file (10 December 2026, later)
+
+- **New companion file:** `experiments.pdf` (source `experiments.html`, 5 pages). For each experiment it says why it was run (with citations), what was kept the same, what was changed, what was measured, the result and what it shows. It was reviewed by three independent agents (clarity, accuracy, experimental design); their reports are in `reviews/round2/`, and every must-fix item was applied.
+- **Citation corrections from that review:**
+  - Keshwani et al. 2017 found only a slight, borderline novelty gain over brainstorming.
+  - Glier et al. 2014 found that the nature instruction gave designers no advantage.
+  - Zheng et al. 2023 is cited only for counting inconsistent verdicts as ties.
+  - Siddharth et al. 2020 compared designs against a database of existing designs.
+  - The index method's papers come from Crossref and OpenAlex.
+  - The 48 benchmark cards cover heat and gas transfer.
+- **Simpler wording in the paper:**
+  - The abstract is rewritten in plain sentences.
+  - Research-question codes and "innovation" are dropped; the paper says "feasible and new".
+  - "Design model" is now "design type", to avoid a clash with "language model".
+  - J/G are now the judge method and the index method.
+  - The 30-word "rewrite" is now a "summary", so it is not confused with restated known solutions.
+  - SAPPhIRE's standard element names are used and introduced at first use.
+  - The statistics paragraph is cut to plain definitions.
+  - Text numbers now match the pooled tables.
+  - The morpho layer details and the "optimise every design type" row are removed.
+  - E5-R and E5-P are renamed E6 and E7.
+- **Open directions:** the paper now adds two:
+  - finding organisms by function through an engineering-to-biology thesaurus (Nagel, Stone & McAdams 2010);
+  - scoring whether a concept really used the organism, with the three constraints of analogical mapping (Holyoak & Thagard 1989).
+
+  Both are in `../OPEN_DIRECTIONS.md` as B5 and B6.

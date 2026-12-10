@@ -1,5 +1,7 @@
 # Experiments and results
 
+> **Read [experiments.pdf](experiments.pdf) instead** (source: `experiments.html`); it is the simplified, reviewed version sent with the paper. This file keeps implementation details and uses older names: design model = design type, E5-R = E6, E5-P = E7, J = judge method, G = index method, choice-sensitive card = variant.
+
 This file accompanies the paper ([paper.pdf](paper.pdf)). For each experiment it gives:
 
 - the goal;

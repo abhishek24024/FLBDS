@@ -111,6 +111,22 @@ Only start this section once A2 and A4 pass.
 - **Power:** estimate the number of concepts needed from the rates observed in B1 before running. With rates near 1–2%, several thousand concepts per source may be needed.
 - **Success:** far organism against far principle without biology, with a confidence interval narrow enough to rule effects in or out.
 
+### B5. Find organisms by function with an engineering-to-biology thesaurus (S–M)
+
+- **Source:** Nagel, Stone & McAdams (2010), *An engineering-to-biology thesaurus for engineering design*, ASME IDETC, 117–128 (doi 10.1115/DETC2010-28233). It maps each engineering function term (for example "separate", "store", "transfer") to the words biologists use for the same function.
+- **What we use now:** nothing from it directly. Biology and engineering are linked through a shared physical effect (the fixed list of 77), which is a different level from the thesaurus's function words. The organisms in E4–E5 were hand-picked from documented bio-inspired designs, so they are famous, and the name alone recalls the known use (E2).
+- **Why:** this famous-organism cue is a confound in E5: removing the biology from a far organism also removes the cue to its known use (review R1). Organisms found from the requirement's function, through the thesaurus, need not be famous, and "far" could be defined by function distance rather than by documented use.
+- **Experiment:** feasible and new, source used = f(how organisms are found: hand-picked famous / found through the thesaurus | requirement cards, generator, validated measures).
+- **Success:** a pool of less famous organisms whose known use the language model cannot recall from the name (E2 recall well below 100%), usable in B4.
+
+### B6. Check whether a concept really used the organism (S)
+
+- **Source:** Holyoak & Thagard (1989), *Analogical mapping by constraint satisfaction*, Cognitive Science 13(3):295–355 (doi 10.1207/s15516709cog1303_1). Their ACME model treats an analogy as good when the mapping (1) keeps the source's structure (consistent one-to-one correspondences), (2) pairs elements of similar meaning, and (3) serves the goal.
+- **What we use now:** only the spirit of it. Matching by a shared physical effect rather than by appearance follows the same idea that structure, not surface, carries an analogy. We do not score mappings.
+- **Why:** E4 showed the models adopt an organism's design almost always, and the paper cannot tell real transfer of the mechanism from copying the organism's look or name. The reviewers asked how often concepts actually used the source.
+- **Experiment:** for each concept, ask the model (or raters) to list its organism-to-design correspondences, then score them on the three constraints. Function: mapping score, share of concepts that really transfer = f(source | concepts from E5 or B4, rubric).
+- **Success:** human raters agree on the mapping scores (κ ≥ 0.6), and the score separates concepts that use the organism's mechanism from those that only name it.
+
 ## C. Strengthen the design path
 
 ### C1. Audit the remaining 7 design models (M)
