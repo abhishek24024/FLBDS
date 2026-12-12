@@ -213,3 +213,11 @@ All numbers below were rechecked against docs/v12/results and docs/v10/results_7
 - Glossary: "design fixation" defined inline instead; "repeat" notes that E5 redraws the organism.
 
 Not done: human raters; retitling; rerunning the earlier benchmark; Figure 1 and reference font size; trimming the glossary further.
+
+## Round 4b (12 Dec 2026): own re-read
+
+- §6: biology's null now attributed correctly: planned tests in E3a and E4 found no benefit; in E5 no source comparison could be trusted.
+- §9: E4 "did not improve" → "did not significantly improve" (6 base cards; no difference could reach significance).
+- §2: the two human-designer studies [34, 35] moved from the AI-systems sentence to the controlled-experiments sentence.
+- §6: "13 of 23" stated as "about half (13 of 23)"; the count is a judgement (12–14 depending on wording).
+- §5.4 "two blinded samples"; report date 12 December 2026 in both files.
