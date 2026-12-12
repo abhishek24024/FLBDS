@@ -178,3 +178,19 @@ For space, Table 7 was folded into the text. Body text is now 9.1 pt, and the pa
   - scoring whether a concept really used the organism, with the three constraints of analogical mapping (Holyoak & Thagard 1989).
 
   Both are in `../OPEN_DIRECTIONS.md` as B5 and B6.
+
+## Round 3 (12 Dec 2026): fixes from the six journal-criteria reviews (reviews/round3/)
+
+Text-level must-fix items applied; paper still 6 pages, experiments file 6 pages; Word versions regenerated.
+
+- Cited Keshwani & Casakin 2024 (Biomimetics 9(6):344) in §2 and §4: biology vs distant-engineering analogies, no novelty difference. "Controls earlier studies lacked" → "not yet used in AI bio-inspired design"; the far principle is now framed as keeping the mechanism and removing only the biology.
+- Table 1: image column replaced by "Control without biology"; Luu et al. now credited with a model judge after a keyword search; Xiao et al. added; moved to the top of §2.
+- SAPPhIRE order in §2 now matches the novelty score and the code (effect, phenomenon, input), citing [3, 4].
+- Abstract and §9: 24%/55% labelled as the earlier benchmark; the optimiser comparison called inconclusive; "beat eight attempts" → "exceeded (not tested)".
+- §5.4: "below 5.8%" stated as a one-sided bound; rates of 1–3% cannot be excluded. Abstract adds "under a strict definition of new".
+- Rater: its rubric asks the judge's five physics questions, and neither rater nor judges saw the cards' numbers (§4, §5.5, §7).
+- Cards: §6 and §7 now say several cards name the known solution's principle, a second explanation of the null result; lesson (4) replaced with "write cards without naming a working principle".
+- Table 4: fixed-rule and random rows folded into the caption; row 3 compared only with them.
+- [16] and [18] described as the sources say; [29] updated to J. Mech. Des. 148(7):071704, 2026.
+
+Not done (needs new work or a decision): human raters on the held-out sets; retitling around the evaluation (C1); rerunning the benchmark; split of §5.2; reference titles and DOIs throughout.
