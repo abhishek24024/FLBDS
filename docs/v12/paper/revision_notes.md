@@ -194,3 +194,22 @@ Text-level must-fix items applied; paper still 6 pages, experiments file 6 pages
 - [16] and [18] described as the sources say; [29] updated to J. Mech. Des. 148(7):071704, 2026.
 
 Not done (needs new work or a decision): human raters on the held-out sets; retitling around the evaluation (C1); rerunning the benchmark; split of §5.2; reference titles and DOIs throughout.
+
+## Round 4 (12 Dec 2026): fixes from the three reviews (reviews/round4/)
+
+All numbers below were rechecked against docs/v12/results and docs/v10/results_72b before use. Paper 6 pages; experiments file 6 pages; Word versions regenerated.
+
+- Subtitle: "Physics Models … Blinded Ratings" → "Physics Equations … Blinded AI Ratings". Main title question kept (author's decision pending).
+- Abstract: earlier-benchmark percentages removed; "none of 110 concepts rated blind"; adds that many cards named the known solution's principle.
+- Pooled blinded ratings: 0 of 110 generated concepts feasible and new (50 random + 60 held out); bound 2.7% (was 5.8% on 50). All ten rated new were physically wrong. Table 5 rater columns now pooled (22 per source).
+- Exploratory (unplanned, AI-rated): far organism 16/22 identical to prior art vs far principle 5/22, Fisher p = 0.002. Reported in §5.4; §6 now says no planned test detected an effect of biology.
+- Cards: 13 of 23 name the known solution's principle, and every card's variable names point to a design type. Now the second explanation in §6; lessons 3–4 marked as untested recommendations.
+- E3 split into (a) the earlier benchmark and (b) the variants, in Table 3 and §5.2; feedback gain without radiative panels and heat exchangers: 37.5% → 62.5%.
+- Rater instances disagreed: 35 vs 47 of 100 called physically wrong (§7). Conclusion says ratings came from an AI model.
+- "Design type" used instead of "model" for the 11 types; "physics verdict" → "physics check"; feasible = "meets its card at least in part" (matches code, fit ≥ 1).
+- §5.6 counts explained (rest valid but missing their card, or unclear; the 5 without prior art are all physically wrong).
+- §1: novelty is judged against known or found solutions [5, 34], not "from memory".
+- Cited Lenau, Keshwani, Chakrabarti, Ahmed-Kristensen, Biocards and level of abstraction, ICED 2015 [35].
+- Glossary: "design fixation" defined inline instead; "repeat" notes that E5 redraws the organism.
+
+Not done: human raters; retitling; rerunning the earlier benchmark; Figure 1 and reference font size; trimming the glossary further.
