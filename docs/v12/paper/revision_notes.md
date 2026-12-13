@@ -232,3 +232,20 @@ Not done: human raters; retitling; rerunning the earlier benchmark; Figure 1 and
 - "13 of 23" now "by our reading"; radiative panels "the largest part" of the gain (48%).
 - References: [29] adds Ahmed; [13] 025004; [24] 2025.
 - To stay at 6 pages: shortened §8 item (2), a §5.2 sentence, §5.6 gaps sentence, §7 small-sets sentence; dropped two repeated source descriptions.
+
+## Round 6 (13 Dec 2026): fixes from the code-level methodology audit (reviews/round6/)
+
+Each item below was checked in the code or data by the main session unless marked (reviewer).
+- "New" redefined to match the code (`r_common.py:336-351`): the most abstract differing element is the physical effect or above (score ≥ 3), so a new concept may share an effect but differ in phenomenon or input. Limitations wording to match.
+- Far principle: written by hand in plain words; drops technical terms; the jewel-beetle version (B19) describes a different optical mechanism (twisted stack vs multilayer reflector). Stated in Table 2, §4, §7 and the experiments file.
+- Restated known solutions keep their own source paper in their prior art (`e5_controls.py:4`); Table 6 caption and experiments file now say those rows mainly test paraphrase matching.
+- Rater rubric: five physics questions only for the 100 physics ratings; the 110 novelty ratings used the overall 0–6 / 0–2 rubric.
+- 76 effects, not 77 (`r_common.EFFECTS`).
+- 275 ratings = 277 rows with 2 concepts rated twice; 115 development = 60 + 57 − 2.
+- Pass marks: git confirms "before scoring" only for the held-out tests in Table 6 (bb9db1b before 7e78038; 0724648 before 2ef22d4).
+- "241 of 498" marked as from the audit log (the saved file is the post-fix audit).
+- Storage conductivity still free; tying it to the matrix fraction changed no storage label (reviewer rerun, M1).
+- E3b: "35 of 37" now "within each base card".
+- [8] removed from "compared biology with an engineered example" (Fu et al. used patents).
+- Subtitle "Physics Equations" → "Physics Checks"; §6 nulls "detected no benefit … small or on a faulty benchmark".
+- Space: §8 shortened; "Summary" folded into §5.5; two sentences trimmed; reference line spacing 1.02 → 1.0 (font unchanged).
