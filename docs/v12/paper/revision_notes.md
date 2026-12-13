@@ -221,3 +221,14 @@ Not done: human raters; retitling; rerunning the earlier benchmark; Figure 1 and
 - §2: the two human-designer studies [34, 35] moved from the AI-systems sentence to the controlled-experiments sentence.
 - §6: "13 of 23" stated as "about half (13 of 23)"; the count is a judgement (12–14 depending on wording).
 - §5.4 "two blinded samples"; report date 12 December 2026 in both files.
+
+## Round 5 (13 Dec 2026): fixes from the two reviews (reviews/round5/)
+
+- Corrected my round-4 misreading of the unplanned E5 comparison (rechecked on the pooled blind ratings). Far principle is the outlier: 5/22 identical to prior art (others 11–16) but 8/22 physically wrong (others 2–5); far organism 16/22 is like none (14/22). Its plain rewording (e.g. no "Cassie state", which is in the lotus card) is a second difference. §5.4 rewritten; the E5 claim removed from §6.
+- E3b (checked in analysis_fair.json, per-base results): all models near chance on the structural base cards; the larger models' edge over random comes from the heat cards, where one design type fits 35 of 37 variants.
+- Cited Cheong, Hallihan, Shu 2014 (AI EDAM 28(1):27–47) and Mak, Shu 2008 (Res. Eng. Des. 19(1):21–28), both checked on Crossref, next to the anchoring result in §5.3.
+- Table 1 column renamed "Same mechanism, biology removed" (fair to Xiao et al.).
+- Abstract: physics-feedback gain "partly on design types with known faults".
+- "13 of 23" now "by our reading"; radiative panels "the largest part" of the gain (48%).
+- References: [29] adds Ahmed; [13] 025004; [24] 2025.
+- To stay at 6 pages: shortened §8 item (2), a §5.2 sentence, §5.6 gaps sentence, §7 small-sets sentence; dropped two repeated source descriptions.
