@@ -41,20 +41,20 @@
     {
      "card_id": "THM_PCM_STORAGE",
      "feasible": true,
-     "min_margin": 0.25632839514619493,
+     "min_margin": 0.12977766352391773,
      "regime_ok": true,
      "regime_notes": [],
      "best_design": {
-      "thickness_m": 0.010714222990139466,
-      "k_eff_W_mK": 0.8933157222539084,
-      "matrix_volume_fraction": 1.746742486885555e-06,
-      "matrix_density_kg_m3": 1883.0781364769393,
-      "matrix_specific_heat_J_kgK": 653.7530982116992,
-      "pcm_density_kg_m3": 1388.1942581387693,
-      "pcm_latent_heat_J_kg": 259998.04413852628,
-      "pcm_specific_heat_J_kgK": 2007.2145129900903
+      "thickness_m": 0.023205899662285204,
+      "k_eff_W_mK": 1.7388105523570372,
+      "matrix_volume_fraction": 1.9006524052955774e-07,
+      "matrix_density_kg_m3": 2659.0339740889785,
+      "matrix_specific_heat_J_kgK": 856.1506359425962,
+      "pcm_density_kg_m3": 750.0005530937979,
+      "pcm_latent_heat_J_kg": 199802.9011085813,
+      "pcm_specific_heat_J_kgK": 2662.5387073963684
      },
-     "binding_constraint": "areal_mass_kg_m2"
+     "binding_constraint": "volumetric_latent_heat_J_m3"
     }
    ]
   },
@@ -90,20 +90,20 @@
     {
      "card_id": "THM_PCM_STORAGE",
      "feasible": false,
-     "min_margin": -0.08938485443030704,
+     "min_margin": -0.10259640358711905,
      "regime_ok": true,
      "regime_notes": [],
      "best_design": {
-      "thickness_m": 0.010553016661475557,
-      "k_eff_W_mK": 0.40584587386948867,
-      "matrix_volume_fraction": 1.4288281741769993e-06,
-      "matrix_density_kg_m3": 2101.924895901171,
-      "matrix_specific_heat_J_kgK": 667.6300722296763,
-      "pcm_density_kg_m3": 1032.2955762708223,
-      "pcm_latent_heat_J_kg": 259999.24965968425,
-      "pcm_specific_heat_J_kgK": 2793.1917920191463
+      "thickness_m": 0.014701269774334034,
+      "k_eff_W_mK": 0.8231658221164427,
+      "matrix_volume_fraction": 2.1363786889549985e-07,
+      "matrix_density_kg_m3": 2360.2674877226286,
+      "matrix_specific_heat_J_kgK": 924.4483843884365,
+      "pcm_density_kg_m3": 750.0002853468895,
+      "pcm_latent_heat_J_kg": 253156.03794721855,
+      "pcm_specific_heat_J_kgK": 1906.8705705868451
      },
-     "binding_constraint": "areal_mass_kg_m2"
+     "binding_constraint": "volumetric_latent_heat_J_m3"
     }
    ]
   },
@@ -124,18 +124,18 @@
     {
      "card_id": "THM_PCM_STORAGE",
      "feasible": true,
-     "min_margin": 0.43406784247629443,
+     "min_margin": 0.25201482321480756,
      "regime_ok": true,
      "regime_notes": [],
      "best_design": {
-      "thickness_m": 0.013667309517403182,
-      "k_eff_W_mK": 0.8617886771197444,
-      "matrix_volume_fraction": 5.21848389897217e-06,
-      "matrix_density_kg_m3": 6192.534646249263,
-      "matrix_specific_heat_J_kgK": 432.8757009577991,
-      "pcm_density_kg_m3": 1242.1845859242158,
-      "pcm_latent_heat_J_kg": 259998.84189258577,
-      "pcm_specific_heat_J_kgK": 2292.2447481511344
+      "thickness_m": 0.029919351303217906,
+      "k_eff_W_mK": 1.709749734624007,
+      "matrix_volume_fraction": 9.488245542588202e-08,
+      "matrix_density_kg_m3": 5473.749343580935,
+      "matrix_specific_heat_J_kgK": 479.53750205904134,
+      "pcm_density_kg_m3": 750.000268274278,
+      "pcm_latent_heat_J_kg": 171737.26234830543,
+      "pcm_specific_heat_J_kgK": 2362.641456286202
      },
      "binding_constraint": "latent_capacity_J_m2"
     },
@@ -605,17 +605,17 @@
     {
      "card_id": "OPT_BRAGG_STRUCTURAL_COLOR",
      "feasible": true,
-     "min_margin": 0.47788974844155785,
+     "min_margin": 0.39288536059056817,
      "regime_ok": true,
      "regime_notes": [],
      "best_design": {
-      "n_layer1": 1.8697127747959486,
-      "thickness_layer1_m": 6.470066151474166e-08,
-      "n_layer2": 2.2559147858964064,
-      "thickness_layer2_m": 6.269354787393051e-08,
-      "n_pairs": 8.739648710337612
+      "n_layer1": 2.4956416242329413,
+      "thickness_layer1_m": 5.7198617645728336e-08,
+      "n_layer2": 2.214705002457195,
+      "thickness_layer2_m": 5.3185862246895645e-08,
+      "n_pairs": 11.250707834763624
      },
-     "binding_constraint": "peak_reflectance"
+     "binding_constraint": "total_thickness_m"
     }
    ]
   },
@@ -635,17 +635,17 @@
     {
      "card_id": "OPT_BRAGG_STRUCTURAL_COLOR",
      "feasible": true,
-     "min_margin": 0.6114983812754549,
+     "min_margin": 0.47836367562544657,
      "regime_ok": true,
      "regime_notes": [],
      "best_design": {
-      "n_layer1": 2.275086673944041,
-      "thickness_layer1_m": 4.840079128837753e-08,
-      "n_layer2": 2.526368837894111,
-      "thickness_layer2_m": 4.8670804694443664e-08,
-      "n_pairs": 12.759640542129773
+      "n_layer1": 2.580721736222685,
+      "thickness_layer1_m": 4.7618972089809106e-08,
+      "n_layer2": 2.420727149098197,
+      "thickness_layer2_m": 4.443449691746503e-08,
+      "n_pairs": 17.32381944683001
      },
-     "binding_constraint": "peak_reflectance"
+     "binding_constraint": "total_thickness_m"
     }
    ]
   },
@@ -665,15 +665,15 @@
     {
      "card_id": "OPT_BRAGG_STRUCTURAL_COLOR",
      "feasible": true,
-     "min_margin": 0.1111111059057278,
+     "min_margin": 0.11111110377223293,
      "regime_ok": true,
      "regime_notes": [],
      "best_design": {
-      "n_layer1": 1.4255171275020957,
-      "thickness_layer1_m": 1.6037380648995153e-07,
-      "n_layer2": 2.5791730599003784,
-      "thickness_layer2_m": 9.661785614406964e-08,
-      "n_pairs": 17.297991216842902
+      "n_layer1": 2.5891470509976355,
+      "thickness_layer1_m": 1.0182989678821381e-07,
+      "n_layer2": 1.4827544380918904,
+      "thickness_layer2_m": 1.4482125237676765e-07,
+      "n_pairs": 18.737562965796936
      },
      "binding_constraint": "peak_reflectance"
     }

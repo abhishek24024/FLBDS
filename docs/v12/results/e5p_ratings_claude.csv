@@ -1,0 +1,101 @@
+n,title,mechanism,applies,direction,conservation,size,difficult,feasibility_0_2,reason
+1,Electrostatic Fog Collector,yes,yes,yes,yes,yes,no,2,Charged mesh attracts polarisable fog droplets; electrostatic fog collection is demonstrated.
+2,Thermal Phase Change Material (PCM) Roof Panels,yes,yes,yes,yes,yes,no,2,PCM in the roof buffers the daytime load and sheds it at night.
+3,Honeycomb Core Sandwich Panel,yes,yes,yes,yes,yes,no,2,Honeycomb sandwich panels are the standard stiff light panel.
+4,Sharkskin-Inspired Microstructure,yes,yes,yes,yes,yes,no,2,Aligned riblets lower turbulent skin friction; the laminar wording is loose.
+5,Hygroscopic Layer with Phase Change Material,yes,yes,no,yes,yes,-,0,"Taking up moisture releases heat, and a PCM cannot store moisture."
+6,Reflective and Insulating Liner,yes,yes,yes,yes,yes,no,2,Reflection plus insulation cuts the heat load.
+7,Magnetic Field-Enhanced Gas Transfer,yes,yes,no,yes,yes,-,0,Aligned magnetic particles do not open gas paths; fillers lower permeability.
+8,Hydrogel Fog Collector,yes,yes,yes,yes,yes,no,2,Wetted gel sheets catch fog by impaction and drain once saturated.
+9,Jellyfish-Inspired Hydrogel Membrane,yes,no,yes,yes,yes,-,0,A hydrogel is water-filled and passes water; it does not respond to dissolved O2 or stop flooding.
+10,Electrostatically Charged Mesh,yes,yes,no,yes,yes,-,0,Fields attract polarisable water; they do not repel it.
+11,Moiré Pattern Interference Film,no,yes,yes,yes,yes,-,0,Moire patterns do not give a narrow-band interference reflection.
+12,Water Evaporation Cooling with Hydrophilic Membrane,yes,yes,yes,yes,yes,no,2,Wicked water evaporates and cools the roof.
+13,Honeycomb Core Sandwich Panel,yes,yes,yes,yes,yes,no,2,Honeycomb sandwich panels are the standard stiff light panel.
+14,Electrostatic Skin,no,yes,yes,yes,yes,-,0,Air molecules are neutral; charge cannot repel them or remove the no-slip contact.
+15,Electrostatically Charged Membrane,yes,yes,no,yes,yes,-,0,Charge attracts water; it does not repel it.
+16,Shape-Memory Alloy Gripper,yes,yes,yes,yes,yes,no,2,An SMA-driven clamp can hold a wafer mechanically.
+17,Vortex-Shedding Riblets,yes,yes,yes,yes,yes,no,2,Riblets lower turbulent skin friction; the vortex-shedding wording is wrong.
+18,Thermal Diode Heat Exchanger,yes,yes,no,yes,yes,-,0,Rectifying heat flow does not lower the forward thermal resistance.
+19,Flexible Hull Skin,yes,yes,yes,yes,yes,yes,1,"Compliant smooth coatings can cut friction, but the gain at ship scale is unproven."
+20,Surface-Textured Film with Superhydrophobic Coating,no,yes,yes,yes,yes,-,0,Superhydrophobicity does nothing for turbulent air friction.
+21,Twisted Truss Reinforcement,yes,yes,no,yes,yes,-,0,"Twisting struts lowers, not raises, their axial stiffness."
+22,Chiral Liquid Crystal Coating,yes,yes,yes,yes,yes,no,2,Cholesteric pitch gives Bragg reflection of blue.
+23,Multilayer Dielectric Mirror,yes,yes,yes,yes,yes,no,2,A dielectric stack reflects a narrow green band.
+24,Acoustic Fog Collector,yes,yes,yes,yes,yes,yes,1,Acoustic agglomeration is real but needs very intense sound over the fog stream.
+25,Dielectric Grating Film,yes,yes,yes,yes,yes,no,2,A resonant dielectric grating can reflect a saturated green.
+26,Acoustic Fog Condenser,yes,yes,yes,yes,no,-,0,"Low-frequency sound moves fog droplets with the air, giving negligible agglomeration."
+27,Thermo-Responsive Polymer Gripper,yes,yes,yes,yes,yes,no,2,Thermally switchable adhesives exist.
+28,Vortex Tube Heat Exchanger,yes,no,yes,yes,yes,-,0,"A vortex tube separates temperatures in a compressed gas, not in a liquid coolant."
+29,Osmotic Membrane Aerator,yes,yes,yes,yes,yes,no,2,Oxygen diffuses across a hydrophobic membrane down its partial-pressure gradient; 'osmosis' is a misnomer.
+30,Phase-Change Heat Pipe Array,yes,yes,yes,yes,yes,no,2,Heat pipes carry the heat; the PCM only adds storage.
+31,Microchannel Plate Heat Exchanger,yes,yes,yes,yes,yes,no,2,Microchannel plates give compact heat transfer.
+32,Thermally Activated Polymer Gripper,yes,yes,yes,yes,yes,no,2,Side-chain crystalline polymers are tacky warm and release when cooled.
+33,Thermal Insulation with Embedded Water Reservoir,yes,yes,yes,yes,yes,yes,1,"Evaporation and water mass buffer the load, but passive refilling of the reservoirs is unsolved."
+34,Thermo-Responsive Hydrogel Membrane,yes,no,yes,yes,yes,-,0,"A hydrogel passes water, and pores open to gas are open to water."
+35,Cactus-inspired Micro-needle Film,no,yes,yes,yes,yes,-,0,Micro-needles create no high-pressure layer; they add roughness and drag.
+36,Nanoporous Hydrogel Membrane,yes,no,yes,yes,yes,-,0,"A hydrogel passes water, and pressure compresses rather than swells it."
+37,Self-Healing Coating,yes,yes,yes,yes,yes,yes,1,A smoother hull has less friction; self-healing at hull scale under water is unproven.
+38,Magnetic Fluid Gripper,yes,no,yes,yes,yes,-,0,"The field acts on the ferrofluid, not on non-magnetic wafers or glass."
+39,Phase-Change Heat Transfer Core,yes,yes,yes,no,yes,-,0,PCM storage does not raise steady transfer between loops.
+40,Thermal Expansion Pads,no,yes,yes,yes,yes,-,0,A bimetallic strip bends; it gives no grip on flat smooth glass.
+41,Lotus Leaf-Inspired Microtextured Surfaces,yes,yes,yes,yes,yes,no,2,Soft microtextured pads adhere to glass by van der Waals contact; the lotus label is wrong.
+42,Capillary Adhesion Gripper,yes,yes,yes,yes,yes,no,2,Capillary bridges hold smooth wafers.
+43,Acoustic Fog Harvester,yes,yes,yes,yes,yes,yes,1,Acoustic agglomeration is real but needs very intense sound over the fog stream.
+44,Piezoelectric Droplet Collector,yes,yes,yes,yes,no,-,0,Fog droplets carry negligible kinetic energy.
+45,Thermally Responsive Film,yes,yes,yes,yes,yes,yes,1,Shape-changing riblet textures are possible but unproven.
+46,Thermal Battery with Phase Change Material (PCM),yes,yes,yes,yes,yes,no,2,PCM buffers the daytime solar load.
+47,Jewel Beetle-Inspired Multilayer Elicuticle Film,yes,yes,yes,yes,yes,no,2,A dielectric stack reflects near-infrared and passes visible.
+48,Electroactive Polymer Film with Adaptive Surface Texture,yes,yes,yes,yes,yes,yes,1,Active riblet-like textures can cut drag; water repellency is irrelevant in air.
+49,Superhydrophobic Polymer Coating,yes,yes,yes,yes,yes,yes,1,Plastron slip is real but the air layer does not survive at ship speed.
+50,Triangular Reflective Panels,yes,yes,yes,yes,yes,no,2,Reflecting sunlight and emitting mid-infrared cut the heat load.
+51,Shape Memory Alloy Struts,yes,yes,no,yes,yes,-,0,"Shape memory gives recovery, not stiffness; SMA is less stiff per mass than ordinary alloys."
+52,Thermally Conductive Venting Roof,yes,yes,yes,yes,yes,no,2,A vented roof lets buoyant hot air escape and cuts heat gain.
+53,Conical Microstructures with Grooves,yes,yes,no,yes,yes,-,0,"Conical grooves drive drops toward the base, keeping water on the glass rather than shedding it."
+54,Magnetohydrodynamic Heat Exchanger,yes,yes,yes,yes,no,-,0,"Lorentz forces in poorly conducting coolant are negligible, and a field damps rather than adds turbulence."
+55,Micro-Riblet Surface Coating,yes,yes,yes,yes,yes,no,2,Aligned riblets lower turbulent skin friction.
+56,Electroadhesive Gripper,yes,yes,yes,yes,yes,no,2,Electroadhesion and electrostatic chucks hold wafers and glass.
+57,Plasmonic Resonant Metasurface,yes,yes,yes,yes,yes,yes,1,"Plasmonic colour is real; a saturated, highly reflective green film is research-level."
+58,Reflective Microbubble Membrane,yes,yes,no,yes,yes,-,0,Lower reflectivity in high heat lets more sunlight in.
+59,Membrane Heat Exchanger with Electroosmotic Pumping,yes,yes,yes,yes,no,-,0,"Electro-osmotic pumping gives flows far below a coolant loop's, and pumping through the membrane mixes the loops."
+60,Electrostatic Boundary Layer Control,yes,yes,yes,yes,yes,yes,1,EHD or plasma flow control is real but weak at blade tip speeds.
+61,Capillary Adhesion Pads,yes,yes,yes,yes,yes,yes,1,A non-volatile liquid gives capillary adhesion in vacuum; space use is undeveloped.
+62,Van der Waals Force Gripper,yes,yes,yes,yes,yes,yes,1,Nanotube dry adhesives work by van der Waals contact but are research-level.
+63,Vibrational Membrane Aerator,yes,yes,yes,yes,yes,no,2,Vibration thins the water-side boundary layer and raises transfer.
+64,Vortex-Enhanced Heat Exchanger,yes,yes,yes,yes,yes,no,2,Internal ridges and vortices raise tube-side heat transfer.
+65,Microstructured Superhydrophobic Coating,yes,yes,yes,yes,yes,no,2,A Cassie-state coating sheds drops and carries dust away.
+66,Biomimetic DOPA-Coated Nanostructures,yes,yes,yes,yes,yes,no,2,Thin-film interference gives the green; the DOPA coating only aids adhesion.
+67,Phase Change Material (PCM) Roof,yes,yes,yes,yes,yes,no,2,PCM buffers the daytime solar load.
+68,Piezoelectric Fog Harvester,yes,yes,yes,yes,no,-,0,Fog droplets carry negligible kinetic energy.
+69,Thermoelectric Heat Pump,yes,yes,yes,yes,yes,no,2,Thermoelectric modules can pump heat between the loops with electric power.
+70,Layered Dielectric Mirror,yes,yes,yes,yes,yes,no,2,A dielectric stack reflects a narrow green band.
+71,Shape-Memory Alloy (SMA) Gripper,yes,yes,yes,yes,yes,no,2,An SMA-driven clamp can hold a wafer mechanically.
+72,Magnetic Field-Enhanced Oxygen Diffusion,yes,yes,yes,yes,no,-,0,Magnetic alignment of O2 has a negligible effect on its diffusion.
+73,Shape Memory Alloy Gripper,no,yes,yes,yes,yes,-,0,Conforming to a smooth surface gives no adhesion by itself.
+74,Capillary Adhesion Pads,yes,yes,yes,yes,yes,yes,1,Capillary adhesion works if the liquid is non-volatile; space use is undeveloped.
+75,Biomimetic Bone-Like Panel,yes,yes,yes,yes,yes,no,2,"A hierarchical stiff light structure is physically sound, if vague."
+76,Lattice Core Sandwich Panel,yes,yes,yes,yes,yes,no,2,Lattice-core sandwich panels are stiff and light.
+77,Hexagonal Metasurface with Plasmonic Resonators,yes,yes,yes,yes,yes,yes,1,"Plasmonic arrays can reflect near-infrared but absorb much of it; a clear, highly reflective film is research-level."
+78,Fiber Mesh Fog Collector,yes,yes,yes,yes,yes,no,2,A fine mesh catches fog by impaction; 'condenses' is a misnomer.
+79,Molecular Absorber-Reflective Layer,yes,yes,no,yes,yes,-,0,Absorbing near-infrared heats the film; absorbed heat is not reflected away.
+80,Capillary-Force Microchannels,yes,yes,yes,yes,yes,yes,1,Capillary adhesion works if the liquid is non-volatile; space use is undeveloped.
+81,Hydrogel Cooling Roof,yes,yes,yes,yes,yes,yes,1,Sorbent hydrogels take up night moisture and cool by day; desert uptake is small.
+82,Bamboo-Like Tubular Reinforcement,yes,yes,yes,yes,yes,no,2,Tubes along the span carry bending loads.
+83,Bird Feather-Inspired Microvanes,yes,yes,no,yes,yes,-,0,Vortices end laminar flow and raise skin friction.
+84,Electrostatic Adhesion Gripper,yes,yes,yes,yes,yes,no,2,Electroadhesion holds wafers and glass.
+85,Acoustic Wave-Driven Oxygen Diffusion,yes,yes,yes,yes,yes,no,2,Acoustic streaming thins the water-side boundary layer and raises transfer.
+86,Ultrasonic Fog Collector,yes,yes,yes,yes,yes,yes,1,"Acoustic standing waves gather droplets, but intensity over an open fog stream is a major problem."
+87,Nanostructured Photonic Crystal Film,yes,yes,yes,yes,yes,no,2,A photonic-crystal stack reflects near-infrared and passes visible.
+88,Gecko Foot-Inspired Microfibers,yes,yes,no,yes,yes,-,0,Fibres add roughness and raise friction; the no-slip contact remains.
+89,Microfiber Gripping Pads,yes,yes,yes,yes,yes,no,2,"Fine fibres grip smooth painted surfaces by van der Waals contact, as in flown dry-adhesive grippers; 'interlocking' is the wrong label."
+90,Flexible Micro-fibril Surface,yes,yes,no,yes,yes,-,0,Protruding fibrils add roughness and raise turbulent friction.
+91,Micro-Vortex Generator Film,yes,yes,no,yes,yes,-,0,Vortex generators prevent separation but raise skin friction.
+92,Nanostructured Photonic Crystal Film,yes,yes,yes,yes,yes,no,2,A photonic-crystal stack reflects a narrow green band.
+93,Self-Healing Hydrophobic Layer,yes,yes,yes,yes,yes,yes,1,A hydrophobic coating beads rain; self-healing by microcapsules in service is unproven.
+94,Hygroscopic Cooling Layer,yes,yes,no,yes,yes,-,0,Absorbing moisture releases heat; it does not cool by evaporation.
+95,Electrostatic Adhesion with Microstructured Surfaces,yes,yes,yes,yes,yes,no,2,Electroadhesion holds wafers and glass.
+96,Liquid Crystal Metasurface,no,yes,yes,yes,yes,-,0,Birefringence alone does not reflect; a reflecting band needs a helical or layered structure.
+97,Lotus Leaf Microstructure,yes,yes,yes,yes,yes,no,2,A Cassie-state microstructure sheds rain drops.
+98,Gas-Permeable Ceramic Membrane,yes,yes,yes,yes,yes,no,2,Hydrophobic nanopores hold water out up to their Laplace pressure while passing gas.
+99,Triangular Fiber Matrix Aerator,yes,yes,yes,yes,yes,no,2,"Hydrophobic fibres pass oxygen without letting water in, as in membrane contactors."
+100,Birefringent Thin Film,no,yes,yes,yes,yes,-,0,Birefringence alone does not reflect a colour band.

@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>From an Organism Photo to a Checked Engineering Design</title>
+<style>
+  @page { size: A4; margin: 17mm 18mm 18mm 18mm; }
+  :root { --ink:#1b1b1b; --muted:#555; --rule:#c9c9c9; --soft:#f4f4f4; }
+  html { background:#fff; }
+  body { font-family:"Charter","Bitstream Charter","Georgia",serif; font-size:10.3pt; line-height:1.35; color:var(--ink); background:#fff; margin:0 auto; max-width:174mm; padding:0; }
+  h1 { font-size:16.5pt; line-height:1.22; text-align:center; margin:0 0 2mm; }
+  .sub { text-align:center; color:var(--muted); font-size:9.6pt; margin:0 0 4mm; }
+  h2 { font-size:11.6pt; margin:5mm 0 1.5mm; }
+  p { margin:0 0 2mm; text-align:justify; hyphens:auto; }
+  .abstract { margin:0 6mm 3mm; font-size:9.7pt; border-top:1px solid var(--rule); border-bottom:1px solid var(--rule); padding:2mm 0; }
+  table { border-collapse:collapse; width:100%; font-size:8.9pt; line-height:1.3; margin:1.5mm 0 1mm; }
+  th, td { border-bottom:1px solid var(--rule); padding:1mm 1.4mm; text-align:left; vertical-align:top; }
+  th { background:var(--soft); font-weight:700; }
+  caption { caption-side:bottom; text-align:left; font-size:8.6pt; color:var(--muted); padding-top:1mm; }
+  figure { margin:2.5mm 0 3mm; break-inside:avoid; }
+  figcaption { font-size:8.6pt; color:var(--muted); margin-top:1mm; }
+  .box { border:1px solid var(--rule); background:#fafafa; padding:2mm 3mm; margin:2mm 0 3mm; font-size:9.4pt; break-inside:avoid; }
+  .box p { margin:0; }
+  ul, ol { margin:0 0 2mm 5mm; padding-left:3mm; }
+  li { margin:0 0 .7mm; }
+  .refs { font-size:8.2pt; line-height:1.24; }
+  .refs li { margin-bottom:.6mm; }
+  .avoid { break-inside:avoid; }
+</style>
+</head>
+<body>
+
+<h1>From an Organism Photo to a Checked Engineering Design</h1>
+<p class="sub">Research proposal draft · 26 November 2026</p>
+
+<div class="abstract">
+<p><b>Abstract.</b> Bio-inspired design borrows working principles from organisms to meet engineering requirements. Recent AI systems for bio-inspired design write ideas as text, and a few people judge them for novelty and feasibility. None checks whether a proposed design actually works. We propose a system that starts from a photo of an organism, explains the organism's mechanism from published evidence, matches it to a real engineering requirement, and produces a design whose numbers are checked against physics equations. The evaluation follows the methods of bio-inspired design research. Known bio-inspired transfers are used only to check that the system reasons correctly. Innovation is measured as designs that both meet every requirement and work differently from existing patents and papers. A pilot on 22 organisms in six engineering domains found that the language model chooses a suitable design type far better than chance but sets its numbers poorly. When a numerical optimiser set the numbers instead, the share of designs meeting every requirement rose from 24% to 73%.</p>
+</div>
+
+<h2>1 Introduction</h2>
+<p>Many engineered products copy a mechanism found in nature: self-cleaning surfaces from the lotus leaf, fog-collecting meshes from desert beetles, and colour without pigment from the blue morpho butterfly. In controlled experiments, designers given biological examples produce more novel ideas [5, 6, 9]. Large language models now make the search for such examples fast [10, 11, 12]. Their weakness is that they write convincing text about designs that may not work. In one study, the AI-inspired ideas were rated more novel but less feasible than those from a baseline search tool [10].</p>
+<p>This proposal asks whether an AI system can turn a photo of an organism into an engineering design that is <i>both</i> new and checked to work. It makes three contributions:</p>
+<ol>
+<li><b>A system</b> that connects biological mechanisms to engineering requirements through the physical effect they share, with every design checked by physics equations (Section 3).</li>
+<li><b>An evaluation</b> that uses the established measures of bio-inspired design research, replaces human feasibility ratings with physics checks, and adds the controls those studies use (Section 4).</li>
+<li><b>Pilot evidence</b> showing which parts of the system do the work (Section 5).</li>
+</ol>
+
+<h2>2 How bio-inspired design is evaluated, and the gap</h2>
+<p>We reviewed about 100 papers on how bio-inspired design methods are evaluated.</p>
+<ul>
+<li><b>Controlled design experiments</b> give designers a problem with or without biological examples, then score their ideas [5, 6, 7, 8]. They use the measures of Shah et al. [1]:
+  <ul>
+  <li><i>quantity</i>: the number of ideas;</li>
+  <li><i>quality</i>: how well each idea meets the requirements;</li>
+  <li><i>novelty</i>: how different an idea is from existing solutions;</li>
+  <li><i>variety</i>: how different the ideas are from each other.</li>
+  </ul></li>
+<li><b>Tool papers</b> mostly show worked examples. Some test whether the tool finds known cases, which one calls a "reality check" [14].</li>
+<li><b>AI systems</b> rely on 1–6 raters, often including the authors. Their benchmarks are written by the authors and run once [10–13].</li>
+</ul>
+<p>Three lessons recur:</p>
+<ol>
+<li>Novelty gains rarely come with feasibility gains [8, 9, 10].</li>
+<li>Famous cases are easy because language models have memorised them [14, 16].</li>
+<li>Simple non-AI methods can beat a language model [17].</li>
+</ol>
+<p>Table 1 shows the gap.</p>
+
+<table class="avoid">
+<tr><th>System</th><th>Starts from an image</th><th>Checks the design's physics</th><th>Produces a design drawing</th><th>Evaluation</th></tr>
+<tr><td>BioSpark [10]</td><td>no</td><td>no</td><td>no</td><td>12-person user study; 2 raters</td></tr>
+<tr><td>Zhu et al. [11]</td><td>no</td><td>no</td><td>no</td><td>9 raters, one design project</td></tr>
+<tr><td>BioinspiredLLM [12]</td><td>no</td><td>no</td><td>no</td><td>question answering</td></tr>
+<tr><td>Bioinspired123D [13]</td><td>no</td><td>geometry only</td><td>3D model</td><td>320 prompts graded by hand</td></tr>
+<tr><td><b>This proposal</b></td><td><b>yes</b></td><td><b>every requirement</b></td><td><b>dimensioned schematic</b></td><td><b>automatic, with controls, ≥ 3 runs</b></td></tr>
+<caption>Table 1. The closest AI systems for bio-inspired design. None checks whether a design meets numeric requirements.</caption>
+</table>
+
+<h2>3 The system</h2>
+<p>Table 2 defines the terms. Each is used with exactly this meaning throughout.</p>
+
+<table class="avoid">
+<tr><th style="width:21%">Term</th><th>Meaning</th></tr>
+<tr><td><b>Physical effect</b></td><td>The physical law a mechanism relies on, for example thin-film interference or capillary flow. Effects come from one fixed list. It is what connects biology to engineering.</td></tr>
+<tr><td><b>Solution card</b></td><td>One biological mechanism: the organism, the structure, how it works, its size, its physical effect, and a quoted sentence from a published paper as evidence. It is written in the SAPPhIRE form described in Section 4. Solution cards are kept in a searchable library and retrieved for each organism.</td></tr>
+<tr><td><b>Requirement card</b></td><td>One real engineering need, written without biology: the function needed, numeric targets and limits, operating conditions, and a source (a standard, product or paper). Before use, each card is checked to confirm that at least one design can meet it.</td></tr>
+<tr><td><b>Design model</b></td><td>A family of engineered designs that use one physical effect, for example a multilayer reflector. It lists the design variables and their allowed ranges, and gives published equations that compute performance and check every requirement. A design outside the conditions where the equations hold fails.</td></tr>
+<tr><td><b>Compatible</b></td><td>A design model is compatible with a requirement card if the card supplies every operating condition the design model needs.</td></tr>
+<tr><td><b>Margin; feasible</b></td><td>The margin is how far a design is inside (+) or outside (−) one requirement's limit, divided by the limit. A design is feasible if every margin is zero or above.</td></tr>
+<tr><td><b>Mapping table</b></td><td>The list of biological features, the engineered feature each becomes, and the change of size.</td></tr>
+<tr><td><b>Blueprint</b></td><td>The output: a short specification, the mapping table, and a dimensioned schematic drawn by code from the checked numbers.</td></tr>
+<tr><td><b>Open mode; fixed mode</b></td><td>In open mode the input is only the photo, and the system chooses the requirement card. In fixed mode the requirement card is given too, so different conditions can be compared on the same requirement.</td></tr>
+<caption>Table 2. Terms. Built today: 23 requirement cards and 11 design models, covering seven domains (heat, structures, fluid flow, adhesion, wetting, optics, mass transfer). Planned: 60–150 solution cards from open-access papers.</caption>
+</table>
+
+<figure>
+<svg viewBox="0 0 700 285" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Helvetica, Arial, sans-serif" font-size="11">
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#444"/></marker>
+  </defs>
+  <rect x="8" y="105" width="78" height="56" rx="6" fill="#fff" stroke="#444"/>
+  <text x="47" y="128" text-anchor="middle" font-weight="700">Organism</text>
+  <text x="47" y="143" text-anchor="middle" font-weight="700">photo</text>
+  <rect x="104" y="98" width="118" height="70" rx="6" fill="#eaf5ee" stroke="#2f7d4f"/>
+  <text x="163" y="116" text-anchor="middle" font-weight="700">1 Identify</text>
+  <text x="163" y="132" text-anchor="middle">species-recognition</text>
+  <text x="163" y="145" text-anchor="middle">model + vision-</text>
+  <text x="163" y="158" text-anchor="middle">language model</text>
+  <rect x="240" y="98" width="118" height="70" rx="6" fill="#eaf5ee" stroke="#2f7d4f"/>
+  <text x="299" y="116" text-anchor="middle" font-weight="700">2 Explain</text>
+  <text x="299" y="132" text-anchor="middle">retrieve the</text>
+  <text x="299" y="145" text-anchor="middle">organism's solution</text>
+  <text x="299" y="158" text-anchor="middle">cards</text>
+  <rect x="376" y="98" width="140" height="70" rx="6" fill="#fff" stroke="#444" stroke-width="1.6"/>
+  <text x="446" y="116" text-anchor="middle" font-weight="700">3 Match</text>
+  <text x="446" y="132" text-anchor="middle">language model chooses a</text>
+  <text x="446" y="145" text-anchor="middle">requirement card and a</text>
+  <text x="446" y="158" text-anchor="middle">compatible design model</text>
+  <rect x="534" y="98" width="158" height="70" rx="6" fill="#fdf3e1" stroke="#8a5a00"/>
+  <text x="613" y="116" text-anchor="middle" font-weight="700">4 Design and check</text>
+  <text x="613" y="132" text-anchor="middle">optimiser sets the numbers;</text>
+  <text x="613" y="145" text-anchor="middle">design model checks every</text>
+  <text x="613" y="158" text-anchor="middle">requirement</text>
+  <line x1="86" y1="133" x2="102" y2="133" stroke="#444" marker-end="url(#ar)"/>
+  <line x1="222" y1="133" x2="238" y2="133" stroke="#444" marker-end="url(#ar)"/>
+  <line x1="358" y1="133" x2="374" y2="133" stroke="#444" marker-end="url(#ar)"/>
+  <line x1="516" y1="133" x2="532" y2="133" stroke="#444" marker-end="url(#ar)"/>
+  <rect x="240" y="14" width="118" height="52" rx="6" fill="#eaf5ee" stroke="#2f7d4f" stroke-dasharray="4 3"/>
+  <text x="299" y="34" text-anchor="middle" font-weight="700">Solution cards</text>
+  <text x="299" y="50" text-anchor="middle">biology, with evidence</text>
+  <line x1="299" y1="66" x2="299" y2="96" stroke="#2f7d4f" marker-end="url(#ar)"/>
+  <rect x="376" y="14" width="140" height="52" rx="6" fill="#e8f0fa" stroke="#245f9e"/>
+  <text x="446" y="34" text-anchor="middle" font-weight="700">Requirement cards</text>
+  <text x="446" y="50" text-anchor="middle">engineering needs, no biology</text>
+  <line x1="446" y1="66" x2="446" y2="96" stroke="#245f9e" marker-end="url(#ar)"/>
+  <rect x="534" y="14" width="158" height="52" rx="6" fill="#e8f0fa" stroke="#245f9e"/>
+  <text x="613" y="34" text-anchor="middle" font-weight="700">Design models</text>
+  <text x="613" y="50" text-anchor="middle">variables + physics equations</text>
+  <line x1="613" y1="66" x2="613" y2="96" stroke="#245f9e" marker-end="url(#ar)"/>
+  <path d="M560,66 C540,82 520,86 506,96" fill="none" stroke="#245f9e" marker-end="url(#ar)"/>
+  <text x="372" y="89" text-anchor="middle" font-size="9.5" fill="#444">matched by physical effect</text>
+  <path d="M613,168 C613,200 446,200 446,170" fill="none" stroke="#8a5a00" marker-end="url(#ar)"/>
+  <text x="530" y="208" text-anchor="middle" font-size="9.5" fill="#8a5a00">open mode, not feasible: next requirement card</text>
+  <rect x="534" y="222" width="158" height="56" rx="6" fill="#fff" stroke="#444"/>
+  <text x="613" y="241" text-anchor="middle" font-weight="700">Blueprint</text>
+  <text x="613" y="256" text-anchor="middle">specification + schematic</text>
+  <text x="613" y="270" text-anchor="middle">drawn from checked numbers</text>
+  <line x1="680" y1="168" x2="680" y2="220" stroke="#444" marker-end="url(#ar)"/>
+  <text x="675" y="198" text-anchor="end" font-size="9.5" fill="#444">feasible</text>
+  <rect x="8" y="226" width="12" height="10" fill="#eaf5ee" stroke="#2f7d4f"/><text x="25" y="235">biology</text>
+  <rect x="80" y="226" width="12" height="10" fill="#e8f0fa" stroke="#245f9e"/><text x="97" y="235">engineering</text>
+  <rect x="172" y="226" width="12" height="10" fill="#fdf3e1" stroke="#8a5a00"/><text x="189" y="235">calculation, no language model</text>
+  <rect x="8" y="246" width="12" height="10" fill="#fff" stroke="#2f7d4f" stroke-dasharray="3 2"/><text x="25" y="255">planned (pilot: the vision-language model proposed the mechanism)</text>
+</svg>
+<figcaption>Figure 1. The system. The language model chooses and explains; it never sets numbers.</figcaption>
+</figure>
+
+<ol>
+<li><b>Identify.</b> A species-recognition model, BioCLIP 2 [19], ranks candidate species for the photo. A vision-language model, Qwen3-VL-32B, then describes the structures it can see. The same model serves as the language model in step 3.</li>
+<li><b>Explain.</b> The system retrieves the organism's solution cards. If the organism has none, the vision-language model proposes a mechanism, marked as unsupported. The pilot used this fallback for every organism.</li>
+<li><b>Match.</b> Each solution card's physical effect selects the design models that use the same effect. The language model then chooses:
+  <ul>
+  <li><i>in open mode</i>, a requirement card compatible with one of those design models, ranking the alternatives;</li>
+  <li><i>in either mode</i>, one compatible design model.</li>
+  </ul>
+  It also writes the mapping table.</li>
+<li><b>Design and check.</b> A standard numerical optimiser, differential evolution [20], searches the allowed ranges for the design whose worst requirement has the most room to spare. The design model then checks every requirement. If no design is feasible:
+  <ul>
+  <li>in open mode, the system moves to the next requirement card in the ranking;</li>
+  <li>in fixed mode, it reports that no feasible design exists.</li>
+  </ul></li>
+</ol>
+<p><b>Where biology acts.</b> The organism decides which physical effect, and so which design model and requirement card, a design uses. It also decides the features listed in the mapping table. The numbers come from the requirement and the physics, not from the organism. The pilot results (Section 5) set two rules: the language model never sets numbers, and it chooses only among compatible design models.</p>
+
+<div class="box"><p><b>Example (pilot, blue morpho butterfly, photo only).</b> The vision-language model proposed that the wing's blue comes from layered nanostructures, not pigment (physical effect: thin-film interference). The language model then chose a requirement card for a fade-proof blue coating (reflection peak 470 ± 10 nm, reflectance ≥ 0.5, thickness ≤ 3 µm) and the multilayer-reflector design model. The layer thicknesses the language model wrote itself reflected ultraviolet light (peak near 330 nm). The optimiser found 11 layer pairs about 57 nm thick, giving a peak within 4 nm of target and reflectance 0.82, and every requirement was met.</p></div>
+
+<h2>4 Evaluation</h2>
+<p><b>Known transfers check correctness, not innovation.</b> A <i>known transfer</i> is a documented biology-to-engineering case, such as morpho butterfly to pigment-free blue coatings. Recovering one shows the system reasons correctly, but it is not innovation. Design research measures novelty against existing solutions [1, 3, 5], so a rediscovered design has no novelty by definition. Search tools use known cases only as a reality check [14], and a language model may simply remember famous ones. One study makes rediscovery meaningful by giving the model only literature published before the invention [16]. We use known transfers only to test correctness (experiment E2), and we measure innovation separately (E4).</p>
+<p><b>SAPPhIRE and the novelty score.</b> SAPPhIRE [2] describes how something works with seven elements, numbered here from most concrete to most abstract: (1) <i>parts</i>, (2) their properties (<i>organs</i>), (3) a physical <i>effect</i>, (4) the resulting <i>phenomenon</i>, (5) the <i>input</i> that activates it, (6) the <i>change of state</i>, and (7) the <i>action</i>, which is the function. Solution cards and blueprints are written in this form. The <b>novelty score</b> compares a design with its closest <b>prior art</b>: existing patents and papers that serve the same function as the requirement card. The score is the highest of these seven levels at which they differ, using the numbering above, and 0 if they do not differ [3, 4, 5]. A score of 3 or more means the design meets the need with a different physical effect from existing solutions. That is the change biology is expected to bring.</p>
+<p><b>Measures.</b> All are computed automatically:</p>
+<ul>
+<li><b>Feasible.</b> The quality measure of [1], checked by physics rather than rated. The share of requirements met and the smallest margin are also reported, so near misses are visible.</li>
+<li><b>Novelty score</b>, 0–7.</li>
+<li><b>Feasible and novel.</b> Feasible, with a novelty score of 3 or more. This is the headline measure of innovation.</li>
+<li><b>Variety</b> [1]. How many different physical effects and design models a set of designs uses.</li>
+<li><b>Grounding.</b> The share of a design's biological claims supported by a quoted sentence on a solution card.</li>
+</ul>
+
+<table class="avoid">
+<tr><th style="width:36%">Research question</th><th>Experiment and what is compared</th></tr>
+<tr><td><b>RQ1 Recognition.</b> From a photo, does the system identify the organism and explain its mechanism correctly?</td><td><b>E1.</b> Photo vs name vs photo + name. Famous vs less-famous organisms. Vision-language model alone vs species-recognition model first.</td></tr>
+<tr><td><b>RQ2 Correct transfer.</b> Does the system link a mechanism to a correct engineering use?</td><td><b>E2.</b> Known transfers, counted as correct only if the biological feature, the physical effect and the engineering use all match. Compared with a memory-only prompt that gives just the name.</td></tr>
+<tr><td><b>RQ3 Feasibility.</b> Do designs meet their requirements, and which part of the system makes them do so?</td><td><b>E3.</b> Who sets the numbers: the language model (with or without physics feedback) or the optimiser. Who chooses the design model: the language model, a fixed rule (the first compatible design model), or chance.</td></tr>
+<tr><td><b>RQ4 Innovation.</b> Does biology lead to designs that are both feasible and novel?</td><td><b>E4.</b> For the same requirement card, five sources:
+  <ul>
+  <li>matched organism;</li>
+  <li>wrong organism;</li>
+  <li>no source;</li>
+  <li>a "think about how nature solves this" instruction [15];</li>
+  <li>an engineering analogue: the same physical effect described from an engineered product.</li>
+  </ul></td></tr>
+<caption>Table 3. Research questions. Three supporting checks test the instruments: S1 audits the design models on known-good and deliberately broken designs, S2 checks the novelty score against a second coder, and S3 checks any ratings by a judge model (a second language model, run with both presentation orders [18]). Full protocols are in the experiments file.</caption>
+</table>
+<p>The E4 conditions follow the controlled design experiments [6, 7, 8]. The engineering analogue matters most. It separates "biology helps" from "any distant analogy helps", which no earlier study did [8, 21]. Every condition uses the same model, settings, requirement card and number of attempts, and is run at least three times. Conditions are compared paired on the same organism or requirement card, with confidence intervals and correction for multiple comparisons.</p>
+
+<h2>5 Results so far</h2>
+<p>All results are exploratory. The main pilot used 22 famous organisms with one photo each, running Qwen3-VL-32B three times per organism (open mode).</p>
+<ul>
+<li><b>Recognition (RQ1).</b> The vision-language model identified the organism from the photo in 64% of runs, against 100% from the name. BioCLIP 2 ranked the right species first for 19 of 22 photos, choosing from a list of 54 species: the study organisms plus look-alikes. On 150 photos of 52 species, BioCLIP 2 alone gets the genus right for 97%; 91% when the language model decides after it, and 83% for the language model given the same list of names.</li>
+<li><b>Correct transfer (RQ2).</b> The known transfer was among the system's top five suggestions in 71% of photo runs and 100% of name runs. For famous organisms, the name test mostly measures memory.</li>
+<li><b>Feasibility (RQ3), earlier thermal benchmark.</b> 48 generated requirement cards in four heat-management families, with a different language model (Qwen2.5-72B):
+  <ul>
+  <li>a single attempt by the language model met every requirement in 24% of runs;</li>
+  <li>with physics feedback, where the margins are shown back to the language model, 55% (+30.6 points, p = 3×10⁻⁵);</li>
+  <li>the optimiser alone, given the design model, 68%.</li>
+  </ul></li>
+<li><b>Feasibility (RQ3), six domains.</b> See Figure 2.</li>
+<li><b>Choosing a design model (RQ3, RQ4).</b> On 82 choice-sensitive variants of 6 base cards and three language models, the choice was not reliably better than chance (44–64% feasible against 50%), and showing an organism made the two larger models copy it whether or not it could work.</li>
+<li><b>Innovation (RQ4, E5).</b> Of 2,070 new concepts, two judge models passed 1.5% as feasible and novel, against 1.3% of restated known solutions; they agreed on only 62% (κ = 0.16). A blinded rating of 60 by Claude (no human raters) found none feasible and novel: every concept it rated novel was physically wrong. <b>No new design is claimed</b>; no source differed.</li>
+</ul>
+
+<figure class="avoid">
+<svg viewBox="0 0 700 200" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Helvetica, Arial, sans-serif" font-size="11">
+  <line x1="300" y1="12" x2="300" y2="170" stroke="#999"/>
+  <g font-size="9.5" fill="#666" text-anchor="middle">
+    <text x="300" y="186">0%</text><text x="400" y="186">25%</text><text x="500" y="186">50%</text><text x="600" y="186">75%</text><text x="690" y="186">100%</text>
+  </g>
+  <g stroke="#e3e3e3"><line x1="400" y1="12" x2="400" y2="170"/><line x1="500" y1="12" x2="500" y2="170"/><line x1="600" y1="12" x2="600" y2="170"/></g>
+  <g text-anchor="end">
+    <text x="292" y="30">Language model sets numbers (4 feedback rounds)</text>
+    <text x="292" y="62">Language model chooses; optimiser sets numbers</text>
+    <text x="292" y="94">Same, optimiser not shown the model's numbers</text>
+    <text x="292" y="126">Fixed rule chooses; optimiser sets numbers</text>
+    <text x="292" y="158">Any of the 11 design models at random</text>
+  </g>
+  <rect x="300" y="18" width="96.8" height="18" fill="#9aa7b4"/><text x="402" y="31">24%</text>
+  <rect x="300" y="50" width="290.8" height="18" fill="#245f9e"/><text x="596" y="63">73%</text>
+  <rect x="300" y="82" width="290.8" height="18" fill="#245f9e" opacity=".75"/><text x="596" y="95">73%</text>
+  <rect x="300" y="114" width="351.6" height="18" fill="#2f7d4f"/><text x="657" y="127">88%</text>
+  <rect x="300" y="146" width="56.4" height="18" fill="#c9c9c9"/><text x="362" y="159">14%</text>
+</svg>
+<figcaption>Figure 2. Share of feasible designs in the pilot: 66 photo runs (22 organisms × 3), each run's requirement card held fixed. The fixed rule takes the first compatible design model. Descriptive only; no tests. After the design-model fixes of Section 6, the fixed rule reaches 98.5% and the language model's free choice 85%.</figcaption>
+</figure>
+
+<p>Figure 2 gives three lessons.</p>
+<ol>
+<li><b>The optimiser should set the numbers.</b> It lifted feasibility from 24% to 73%, and the language model's numbers did not help even as a starting point.</li>
+<li><b>Choice should be limited to compatible design models.</b> The language model's free choice (73%) is far better than chance (14%) but worse than the fixed rule (88%). Half of its failures were names of design models that do not exist. On the harder cards above, choosing among compatible models was not reliably better than chance, so every compatible model should be optimised instead.</li>
+<li><b>The current requirement cards leave too little to choose.</b> 17 of 23 have only one compatible design model. Testing whether biology improves the choice needs <b>choice-sensitive</b> requirement cards: at least two compatible design models, of which at least one cannot meet the requirement. Only 2 of 23 qualified, so 82 variants were built.</li>
+</ol>
+
+<h2>6 Plan, limitations and risks</h2>
+<p><b>Plan to April 2027.</b></p>
+<ol>
+<li>Audit the remaining design models (S1). The first audit compared four design models with detailed calculations on 4,400 designs. It found and fixed two faults: the optimiser had combined material properties that no real material has, and the reflector equations were too approximate.</li>
+<li>Build choice-sensitive requirement cards from at least 30 base cards. Variants of one base card count as one unit in the statistics.</li>
+<li>Build 60–150 solution cards from open-access papers. A quote is kept only if it appears word for word in its source.</li>
+<li>Repair the novelty measure first (S2): physics check before novelty, style-matched controls, patents in the prior art, and a positive control. Then test a generator that searches prior art, must change the physical effect, and is checked by physics.</li>
+<li>Run E1–E4 on about 100 organisms, half of them less famous, with several photos each and microscope images where available.</li>
+<li>Write up.</li>
+</ol>
+<p><b>Limitations.</b></p>
+<ul>
+<li><b>Simplified equations.</b> The design models use approximations. S1 compares a sample of designs with more detailed calculations.</li>
+<li><b>No human designers.</b> The study evaluates a design generator, not designers' thinking.</li>
+<li><b>Automatic measures checked only by an AI coder.</b> There are no human raters; a blinded rating by Claude is the reference, so inter-human reliability is not known.</li>
+<li><b>Famous organisms are in the models' training data.</b> Results are always reported separately for famous and less-famous organisms.</li>
+</ul>
+<p><b>Risks.</b></p>
+<ul>
+<li>If biology does not beat the engineering analogue, the paper reports that knowing the mechanism helps, whatever its source.</li>
+<li>If novelty scores of 3 or more are rare in every condition, the paper reports the full distribution of scores instead.</li>
+</ul>
+
+<h2>References</h2>
+<ol class="refs">
+<li>Shah, Vargas-Hernandez, Smith. Metrics for measuring ideation effectiveness. <i>Design Studies</i> 24(2):111–134, 2003.</li>
+<li>Chakrabarti, Sarkar, Leelavathamma, Nataraju. A functional representation for aiding biomimetic and artificial inspiration of new ideas. <i>AI EDAM</i> 19(2):113–132, 2005.</li>
+<li>Srinivasan, Chakrabarti. Investigating novelty–outcome relationships in engineering design. <i>AI EDAM</i> 24(2):161–178, 2010.</li>
+<li>Sarkar, Chakrabarti. Assessing design creativity. <i>Design Studies</i> 32(4):348–383, 2011.</li>
+<li>Keshwani, Lenau, Ahmed-Kristensen, Chakrabarti. Comparing novelty of designs from biological inspiration with those from brainstorming. <i>J. Engineering Design</i> 28:654–680, 2017.</li>
+<li>Wilson, Rosen, Nelson, Yen. The effects of biological examples in idea generation. <i>Design Studies</i> 31(2):169–186, 2010.</li>
+<li>Glier, Tsenn, Linsey, McAdams. Evaluating the directed intuitive approach for bioinspired design. <i>J. Mech. Des.</i> 136(7):071012, 2014.</li>
+<li>Fu, Chan, Cagan, Kotovsky, Schunn, Wood. The meaning of "near" and "far": the impact of structuring design databases and the effect of distance of analogy on design output. <i>J. Mech. Des.</i> 135(2):021007, 2013.</li>
+<li>Vandevenne, Pieters, Duflou. Enhancing novelty with knowledge-based support for biologically-inspired design. <i>Design Studies</i> 46:152–173, 2016.</li>
+<li>Kang et al. BioSpark: beyond analogical inspiration to LLM-augmented transfer. CHI 2025. arXiv:2503.09838.</li>
+<li>Zhu, Zhang, Luo. Biologically inspired design concept generation using generative pre-trained transformers. <i>J. Mech. Des.</i> 145(4), 2023.</li>
+<li>Luu, Buehler. BioinspiredLLM. <i>Advanced Science</i> 11(10):2306724, 2024.</li>
+<li>Luu, Buehler. Bioinspired123D. <i>AI for Science</i> 2(2):025004, 2026. arXiv:2603.29592.</li>
+<li>Emuna et al. Imitation of life: a search engine for biologically inspired design. AAAI 2024. arXiv:2312.12681.</li>
+<li>Xiao, Hassan, Layton, Linsey, McAdams. AI-assisted bio-inspired design: evaluating the effectiveness of directed intuition in LLM outputs. <i>J. Mech. Des.</i> 2026. doi:10.1115/1.4072315.</li>
+<li>Larraz, Corma. Human analogical guidance amplifies LLM performance through cross-domain knowledge activation. <i>Nature Communications</i> 2026.</li>
+<li>Wang, Uzzi. TRIZBench. Findings of ACL 2026.</li>
+<li>Zheng et al. Judging LLM-as-a-judge with MT-Bench and Chatbot Arena. NeurIPS 2023. arXiv:2306.05685.</li>
+<li>Gu et al. BioCLIP 2. NeurIPS 2025. arXiv:2505.23883.</li>
+<li>Storn, Price. Differential evolution. <i>J. Global Optimization</i> 11:341–359, 1997.</li>
+<li>Chan, Dow, Schunn. Do the best design ideas (really) come from conceptually distant sources of inspiration? <i>Design Studies</i> 36:31–58, 2015.</li>
+</ol>
+
+</body>
+</html>

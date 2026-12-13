@@ -1,0 +1,204 @@
+{
+ "most_common_design_model": "THM_RADIATIVE_COOLING",
+ "arms": {
+  "IMG": {
+   "runs": 66,
+   "runs_with_valid_requirement_card": 66,
+   "LLM_ONLY": {
+    "pass_rate_valid": 0.242,
+    "mean_frac_requirements_met": 0.648,
+    "median_worst_margin": -0.742
+   },
+   "LLM_SEEDED": {
+    "pass_rate_valid": 0.727,
+    "mean_frac_requirements_met": 0.812,
+    "median_worst_margin": 0.09
+   },
+   "LLM_UNSEEDED": {
+    "pass_rate_valid": 0.727,
+    "mean_frac_requirements_met": 0.814,
+    "median_worst_margin": 0.074
+   },
+   "LISTED_FIRST": {
+    "pass_rate_valid": 0.879,
+    "mean_frac_requirements_met": 0.955,
+    "median_worst_margin": 0.208
+   },
+   "LISTED_RANDOM": {
+    "pass_rate_valid": 0.859,
+    "mean_frac_requirements_met": 0.949,
+    "median_worst_margin": 0.141
+   },
+   "ANY_RANDOM": {
+    "pass_rate_valid": 0.141,
+    "mean_frac_requirements_met": 0.152,
+    "median_worst_margin": -1.0
+   },
+   "MOST_COMMON": {
+    "pass_rate_valid": 0.182,
+    "mean_frac_requirements_met": 0.205,
+    "median_worst_margin": -1.0
+   },
+   "pass_by_domain": {
+    "ADH": {
+     "LLM_SEEDED": "3.0/11",
+     "LISTED_FIRST": "3.0/11"
+    },
+    "MT-": {
+     "LLM_SEEDED": "9.0/9",
+     "LISTED_FIRST": "9.0/9"
+    },
+    "OPT": {
+     "LLM_SEEDED": "8.0/8",
+     "LISTED_FIRST": "8.0/8"
+    },
+    "STR": {
+     "LLM_SEEDED": "10.0/13",
+     "LISTED_FIRST": "13.0/13"
+    },
+    "THM": {
+     "LLM_SEEDED": "11.0/14",
+     "LISTED_FIRST": "14.0/14"
+    },
+    "WET": {
+     "LLM_SEEDED": "7.0/11",
+     "LISTED_FIRST": "11.0/11"
+    }
+   }
+  },
+  "NAME": {
+   "runs": 66,
+   "runs_with_valid_requirement_card": 66,
+   "LLM_ONLY": {
+    "pass_rate_valid": 0.348,
+    "mean_frac_requirements_met": 0.657,
+    "median_worst_margin": -0.903
+   },
+   "LLM_SEEDED": {
+    "pass_rate_valid": 0.818,
+    "mean_frac_requirements_met": 0.864,
+    "median_worst_margin": 0.138
+   },
+   "LLM_UNSEEDED": {
+    "pass_rate_valid": 0.833,
+    "mean_frac_requirements_met": 0.866,
+    "median_worst_margin": 0.208
+   },
+   "LISTED_FIRST": {
+    "pass_rate_valid": 0.955,
+    "mean_frac_requirements_met": 0.987,
+    "median_worst_margin": 0.334
+   },
+   "LISTED_RANDOM": {
+    "pass_rate_valid": 0.914,
+    "mean_frac_requirements_met": 0.972,
+    "median_worst_margin": 0.237
+   },
+   "ANY_RANDOM": {
+    "pass_rate_valid": 0.121,
+    "mean_frac_requirements_met": 0.138,
+    "median_worst_margin": -1.0
+   },
+   "MOST_COMMON": {
+    "pass_rate_valid": 0.273,
+    "mean_frac_requirements_met": 0.284,
+    "median_worst_margin": -1.0
+   },
+   "pass_by_domain": {
+    "ADH": {
+     "LLM_SEEDED": "2.0/6",
+     "LISTED_FIRST": "3.0/6"
+    },
+    "FLD": {
+     "LLM_SEEDED": "1.0/1",
+     "LISTED_FIRST": "1.0/1"
+    },
+    "MT-": {
+     "LLM_SEEDED": "10.0/10",
+     "LISTED_FIRST": "10.0/10"
+    },
+    "OPT": {
+     "LLM_SEEDED": "5.0/6",
+     "LISTED_FIRST": "6.0/6"
+    },
+    "STR": {
+     "LLM_SEEDED": "4.0/4",
+     "LISTED_FIRST": "4.0/4"
+    },
+    "THM": {
+     "LLM_SEEDED": "19.0/24",
+     "LISTED_FIRST": "24.0/24"
+    },
+    "WET": {
+     "LLM_SEEDED": "13.0/15",
+     "LISTED_FIRST": "15.0/15"
+    }
+   }
+  },
+  "NOBIO": {
+   "runs": 66,
+   "runs_with_valid_requirement_card": 66,
+   "LLM_ONLY": {
+    "pass_rate_valid": 0.303,
+    "mean_frac_requirements_met": 0.603,
+    "median_worst_margin": -0.788
+   },
+   "LLM_SEEDED": {
+    "pass_rate_valid": 0.727,
+    "mean_frac_requirements_met": 0.808,
+    "median_worst_margin": 0.098
+   },
+   "LLM_UNSEEDED": {
+    "pass_rate_valid": 0.727,
+    "mean_frac_requirements_met": 0.814,
+    "median_worst_margin": 0.067
+   },
+   "LISTED_FIRST": {
+    "pass_rate_valid": 0.879,
+    "mean_frac_requirements_met": 0.955,
+    "median_worst_margin": 0.208
+   },
+   "LISTED_RANDOM": {
+    "pass_rate_valid": 0.864,
+    "mean_frac_requirements_met": 0.95,
+    "median_worst_margin": 0.208
+   },
+   "ANY_RANDOM": {
+    "pass_rate_valid": 0.086,
+    "mean_frac_requirements_met": 0.093,
+    "median_worst_margin": -1.0
+   },
+   "MOST_COMMON": {
+    "pass_rate_valid": 0.182,
+    "mean_frac_requirements_met": 0.205,
+    "median_worst_margin": -1.0
+   },
+   "pass_by_domain": {
+    "ADH": {
+     "LLM_SEEDED": "3.0/11",
+     "LISTED_FIRST": "3.0/11"
+    },
+    "MT-": {
+     "LLM_SEEDED": "9.0/9",
+     "LISTED_FIRST": "9.0/9"
+    },
+    "OPT": {
+     "LLM_SEEDED": "8.0/8",
+     "LISTED_FIRST": "8.0/8"
+    },
+    "STR": {
+     "LLM_SEEDED": "12.0/13",
+     "LISTED_FIRST": "13.0/13"
+    },
+    "THM": {
+     "LLM_SEEDED": "5.0/14",
+     "LISTED_FIRST": "14.0/14"
+    },
+    "WET": {
+     "LLM_SEEDED": "11.0/11",
+     "LISTED_FIRST": "11.0/11"
+    }
+   }
+  }
+ }
+}

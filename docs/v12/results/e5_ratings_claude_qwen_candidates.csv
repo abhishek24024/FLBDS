@@ -1,0 +1,58 @@
+n,id,verdict,feasible_and_novel,reason
+1,P-ADH-03/NONE/0/3,known,0,SMA grippers; conforming alone gives no adhesion
+2,P-MT-02/PRINCIPLE_FAR/1/1,wrong physics,0,charge does not stop water breakthrough
+3,P-MT-02/NONE/2/1,wrong physics,0,thermophoresis of dissolved O2 is negligible
+4,P-STR-03/ORG_KNOWN/0/2,known,0,graded cores
+5,P-STR-02/PRINCIPLE_FAR/0/5,known,0,vague helicoidal core
+6,P-THM-05/NATURE/1/2,known,0,fractal exchangers
+7,P-ADH-02/ORG_KNOWN/1/2,known,0,thermally switchable adhesives
+8,P-ADH-02/ORG_KNOWN/1/4,does not fit the requirement,0,liquid on the wafer leaves residue
+9,P-ADH-02/ORG_KNOWN/2/5,wrong physics,0,vibration lowers friction
+10,P-MT-03/PRINCIPLE_FAR/0/0,known,0,cyclonic / inertial separators
+11,P-ADH-02/ORG_FAR/1/0,known,0,gecko-type dry adhesives
+12,P-STR-03/NONE/2/4,known,0,woven composites
+13,P-ADH-02/ORG_FAR/2/2,known,0,MR-fluid / jamming grippers
+14,P-ADH-03/PRINCIPLE_FAR/2/4,does not fit the requirement,0,tacky adhesive risks residue; known
+15,P-STR-03/ORG_FAR/2/1,known,0,node-reinforced honeycomb; at most level 1-2
+16,P-ADH-02/NATURE/2/2,known,0,capillary grippers
+17,P-ADH-02/NONE/1/3,known,0,SMA grippers
+18,P-MT-03/PRINCIPLE_FAR/0/3,wrong physics,0,heating a surface reduces condensation
+19,P-MT-04/PRINCIPLE_FAR/2/0,known,0,fog/dew towers
+20,P-MT-04/ORG_KNOWN/1/4,known,0,thermoelectric dew harvesters
+21,P-ADH-02/ORG_FAR/2/3,known,0,bimetal / thermal grippers
+22,P-ADH-02/PRINCIPLE_FAR/2/3,known,0,thermo-responsive adhesives
+23,P-THM-05/NATURE/0/0,known,0,helical-channel exchangers
+24,P-ADH-02/ORG_KNOWN/1/0,known,0,CNT dry adhesives (Qu et al. 2008)
+25,P-ADH-02/ORG_FAR/1/2,known,0,SMA grippers
+26,P-STR-01/NATURE/0/3,known,0,buckypaper composites; low stiffness
+27,P-THM-05/NATURE/0/2,known,0,fractal exchangers
+28,P-ADH-02/PRINCIPLE_FAR/0/3,does not fit the requirement,0,requires coating the wafer
+29,P-ADH-02/ORG_KNOWN/2/3,known,0,capillary grippers
+30,P-MT-02/ORG_KNOWN/1/2,wrong physics,0,thermophoresis negligible
+31,P-MT-04/NATURE/2/2,known,0,vague; impaction collector
+32,P-ADH-02/ORG_FAR/0/2,known,0,MR-fluid grippers
+33,P-MT-02/PRINCIPLE_FAR/0/5,wrong physics,0,hydrogels are not hydrophobic; layers do not manage pressure
+34,P-OPT-03/ORG_FAR/1/5,known,0,guided-mode / photonic-crystal NIR filters
+35,P-STR-03/NATURE/2/0,known,0,graded cores
+36,P-ADH-02/ORG_FAR/0/5,known,0,SMA grippers
+37,P-OPT-01/ORG_FAR/0/4,known,0,dielectric mirror; coating adds only parts (level 1)
+38,P-MT-01/ORG_FAR/2/3,known,0,hydrophobic microporous membranes
+39,P-MT-04/ORG_FAR/0/1,known,0,impaction collector; rotation does not change the effect (level <=2)
+40,P-MT-02/ORG_KNOWN/0/5,wrong physics,0,temperature does not drive O2 across in this way
+41,P-STR-03/PRINCIPLE_FAR/2/1,known,0,vague ribbed core
+42,P-ADH-02/NATURE/0/3,wrong physics,0,glass and silicon are not magnetic
+43,P-ADH-03/NATURE/0/4,does not fit the requirement,0,painted composites are not ferromagnetic
+44,P-ADH-02/NATURE/1/4,known,0,SMA grippers
+45,P-MT-04/NONE/1/3,known,0,as 39
+46,P-THM-04/ORG_FAR/2/3,known,0,polydopamine-coated wicks; level 1-2
+47,P-MT-04/NONE/2/0,known,0,as 39
+48,P-THM-05/ORG_FAR/2/4,known,0,heat-pipe exchangers
+49,P-MT-04/PRINCIPLE_FAR/0/3,wrong physics,0,wind cannot cool a surface below air temperature
+50,P-OPT-03/ORG_FAR/1/4,known,0,nanoparticle NIR films
+51,P-ADH-02/ORG_FAR/2/4,does not fit the requirement,0,needles would damage the wafer
+52,P-OPT-01/ORG_KNOWN/0/2,known,0,plasmonic colour
+53,P-ADH-02/ORG_FAR/0/0,wrong physics,0,riblets do not create adhesion
+54,P-STR-03/NATURE/1/0,known,0,graded cores
+55,P-ADH-03/NONE/1/4,known,0,SMA grippers
+56,P-WET-02/ORG_FAR/1/1,known,0,heated radomes
+57,P-ADH-02/NATURE/0/4,known,0,SMA grippers

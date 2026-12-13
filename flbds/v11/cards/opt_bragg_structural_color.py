@@ -4,6 +4,8 @@ from __future__ import annotations
 
 import math
 
+import numpy as np
+
 from .base import ConstraintResult, Param, PhysicsCard, ge, le
 
 QW_RATIO_WINDOW = (0.8, 1.25)
@@ -27,6 +29,81 @@ def bandwidth(lam: float, n1: float, n2: float) -> float:
     return 4.0 * lam / math.pi * math.asin(abs(n1 - n2) / (n1 + n2))
 
 
+def stack_reflectance(
+    lams: np.ndarray,
+    n1: float,
+    d1: float,
+    n2: float,
+    d2: float,
+    npairs: int,
+    n0: float,
+    ns: float,
+) -> np.ndarray:
+    """Exact normal-incidence reflectance of a lossless stack (layer 1 faces the incident medium), by the
+    characteristic-matrix (transfer-matrix) method (Macleod 2010, ch. 2). Vectorised over wavelength."""
+
+    def layer(
+        n: float, dd: float
+    ) -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
+        delta = 2.0 * np.pi * n * dd / lams
+        c, s = np.cos(delta), np.sin(delta)
+        return c, 1j * s / n, 1j * n * s, c
+
+    a1, b1, c1, e1 = layer(n1, d1)
+    a2, b2, c2, e2 = layer(n2, d2)
+    # one bilayer matrix P = M1 @ M2, then P^N by repeated squaring
+    pa, pb = a1 * a2 + b1 * c2, a1 * b2 + b1 * e2
+    pc, pd = c1 * a2 + e1 * c2, c1 * b2 + e1 * e2
+    ra, rb, rc, rd = (
+        np.ones_like(pa),
+        np.zeros_like(pa),
+        np.zeros_like(pa),
+        np.ones_like(pa),
+    )
+    k = npairs
+    while k:
+        if k & 1:
+            ra, rb, rc, rd = (
+                ra * pa + rb * pc,
+                ra * pb + rb * pd,
+                rc * pa + rd * pc,
+                rc * pb + rd * pd,
+            )
+        pa, pb, pc, pd = (
+            pa * pa + pb * pc,
+            pa * pb + pb * pd,
+            pc * pa + pd * pc,
+            pc * pb + pd * pd,
+        )
+        k >>= 1
+    bb, cc = ra + rb * ns, rc + rd * ns
+    r = (n0 * bb - cc) / (n0 * bb + cc)
+    return np.abs(r) ** 2
+
+
+def exact_peak(
+    n1: float, d1: float, n2: float, d2: float, npairs: int, n0: float, ns: float
+) -> tuple[float, float, float]:
+    """(peak wavelength, peak reflectance, full width at half maximum of the peak) from the exact spectrum."""
+    lam0 = peak_wavelength(n1, d1, n2, d2)
+    lams = np.linspace(0.6 * lam0, 1.6 * lam0, 2001)
+    rr = stack_reflectance(lams, n1, d1, n2, d2, npairs, n0, ns)
+    k = int(np.argmax(rr))
+    peak = float(lams[k])
+    if 0 < k < len(lams) - 1:  # parabolic refinement of the maximum
+        y0, y1, y2 = rr[k - 1], rr[k], rr[k + 1]
+        den = y0 - 2 * y1 + y2
+        if den != 0:
+            peak += float(0.5 * (y0 - y2) / den * (lams[1] - lams[0]))
+    half = rr >= 0.5 * rr[k]
+    lo, hi = k, k
+    while lo > 0 and half[lo - 1]:
+        lo -= 1
+    while hi < len(lams) - 1 and half[hi + 1]:
+        hi += 1
+    return peak, float(rr[k]), float(lams[hi] - lams[lo])
+
+
 def _screen(
     d: dict[str, float], e: dict[str, float]
 ) -> tuple[list[ConstraintResult], list[str], dict[str, float]]:
@@ -37,11 +114,12 @@ def _screen(
         d["thickness_layer2_m"],
     )
     npairs = math.floor(d["n_pairs"])
-    lam = peak_wavelength(n1, d1, n2, d2)
-    rr = peak_reflectance(
-        max(n1, n2), min(n1, n2), npairs, e["incident_index"], e["substrate_index"]
+    # S1 audit (23 Nov 2026): the quarter-wave closed forms passed 241 of 498 near-optimal designs that the exact
+    # calculation fails (peak shifted by ~18 nm when layers are not exactly quarter-wave; reflectance overstated when
+    # the low-index layer faces the incident medium). The design model now uses the exact spectrum.
+    lam, rr, bw = exact_peak(
+        n1, d1, n2, d2, npairs, e["incident_index"], e["substrate_index"]
     )
-    bw = bandwidth(lam, n1, n2)
     total = npairs * (d1 + d2)
     cons = [
         le(
@@ -143,8 +221,10 @@ CARD = PhysicsCard(
     references=[
         "Macleod H.A. (2010) Thin-Film Optical Filters, 4th ed., CRC (quarter-wave stack reflectance, stop band).",
         "Hecht E. Optics, 5th ed., sec. 9.7 (multilayer films).",
-        ("Kinoshita S., Yoshioka S. (2005) Structural colors in nature: the role of regularity and irregularity, "
-        "ChemPhysChem 6:1442."),
+        (
+            "Kinoshita S., Yoshioka S. (2005) Structural colors in nature: the role of regularity and irregularity, "
+            "ChemPhysChem 6:1442."
+        ),
         "Vukusic P., Sambles J.R. (2003) Photonic structures in biology, Nature 424:852.",
     ],
     _screen=_screen,

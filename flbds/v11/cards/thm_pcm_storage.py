@@ -5,25 +5,49 @@ from __future__ import annotations
 from flbds.v10.families import FAMILIES, PCM_SOLVER_FO_MAX, PCMFamily
 
 from ._v10wrap import convert, legacy_screen, params_from
-from .base import ConstraintResult, PhysicsCard
+from .base import ConstraintResult, PhysicsCard, le
 
+PARAFFIN_VOLUMETRIC_LATENT_J_M3 = 820.0 * 210000.0
 _FAM = FAMILIES["F_PCM"]
 assert isinstance(_FAM, PCMFamily)
 
 
-def _screen(d: dict[str, float], e: dict[str, float]) -> tuple[list[ConstraintResult], list[str], dict[str, float]]:
+def _screen(
+    d: dict[str, float], e: dict[str, float]
+) -> tuple[list[ConstraintResult], list[str], dict[str, float]]:
     legacy_ok, raw = legacy_screen(_FAM, d, e)
     fo = next(c["achieved"] for c in raw if c["name"] == "effective_fourier_number")
     cons = convert(raw, drop=("eval_model_validity_fourier_number",))
+    # Material plausibility (S1 audit, 23 Nov 2026): density and latent heat are separate design variables, and the
+    # optimiser combined their maxima into ~361 MJ/m3, above any real material. Cap the volumetric latent heat at the
+    # paraffin class used by the detailed solver's capacity bound (flbds.physics.capacity_bound: 820 kg/m3 x 210 kJ/kg).
+    cons.append(
+        le(
+            "volumetric_latent_heat_J_m3",
+            d["pcm_density_kg_m3"] * d["pcm_latent_heat_J_kg"],
+            PARAFFIN_VOLUMETRIC_LATENT_J_M3,
+            "J/m3",
+        )
+    )
     notes: list[str] = []
     if not (fo <= PCM_SOLVER_FO_MAX):
-        notes.append(f"Fourier number Fo={fo:.3g} > {PCM_SOLVER_FO_MAX:.0f}: outside TPL_02 enthalpy-model validity")
+        notes.append(
+            f"Fourier number Fo={fo:.3g} > {PCM_SOLVER_FO_MAX:.0f}: outside TPL_02 enthalpy-model validity"
+        )
     if not legacy_ok and all(c.status == "PASS" for c in cons):
         notes.append("legacy screen_tpl02 lumped check failed")
     p = _FAM.build_params(d, e)
     cf = _FAM._closed_forms(p)
-    return cons, notes, {"fourier_number": fo, "melt_front_depth_m": cf["x_melt"],
-                         "latent_capacity_J_m2": cf["latent_capacity"], "areal_mass_kg_m2": cf["mass"]}
+    return (
+        cons,
+        notes,
+        {
+            "fourier_number": fo,
+            "melt_front_depth_m": cf["x_melt"],
+            "latent_capacity_J_m2": cf["latent_capacity"],
+            "areal_mass_kg_m2": cf["mass"],
+        },
+    )
 
 
 CARD = PhysicsCard(

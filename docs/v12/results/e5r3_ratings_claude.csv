@@ -1,0 +1,61 @@
+n,title,closest_known,novelty_0_6,feasibility_0_2,fit_0_2,confidence,reason
+1,DOPA-Enhanced Graphene Foam Heat Exchanger,metal and graphite foam heat exchangers,1,1,1,m,"Conduction through foam works; foams raise, not lower, pressure drop."
+2,Micro-Textured Riblet Film,riblet films,0,2,2,h,Known and flown.
+3,Electroactive Polymer-Driven Dynamic Membrane,stimuli-responsive gas membranes,1,1,0,m,"Gas still crosses gas-filled pores; needs power, requirement is passive."
+4,Magnetic Field-Stiffened Floor,magnetorheological-elastomer adaptive sandwich panels,1,1,0,m,MR stiffening is modest and the field coil adds mass.
+5,Graphene-Based Phase Change Heat Exchanger,PCM thermal-storage heat exchangers,2,0,0,h,"In steady operation the PCM is saturated; it buffers heat, it does not raise transfer between loops."
+6,Capillary Membrane Aerator,hydrophobic hollow-fibre membrane aerators,0,2,2,h,Standard bubble-free aeration.
+7,Biomimetic Gas Exchange Membrane,hydrophobic nanoporous gas-exchange membranes,0,2,1,m,Plausible; fouling and flux limit it.
+8,Phase-Change Heat Exchanger,PCM thermal-storage heat exchangers,2,0,0,h,PCM does not raise steady liquid-to-liquid transfer.
+9,Vortex Tube Heat Recuperator,none for liquids,3,0,0,h,"A vortex tube separates temperatures in gas, not in water."
+10,Phase-Change Composite Heat Exchanger,PCM thermal-storage heat exchangers,2,0,0,h,PCM does not raise steady transfer rate.
+11,Magnetic Field-Enhanced Heat Exchanger,MHD heat transfer studies (liquid metals),2,0,0,h,Water barely conducts; a field damps rather than enhances mixing.
+12,Vortex-Enhanced Fog Harvester,vane and cyclone mist separators,1,1,0,m,Swirl adds pressure drop; centrifuging 10 um droplets at wind speed is weak.
+13,Microgroove Surface Texturing,air-retaining superhydrophobic hull coatings,0,1,0,m,Air layer is not kept under ship shear and pressure for long.
+14,Biomimetic Fibrous Reinforced Composite,carbon-fibre composite panels,0,2,2,h,Standard.
+15,Electrokinetic Aerator,none,3,0,0,h,An electric field does not lower a barrier to O2 diffusion this way.
+16,Capillary Force Grippers,capillary grippers,0,1,0,h,Liquid evaporates in vacuum and leaves residue.
+17,Gradient Mesh Network,wettability-designed fog meshes,0,2,1,m,Vague; an ordinary fine mesh.
+18,Truss-Reinforced Panel,truss and lattice core panels,0,2,2,h,Standard.
+19,Biomimetic Fibrous Mesh,fine-fibre fog meshes,0,2,1,m,Fine fibres capture fog by impaction; gecko adhesion is irrelevant.
+20,Microchannel Heat Exchanger with Phase Change Material,PCM thermal-storage heat exchangers,2,0,0,h,The microchannel part works; the PCM does not raise steady transfer.
+21,Biomimetic Honeycomb Floor,honeycomb sandwich panels,0,2,2,h,Standard.
+22,Phase-Change Microcapsules,PCM wallboards and liners,0,2,1,m,Works; warm tropical nights may not resolidify the PCM.
+23,Hexagonal Honeycomb Insulation with Phase Change Material (PCM),PCM-filled honeycomb panels,0,2,1,m,As above.
+24,Micro-Scale Porous Film,boundary-layer blowing,0,1,0,m,Blowing lowers skin friction but needs an air supply; not a passive film.
+25,Active Surface Deformation,active and morphing wall surfaces,1,1,0,m,"SMA is too slow for turbulence control; active, not a passive surface."
+26,Microchannel Plate Heat Exchanger,microchannel plate heat exchangers,0,2,1,h,Known; microchannels raise pressure drop.
+27,Heated Radome Surface,heated radomes,0,1,0,m,Heating removes dew and ice; evaporating rain needs far too much power.
+28,Quantum Dot Resonator,none,3,0,0,m,Quantum dots absorb and emit; they do not give a tuned NIR reflection.
+29,Magnetic Flux Density Gripper,magnetic end-effectors,1,0,0,h,Wafers and display glass are not ferromagnetic.
+30,Multilayer Dielectric Mirror,dielectric interference coatings,0,2,2,h,Known; iridescent but fade-free.
+31,Electroactive Polymer (EAP) Stiffening Panel,electrostatic layer-jamming stiffness panels,1,1,0,m,EAPs actuate more than they stiffen; heavy for the mass budget.
+32,Hydrogel Cooling System,hydrogel and evaporative cooling roofs,0,2,1,m,Works while water lasts; water supply in a desert is the limit.
+33,Truss-Reinforced Composite Plate,truss-reinforced composite plates,0,2,2,h,Standard.
+34,Biomimetic Photonic Crystal Film,Bragg multilayer security films,0,2,2,h,Known.
+35,Pyramidal Lattice Panel,pyramidal lattice truss cores,0,2,2,h,Known.
+36,Micro-Foil Reinforced Floor,stiffened skins and micro-lattice reinforced foils,0,2,1,l,Vague; a stiffened thin skin.
+37,Turbine-Driven Fog Funnel,ducted and funnelled fog collectors,1,1,0,l,Fog is already liquid; a funnel only accelerates air past a mesh.
+38,Radiative Cooling Coating,radiative cooling coatings,0,1,0,m,Humid hazy sky blocks most of the window; no solar reflection is stated.
+39,Bio-Inspired Active Oxygen Transport Membrane,none,3,0,0,h,No micro-machine pumps oxygen molecules across a membrane.
+40,Capillary Force Gripper with Microchannels,capillary grippers,0,2,0,h,Capillary force needs liquid contact and leaves residue.
+41,Hierarchical Foam Core,graded-density foam cores,0,2,2,m,Known.
+42,Bilayer Interference Coating,interference coatings,0,2,1,m,"A single bilayer gives a weak, unsaturated blue."
+43,Triangular Reflective Skin,silver-ant inspired radiative coolers,0,2,1,h,"Published (triangular hairs, total internal reflection)."
+44,Lattice Structure Panel,lattice core panels,0,2,2,h,Standard.
+45,Mist Vortex Tower,cyclonic mist separators,1,1,0,l,A passive tower cannot sustain a strong vortex; coalescence of fog droplets is weak.
+46,Cholesteric Liquid Crystal Reflective Film,cholesteric IR-reflecting films,1,2,1,m,Known; one helix reflects only one circular polarisation.
+47,Hydrogel Heat Storage System,PCM thermal-storage heat exchangers,2,0,0,h,Storage does not raise steady transfer between water streams.
+48,Hydrophobic Nano-Textured Surface,superhydrophobic radome coatings,0,2,1,h,Known; durability under rain impact is the issue.
+49,Electrostatic Repulsion Radome,electrodynamic droplet removal,1,0,0,h,Fields attract polarisable water droplets; they do not repel them.
+50,Polymer Gel Adhesive Pads,hydrogel and soft polymer adhesive pads,0,1,0,m,"Wet adhesion; dries out, requirement asks for dry pads."
+51,Gradient Density Core Panel,graded-density core panels,0,2,2,m,Known.
+52,Lotus Leaf-Inspired Micro-Nano Structure,superhydrophobic cover-glass coatings,0,2,1,h,Known; durability and transparency limit it.
+53,Capillary-Driven Adhesive Pads,capillary adhesion pads,1,2,0,h,Uses a liquid; the requirement asks for dry pads.
+54,Fibrous Composite Floor,fibre composite panels,0,2,2,h,Standard.
+55,Piezoelectric Vibration,vibrating and ultrasonic self-cleaning covers,0,1,1,m,Vibration does shed drops; impact energy is far too small to power it.
+56,Nano-Van der Waals Mesh,fine-fibre fog meshes,2,0,0,m,Van der Waals peeling does not apply to water droplets; release by wind peeling is not real.
+57,Vortex-Enhanced Honeycomb Core Panel,none,3,0,0,h,There is no flow in a floor panel; vortices cannot spread load.
+58,Micro-Hexagonal Adhesive Gripper,micro-patterned dry adhesive wafer grippers,0,2,1,m,Known; soft micro-patterns hold by van der Waals contact.
+59,Thermoelectric Heat Recuperator,thermoelectric heat recovery,1,1,0,m,A TE stage is a poor heat exchanger; direct exchange recovers far more.
+60,Birefringent Blue Grating,diffraction-grating structural colour,1,1,0,m,"A grating gives angle-dependent colours, not a fixed blue; birefringence is irrelevant."
